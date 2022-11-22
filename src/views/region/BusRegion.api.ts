@@ -13,6 +13,7 @@ enum Api {
   loadTreeData = '/region/loadTreeRoot',
   getChildList = '/region/childList',
   getChildListBatch = '/region/getChildListBatch',
+  availablePlatforms = '/region/platforms'
 }
 
 /**
@@ -83,3 +84,7 @@ export const getChildList = (params) =>
  */
 export const getChildListBatch = (params) =>
   defHttp.get({url: Api.getChildListBatch, params},{isTransformResponse:false});
+
+export const availablePlatforms = (params) =>{
+ return defHttp.get({url: Api.availablePlatforms, params})
+}

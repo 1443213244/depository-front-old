@@ -69,3 +69,7 @@ export const saveOrUpdate = (params, isUpdate) => {
   let url = isUpdate ? Api.edit : Api.save;
   return defHttp.post({url: url, params});
 }
+
+export const getAccount = (params) =>{
+  return defHttp.get({url: Api.busAccountList, params});
+}

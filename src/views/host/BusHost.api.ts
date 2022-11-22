@@ -12,7 +12,8 @@ enum Api {
   deleteBatch = '/depository/busHost/deleteBatch',
   importExcel = '/depository/busHost/importExcel',
   exportXls = '/depository/busHost/exportXls',
-  getRegion = "/region/childList"
+  open = '/depository/busHost/open',
+  replaceKernel = '/depository/busHost/replaceKernel',
 }
 /**
  * 导出api
@@ -65,7 +66,10 @@ export const saveOrUpdate = (params, isUpdate) => {
   return defHttp.post({url: url, params});
 }
 
-export const getRegion =(params)=>{
-  return defHttp.get({url: Api.getRegion,params});
+export const openHost =(params) =>{
+  defHttp.post({url: Api.open,params});
 }
 
+export const replaceKernel =(params) =>{
+  defHttp.post({url: Api.replaceKernel, params});
+}

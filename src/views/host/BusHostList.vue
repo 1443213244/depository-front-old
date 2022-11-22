@@ -42,6 +42,7 @@
     <!-- 表单区域 -->
     <BusHostModal @register="registerModal" @success="handleSuccess"></BusHostModal>
     <BusHostOpenModal v-model:show="visible" />
+    <BusHostKernelModal v-model:show="kenerlVisible" v-model:record="record1" />
   </div>
 </template>
 
@@ -55,8 +56,9 @@ import { columns, searchFormSchema } from './BusHost.data';
 import { list, deleteOne, batchDelete, getImportUrl, getExportUrl, getRegion } from './BusHost.api';
 import { downloadFile } from '/@/utils/common/renderUtils';
 import BusHostOpenModal from './components/BusHostOpenModal.vue';
+import BusHostKernelModal from './components/BusHostKenelModal.vue';
 
-components: { BusHostOpenModal }
+components: { BusHostOpenModal, BusHostKernelModal }
 
 const checkedKeys = ref<Array<string | number>>([]);
 //注册model
@@ -93,8 +95,10 @@ const { prefixCls, tableContext, onExportXls, onImportXls } = useListPage({
   },
 })
 
-const [registerTable, { reload }, { rowSelection, selectedRowKeys }] = tableContext
-const visible = ref<boolean>(false)
+const [registerTable, { reload }, { rowSelection, selectedRowKeys }] = tableContext;
+const visible = ref<boolean>(false);
+const kenerlVisible = ref<boolean>(false);
+const record1 = ref()
 
 /**
  * 新增事件
@@ -144,6 +148,15 @@ async function batchHandleDelete() {
 function handleSuccess() {
   (selectedRowKeys.value = []) && reload();
 }
+
+/**
+ * 更换内核
+ */
+function replaceKernel(record){
+  record1.value = record;
+  kenerlVisible.value = true;
+}
+
 /**
    * 操作栏
    */
@@ -163,12 +176,10 @@ function getDropDownAction(record) {
     {
       label: '详情',
       onClick: handleDetail.bind(null, record),
-    }, {
-      label: '销毁',
-      popConfirm: {
-        title: '是否确认销毁',
-        confirm: handleDelete.bind(null, record),
-      }
+    },
+    {
+      label: '更换内核',
+      onClick: replaceKernel.bind(null, record),
     },
     {
       label: '部署代理',
@@ -177,7 +188,14 @@ function getDropDownAction(record) {
     {
       label: '系统优化',
       onClick: handleDetail.bind(null, record),
-    }
+    },
+    {
+      label: '销毁',
+      popConfirm: {
+        title: '是否确认销毁',
+        confirm: handleDelete.bind(null, record),
+      }
+    },
   ]
 }
 

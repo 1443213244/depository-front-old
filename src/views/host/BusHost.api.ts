@@ -1,6 +1,5 @@
 import {defHttp} from '/@/utils/http/axios';
 import { useMessage } from "/@/hooks/web/useMessage";
-import { url } from 'inspector';
 
 const { createConfirm } = useMessage();
 
@@ -12,18 +11,23 @@ enum Api {
   deleteBatch = '/depository/busHost/deleteBatch',
   importExcel = '/depository/busHost/importExcel',
   exportXls = '/depository/busHost/exportXls',
-  open = '/depository/busHost/open',
-  replaceKernel = '/depository/busHost/replaceKernel',
+  busIpList = '/depository/busHost/queryBusIpByMainId',
 }
 /**
  * 导出api
  * @param params
  */
 export const getExportUrl = Api.exportXls;
+
 /**
  * 导入api
  */
 export const getImportUrl = Api.importExcel;
+/**
+ * 查询子表数据
+ * @param params
+ */
+export const busIpList = Api.busIpList;
 /**
  * 列表接口
  * @param params
@@ -64,12 +68,4 @@ export const batchDelete = (params, handleSuccess) => {
 export const saveOrUpdate = (params, isUpdate) => {
   let url = isUpdate ? Api.edit : Api.save;
   return defHttp.post({url: url, params});
-}
-
-export const openHost =(params) =>{
-  defHttp.post({url: Api.open,params});
-}
-
-export const replaceKernel =(params) =>{
-  defHttp.post({url: Api.replaceKernel, params});
 }

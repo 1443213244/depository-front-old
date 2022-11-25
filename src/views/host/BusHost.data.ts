@@ -2,17 +2,13 @@ import {BasicColumn} from '/@/components/Table';
 import {FormSchema} from '/@/components/Table';
 import { rules} from '/@/utils/helper/validator';
 import { render } from '/@/utils/common/renderUtils';
+import {JVxeTypes,JVxeColumn} from '/@/components/jeecg/JVxeTable/types'
 //列表数据
 export const columns: BasicColumn[] = [
    {
     title: '实例ID',
     align:"center",
     dataIndex: 'instanceid'
-   },
-   {
-    title: 'IP地址',
-    align:"center",
-    dataIndex: 'ip'
    },
    {
     title: '端口',
@@ -30,14 +26,29 @@ export const columns: BasicColumn[] = [
     dataIndex: 'password'
    },
    {
+    title: '地区',
+    align:"center",
+    dataIndex: 'region_dictText'
+   },
+   {
     title: '平台',
     align:"center",
     dataIndex: 'platform_dictText'
    },
    {
-    title: '地区',
+    title: '流量(G)',
     align:"center",
-    dataIndex: 'region_dictText'
+    dataIndex: 'traffic'
+   },
+   {
+    title: '自动续费',
+    align:"center",
+    dataIndex: 'autoRenew_dictText'
+   },
+   {
+    title: '状态',
+    align:"center",
+    dataIndex: 'status_dictText'
    },
    {
     title: '所属账号',
@@ -45,47 +56,61 @@ export const columns: BasicColumn[] = [
     dataIndex: 'account_dictText'
    },
    {
-    title: '状态',
+    title: '备注',
     align:"center",
-    dataIndex: 'status_dictText'
+    dataIndex: 'remarks'
+   },
+   {
+    title: '创建日期',
+    align:"center",
+    dataIndex: 'createTime'
    },
 ];
 //查询数据
 export const searchFormSchema: FormSchema[] = [
 	{
       label: "实例ID",
-      field: 'instanceid',
-      component: 'Input',
-      colProps: {span: 6},
- 	},
-	{
-      label: "IP地址",
-      field: 'ip',
+      field: "instanceid",
       component: 'Input',
       colProps: {span: 6},
  	},
 	{
       label: "地区",
-      field: 'region',
+      field: "region",
       component: 'Input',
       colProps: {span: 6},
  	},
 	{
-      label: "所属账号",
-      field: 'account',
+      label: "平台",
+      field: "platform",
       component: 'JDictSelectTag',
       componentProps:{
-          dictCode:"bus_account,account,id"
+          dictCode:"bus_platform,name,id"
+      },
+      colProps: {span: 6},
+ 	},
+	{
+      label: "自动续费",
+      field: "autoRenew",
+      component: 'JDictSelectTag',
+      componentProps:{
+          dictCode:"auto_renew"
       },
       colProps: {span: 6},
  	},
 	{
       label: "状态",
-      field: 'status',
+      field: "status",
       component: 'JDictSelectTag',
       componentProps:{
           dictCode:"instance_status"
       },
+      colProps: {span: 6},
+ 	},
+	{
+      label: "备注",
+      field: "remarks",
+      component: 'Input',
       colProps: {span: 6},
  	},
 ];
@@ -97,14 +122,9 @@ export const formSchema: FormSchema[] = [
     component: 'Input',
   },
   {
-    label: 'IP地址',
-    field: 'ip',
-    component: 'Input',
-  },
-  {
     label: '端口',
     field: 'port',
-    component: 'Input',
+    component: 'InputNumber',
   },
   {
     label: '账号',
@@ -117,14 +137,6 @@ export const formSchema: FormSchema[] = [
     component: 'Input',
   },
   {
-    label: '平台',
-    field: 'platform',
-    component: 'JDictSelectTag',
-    componentProps:{
-        dictCode:"bus_platform,name,id"
-     },
-  },
-  {
     label: '地区',
     field: 'region',
     component: 'JTreeSelect',
@@ -134,16 +146,24 @@ export const formSchema: FormSchema[] = [
     },
   },
   {
-    label: '所属账号',
-    field: 'account',
+    label: '平台',
+    field: 'platform',
     component: 'JDictSelectTag',
     componentProps:{
-        dictCode:"bus_account,account,id"
+        dictCode:"bus_platform,name,id"
      },
-    dynamicRules: ({model,schema}) => {
-          return [
-                 { required: true, message: '请输入所属账号!'},
-          ];
+  },
+  {
+    label: '流量(G)',
+    field: 'traffic',
+    component: 'InputNumber',
+  },
+  {
+    label: '自动续费',
+    field: 'autoRenew',
+    component: 'JDictSelectTag',
+    componentProps:{
+        dictCode:"auto_renew"
      },
   },
   {
@@ -154,6 +174,19 @@ export const formSchema: FormSchema[] = [
         dictCode:"instance_status"
      },
   },
+  {
+    label: '所属账号',
+    field: 'account',
+    component: 'JDictSelectTag',
+    componentProps:{
+        dictCode:"bus_account,account,id"
+     },
+  },
+  {
+    label: '备注',
+    field: 'remarks',
+    component: 'Input',
+  },
 	// TODO 主键隐藏字段，目前写死为ID
 	{
 	  label: '',
@@ -162,7 +195,26 @@ export const formSchema: FormSchema[] = [
 	  show: false
 	},
 ];
-
+//子表单数据
+//子表表格配置
+export const busIpColumns: JVxeColumn[] = [
+    {
+      title: 'IP地址',
+      key: 'ip',
+      type: JVxeTypes.input,
+      width:"200px",
+      placeholder: '请输入${title}',
+      defaultValue:'',
+    },
+    {
+      title: '是否是主IP',
+      key: 'isMain',
+      type: JVxeTypes.inputNumber,
+      width:"200px",
+      placeholder: '请输入${title}',
+      defaultValue:'',
+    },
+  ]
 
 
 /**
@@ -170,6 +222,6 @@ export const formSchema: FormSchema[] = [
 * @param param
 */
 export function getBpmFormSchema(_formData): FormSchema[]{
-  // 默认和原始表单保持一致 如果流程中配置了权限数据，这里需要单独处理formSchema
+// 默认和原始表单保持一致 如果流程中配置了权限数据，这里需要单独处理formSchema
   return formSchema;
 }

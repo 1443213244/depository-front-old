@@ -1,5 +1,6 @@
 import {defHttp} from '/@/utils/http/axios';
 import { useMessage } from "/@/hooks/web/useMessage";
+import { handleError } from 'vue';
 
 const { createConfirm } = useMessage();
 
@@ -12,6 +13,8 @@ enum Api {
   importExcel = '/depository/busHost/importExcel',
   exportXls = '/depository/busHost/exportXls',
   busIpList = '/depository/busHost/queryBusIpByMainId',
+  openHost = '/depository/busHost/openHost',
+  destroy = '/depository/busHost/destroy',
 }
 /**
  * 导出api
@@ -34,6 +37,15 @@ export const busIpList = Api.busIpList;
  */
 export const list = (params) =>
   defHttp.get({url: Api.list, params});
+
+
+/**
+ * 销毁单个
+ */
+export const destroy = (params)=>{
+  defHttp.get({url: Api.destroy,params})
+}
+
 
 /**
  * 删除单个
@@ -68,4 +80,8 @@ export const batchDelete = (params, handleSuccess) => {
 export const saveOrUpdate = (params, isUpdate) => {
   let url = isUpdate ? Api.edit : Api.save;
   return defHttp.post({url: url, params});
+}
+
+export const openHost = (params)=>{
+  defHttp.post({url:Api.openHost, params})
 }

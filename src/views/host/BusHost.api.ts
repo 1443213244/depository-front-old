@@ -15,6 +15,7 @@ enum Api {
   busIpList = '/depository/busHost/queryBusIpByMainId',
   openHost = '/depository/busHost/openHost',
   destroy = '/depository/busHost/destroy',
+  spugLogin = '/depository/busHost/spugLogin',
 }
 /**
  * 导出api
@@ -84,4 +85,10 @@ export const saveOrUpdate = (params, isUpdate) => {
 
 export const openHost = (params)=>{
   defHttp.post({url:Api.openHost, params})
+}
+
+export const spuglogin = (params)=>{
+  defHttp.post({url:Api.spugLogin, params}).then((data) =>{
+    console.log("X-Token："+data);
+  })
 }

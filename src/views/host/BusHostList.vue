@@ -49,13 +49,21 @@
 </template>
 
 <script lang="ts" name="depository-busHost" setup>
-import { ref, computed, unref } from 'vue';
+import {ref, computed, unref, reactive} from 'vue';
 import { BasicTable, useTable, TableAction } from '/@/components/Table';
 import { useListPage } from '/@/hooks/system/useListPage'
 import { useModal } from '/@/components/Modal';
 import BusHostModal from './components/BusHostModal.vue'
 import { columns, searchFormSchema } from './BusHost.data';
-import { list, deleteOne, batchDelete, getImportUrl, getExportUrl, destroy } from './BusHost.api';
+import {
+  list,
+  deleteOne,
+  batchDelete,
+  getImportUrl,
+  getExportUrl,
+  destroy,
+  spuglogin
+} from './BusHost.api';
 import { downloadFile } from '/@/utils/common/renderUtils';
 import BusHostOpenModal from './components/BusHostOpenModal.vue';
 const checkedKeys = ref<Array<string | number>>([]);
@@ -95,7 +103,10 @@ const { prefixCls, tableContext, onExportXls, onImportXls } = useListPage({
 
 const [registerTable, { reload }, { rowSelection, selectedRowKeys }] = tableContext
 const visible = ref<boolean>(false)
-
+const spug = reactive({
+  username : "esong",
+  password : "esong123"
+})
 /**
  * 开通主机事件
  */
@@ -200,6 +211,7 @@ function getDropDownAction(record) {
   ]
 }
 function openTerminal() {
+  spuglogin(spug);
   window.open('http://localhost:3000/ssh')
 }
 </script>

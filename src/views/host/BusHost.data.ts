@@ -26,19 +26,19 @@ export const columns: BasicColumn[] = [
     dataIndex: 'password'
    },
    {
-    title: '地区',
-    align:"center",
-    dataIndex: 'region_dictText'
-   },
-   {
     title: '平台',
     align:"center",
     dataIndex: 'platform_dictText'
    },
    {
-    title: '流量(G)',
+    title: '地区',
     align:"center",
-    dataIndex: 'traffic'
+    dataIndex: 'region_dictText'
+   },
+   {
+    title: '所属账号',
+    align:"center",
+    dataIndex: 'account_dictText'
    },
    {
     title: '自动续费',
@@ -51,9 +51,19 @@ export const columns: BasicColumn[] = [
     dataIndex: 'status_dictText'
    },
    {
-    title: '所属账号',
+    title: '已使用流量',
     align:"center",
-    dataIndex: 'account_dictText'
+    dataIndex: 'used'
+   },
+   {
+    title: '流量上限',
+    align:"center",
+    dataIndex: 'traffic'
+   },
+   {
+    title: '使用场景',
+    align:"center",
+    dataIndex: 'scene_dictText'
    },
    {
     title: '备注',
@@ -63,7 +73,18 @@ export const columns: BasicColumn[] = [
    {
     title: '创建日期',
     align:"center",
-    dataIndex: 'createTime'
+    dataIndex: 'createTime',
+    customRender:({text}) =>{
+      return !text?"":(text.length>10?text.substr(0,10):text)
+    },
+   },
+   {
+    title: '到期时间',
+    align:"center",
+    dataIndex: 'expire',
+    customRender:({text}) =>{
+      return !text?"":(text.length>10?text.substr(0,10):text)
+    },
    },
 ];
 //查询数据
@@ -71,12 +92,6 @@ export const searchFormSchema: FormSchema[] = [
 	{
       label: "实例ID",
       field: "instanceid",
-      component: 'Input',
-      colProps: {span: 6},
- 	},
-	{
-      label: "地区",
-      field: "region",
       component: 'Input',
       colProps: {span: 6},
  	},
@@ -90,29 +105,32 @@ export const searchFormSchema: FormSchema[] = [
       colProps: {span: 6},
  	},
 	{
-      label: "自动续费",
-      field: "autoRenew",
-      component: 'JDictSelectTag',
-      componentProps:{
-          dictCode:"auto_renew"
-      },
-      colProps: {span: 6},
- 	},
-	{
-      label: "状态",
-      field: "status",
-      component: 'JDictSelectTag',
-      componentProps:{
-          dictCode:"instance_status"
-      },
-      colProps: {span: 6},
- 	},
-	{
-      label: "备注",
-      field: "remarks",
+      label: "地区",
+      field: "region",
       component: 'Input',
       colProps: {span: 6},
  	},
+	{
+      label: "所属账号",
+      field: "account",
+      component: 'JDictSelectTag',
+      componentProps:{
+          dictCode:"bus_account,account,id"
+      },
+      colProps: {span: 6},
+ 	},
+     {
+      label: "创建日期",
+      field: "createTime",
+      component: 'RangePicker',
+      colProps: {span: 6},
+	},
+     {
+      label: "到期时间",
+      field: "expire",
+      component: 'RangePicker',
+      colProps: {span: 6},
+	},
 ];
 //表单数据
 export const formSchema: FormSchema[] = [
@@ -137,6 +155,14 @@ export const formSchema: FormSchema[] = [
     component: 'Input',
   },
   {
+    label: '平台',
+    field: 'platform',
+    component: 'JDictSelectTag',
+    componentProps:{
+        dictCode:"bus_platform,name,id"
+     },
+  },
+  {
     label: '地区',
     field: 'region',
     component: 'JTreeSelect',
@@ -146,17 +172,12 @@ export const formSchema: FormSchema[] = [
     },
   },
   {
-    label: '平台',
-    field: 'platform',
+    label: '所属账号',
+    field: 'account',
     component: 'JDictSelectTag',
     componentProps:{
-        dictCode:"bus_platform,name,id"
+        dictCode:"bus_account,account,id"
      },
-  },
-  {
-    label: '流量(G)',
-    field: 'traffic',
-    component: 'InputNumber',
   },
   {
     label: '自动续费',
@@ -175,17 +196,32 @@ export const formSchema: FormSchema[] = [
      },
   },
   {
-    label: '所属账号',
-    field: 'account',
+    label: '已使用流量',
+    field: 'used',
+    component: 'InputNumber',
+  },
+  {
+    label: '流量上限',
+    field: 'traffic',
+    component: 'InputNumber',
+  },
+  {
+    label: '使用场景',
+    field: 'scene',
     component: 'JDictSelectTag',
     componentProps:{
-        dictCode:"bus_account,account,id"
+        dictCode:"scene"
      },
   },
   {
     label: '备注',
     field: 'remarks',
     component: 'Input',
+  },
+  {
+    label: '到期时间',
+    field: 'expire',
+    component: 'DatePicker',
   },
 	// TODO 主键隐藏字段，目前写死为ID
 	{

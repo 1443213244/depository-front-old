@@ -9,6 +9,11 @@ export const columns: BasicColumn[] = [
     align:"center",
     dataIndex: 'name'
    },
+   {
+    title: '支持协议',
+    align:"center",
+    dataIndex: 'protocol_dictText'
+   },
 ];
 //查询数据
 export const searchFormSchema: FormSchema[] = [
@@ -19,6 +24,14 @@ export const formSchema: FormSchema[] = [
     label: '场景名称',
     field: 'name',
     component: 'Input',
+  },
+  {
+    label: '支持协议',
+    field: 'protocol',
+    component: 'JSelectMultiple',
+    componentProps:{
+        dictCode:"bus_protocol,name,id"
+     },
   },
 	// TODO 主键隐藏字段，目前写死为ID
 	{

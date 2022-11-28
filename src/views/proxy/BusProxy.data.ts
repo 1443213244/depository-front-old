@@ -5,6 +5,26 @@ import { render } from '/@/utils/common/renderUtils';
 //列表数据
 export const columns: BasicColumn[] = [
    {
+    title: '协议',
+    align:"center",
+    dataIndex: 'protocol_dictText'
+   },
+   {
+    title: '场景',
+    align:"center",
+    dataIndex: 'scene_dictText'
+   },
+   {
+    title: '账号',
+    align:"center",
+    dataIndex: 'account'
+   },
+   {
+    title: '密码',
+    align:"center",
+    dataIndex: 'password'
+   },
+   {
     title: 'IP地址',
     align:"center",
     dataIndex: 'ip'
@@ -20,6 +40,11 @@ export const columns: BasicColumn[] = [
     dataIndex: 'region_dictText'
    },
    {
+    title: '平台',
+    align:"center",
+    dataIndex: 'platform_dictText'
+   },
+   {
     title: '主机',
     align:"center",
     dataIndex: 'host_dictText'
@@ -29,12 +54,103 @@ export const columns: BasicColumn[] = [
     align:"center",
     dataIndex: 'isAvailable_dictText'
    },
+   {
+    title: '创建人',
+    align:"center",
+    dataIndex: 'createBy'
+   },
 ];
 //查询数据
 export const searchFormSchema: FormSchema[] = [
+	{
+      label: "协议",
+      field: 'protocol',
+      component: 'JDictSelectTag',
+      componentProps:{
+          dictCode:"bus_protocol,name,id"
+      },
+      colProps: {span: 6},
+ 	},
+	{
+      label: "场景",
+      field: 'scene',
+      component: 'JDictSelectTag',
+      componentProps:{
+          dictCode:"bus_scene,name,id"
+      },
+      colProps: {span: 6},
+ 	},
+	{
+      label: "端口",
+      field: 'port',
+      component: 'Input',
+      colProps: {span: 6},
+ 	},
+	{
+      label: "地区",
+      field: 'region',
+      component: 'JDictSelectTag',
+      componentProps:{
+          dictCode:"bus_region,name,id"
+      },
+      colProps: {span: 6},
+ 	},
+	{
+      label: "平台",
+      field: 'platform',
+      component: 'JDictSelectTag',
+      componentProps:{
+          dictCode:"bus_platform,name,id"
+      },
+      colProps: {span: 6},
+ 	},
+	{
+      label: "主机",
+      field: 'host',
+      component: 'JDictSelectTag',
+      componentProps:{
+          dictCode:"bus_host,instanceid,id"
+      },
+      colProps: {span: 6},
+ 	},
+	{
+      label: "状态",
+      field: 'isAvailable',
+      component: 'JDictSelectTag',
+      componentProps:{
+          dictCode:"is_available"
+      },
+      colProps: {span: 6},
+ 	},
 ];
 //表单数据
 export const formSchema: FormSchema[] = [
+  {
+    label: '协议',
+    field: 'protocol',
+    component: 'JDictSelectTag',
+    componentProps:{
+        dictCode:"bus_protocol,name,id"
+     },
+  },
+  {
+    label: '场景',
+    field: 'scene',
+    component: 'JDictSelectTag',
+    componentProps:{
+        dictCode:"bus_scene,name,id"
+     },
+  },
+  {
+    label: '账号',
+    field: 'account',
+    component: 'Input',
+  },
+  {
+    label: '密码',
+    field: 'password',
+    component: 'Input',
+  },
   {
     label: 'IP地址',
     field: 'ip',
@@ -51,6 +167,14 @@ export const formSchema: FormSchema[] = [
     component: 'JDictSelectTag',
     componentProps:{
         dictCode:"bus_region,name,id"
+     },
+  },
+  {
+    label: '平台',
+    field: 'platform',
+    component: 'JDictSelectTag',
+    componentProps:{
+        dictCode:"bus_platform,name,id"
      },
   },
   {

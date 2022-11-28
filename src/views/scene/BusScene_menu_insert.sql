@@ -3,24 +3,24 @@
 
 
 INSERT INTO sys_permission(id, parent_id, name, url, component, component_name, redirect, menu_type, perms, perms_type, sort_no, always_show, icon, is_route, is_leaf, keep_alive, hidden, hide_tab, description, status, del_flag, rule_flag, create_by, create_time, update_by, update_time, internal_or_external) 
-VALUES ('2022112711485430030', NULL, '场景表', '/depository/busSceneList', 'depository/BusSceneList', NULL, NULL, 0, NULL, '1', 1.00, 0, NULL, 1, 1, 0, 0, 0, NULL, '1', 0, 0, 'admin', '2022-11-27 11:48:03', NULL, NULL, 0);
+VALUES ('2022112812317380150', NULL, '场景表', '/depository/busSceneList', 'depository/BusSceneList', NULL, NULL, 0, NULL, '1', 0.00, 0, NULL, 1, 0, 0, 0, 0, NULL, '1', 0, 0, 'admin', '2022-11-28 12:31:15', NULL, NULL, 0);
 
 -- 权限控制sql
 -- 新增
 INSERT INTO sys_permission(id, parent_id, name, url, component, is_route, component_name, redirect, menu_type, perms, perms_type, sort_no, always_show, icon, is_leaf, keep_alive, hidden, hide_tab, description, create_by, create_time, update_by, update_time, del_flag, rule_flag, status, internal_or_external)
-VALUES ('2022112711485430031', '2022112711485430030', '添加场景表', NULL, NULL, 0, NULL, NULL, 2, 'org.jeecg.modules.demo:bus_scene:add', '1', NULL, 0, NULL, 1, 0, 0, 0, NULL, 'admin', '2022-11-27 11:48:03', NULL, NULL, 0, 0, '1', 0);
+VALUES ('2022112812317390151', '2022112812317380150', '添加场景表', NULL, NULL, 0, NULL, NULL, 2, 'depository:bus_scene:add', '1', NULL, 0, NULL, 1, 0, 0, 0, NULL, 'admin', '2022-11-28 12:31:15', NULL, NULL, 0, 0, '1', 0);
 -- 编辑
 INSERT INTO sys_permission(id, parent_id, name, url, component, is_route, component_name, redirect, menu_type, perms, perms_type, sort_no, always_show, icon, is_leaf, keep_alive, hidden, hide_tab, description, create_by, create_time, update_by, update_time, del_flag, rule_flag, status, internal_or_external)
-VALUES ('2022112711485430032', '2022112711485430030', '编辑场景表', NULL, NULL, 0, NULL, NULL, 2, 'org.jeecg.modules.demo:bus_scene:edit', '1', NULL, 0, NULL, 1, 0, 0, 0, NULL, 'admin', '2022-11-27 11:48:03', NULL, NULL, 0, 0, '1', 0);
+VALUES ('2022112812317390152', '2022112812317380150', '编辑场景表', NULL, NULL, 0, NULL, NULL, 2, 'depository:bus_scene:edit', '1', NULL, 0, NULL, 1, 0, 0, 0, NULL, 'admin', '2022-11-28 12:31:15', NULL, NULL, 0, 0, '1', 0);
 -- 删除
 INSERT INTO sys_permission(id, parent_id, name, url, component, is_route, component_name, redirect, menu_type, perms, perms_type, sort_no, always_show, icon, is_leaf, keep_alive, hidden, hide_tab, description, create_by, create_time, update_by, update_time, del_flag, rule_flag, status, internal_or_external)
-VALUES ('2022112711485430033', '2022112711485430030', '删除场景表', NULL, NULL, 0, NULL, NULL, 2, 'org.jeecg.modules.demo:bus_scene:delete', '1', NULL, 0, NULL, 1, 0, 0, 0, NULL, 'admin', '2022-11-27 11:48:03', NULL, NULL, 0, 0, '1', 0);
+VALUES ('2022112812317390153', '2022112812317380150', '删除场景表', NULL, NULL, 0, NULL, NULL, 2, 'depository:bus_scene:delete', '1', NULL, 0, NULL, 1, 0, 0, 0, NULL, 'admin', '2022-11-28 12:31:15', NULL, NULL, 0, 0, '1', 0);
 -- 批量删除
 INSERT INTO sys_permission(id, parent_id, name, url, component, is_route, component_name, redirect, menu_type, perms, perms_type, sort_no, always_show, icon, is_leaf, keep_alive, hidden, hide_tab, description, create_by, create_time, update_by, update_time, del_flag, rule_flag, status, internal_or_external)
-VALUES ('2022112711485430034', '2022112711485430030', '批量删除场景表', NULL, NULL, 0, NULL, NULL, 2, 'org.jeecg.modules.demo:bus_scene:deleteBatch', '1', NULL, 0, NULL, 1, 0, 0, 0, NULL, 'admin', '2022-11-27 11:48:03', NULL, NULL, 0, 0, '1', 0);
+VALUES ('2022112812317390154', '2022112812317380150', '批量删除场景表', NULL, NULL, 0, NULL, NULL, 2, 'depository:bus_scene:deleteBatch', '1', NULL, 0, NULL, 1, 0, 0, 0, NULL, 'admin', '2022-11-28 12:31:15', NULL, NULL, 0, 0, '1', 0);
 -- 导出excel
 INSERT INTO sys_permission(id, parent_id, name, url, component, is_route, component_name, redirect, menu_type, perms, perms_type, sort_no, always_show, icon, is_leaf, keep_alive, hidden, hide_tab, description, create_by, create_time, update_by, update_time, del_flag, rule_flag, status, internal_or_external)
-VALUES ('2022112711485440035', '2022112711485430030', '导出excel_场景表', NULL, NULL, 0, NULL, NULL, 2, 'org.jeecg.modules.demo:bus_scene:exportXls', '1', NULL, 0, NULL, 1, 0, 0, 0, NULL, 'admin', '2022-11-27 11:48:03', NULL, NULL, 0, 0, '1', 0);
+VALUES ('2022112812317400155', '2022112812317380150', '导出excel_场景表', NULL, NULL, 0, NULL, NULL, 2, 'depository:bus_scene:exportXls', '1', NULL, 0, NULL, 1, 0, 0, 0, NULL, 'admin', '2022-11-28 12:31:15', NULL, NULL, 0, 0, '1', 0);
 -- 导入excel
 INSERT INTO sys_permission(id, parent_id, name, url, component, is_route, component_name, redirect, menu_type, perms, perms_type, sort_no, always_show, icon, is_leaf, keep_alive, hidden, hide_tab, description, create_by, create_time, update_by, update_time, del_flag, rule_flag, status, internal_or_external)
-VALUES ('2022112711485440036', '2022112711485430030', '导入excel_场景表', NULL, NULL, 0, NULL, NULL, 2, 'org.jeecg.modules.demo:bus_scene:importExcel', '1', NULL, 0, NULL, 1, 0, 0, 0, NULL, 'admin', '2022-11-27 11:48:03', NULL, NULL, 0, 0, '1', 0);
+VALUES ('2022112812317400156', '2022112812317380150', '导入excel_场景表', NULL, NULL, 0, NULL, NULL, 2, 'depository:bus_scene:importExcel', '1', NULL, 0, NULL, 1, 0, 0, 0, NULL, 'admin', '2022-11-28 12:31:15', NULL, NULL, 0, 0, '1', 0);

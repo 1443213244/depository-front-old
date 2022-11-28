@@ -142,7 +142,7 @@ export function dispatchEvent(options: dispatchEventOptions) {
           }
         }
       }
-    }, 16);
+    }, 10);
   } else {
     console.warn('【JVxeTable】dispatchEvent 获取 cell 失败');
   }

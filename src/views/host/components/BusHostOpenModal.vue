@@ -1,8 +1,8 @@
 <template>
   <div>
     <a-modal v-model:visible="visible" title="开通主机" @ok="handleOk" width="1000px" @cancel="cancel">
-      <a-form ref="formRef" :model="formState" name="horizontal_login" class="hostfrom" autocomplete="off" :label-col="{ span: 6 }"
-        :wrapper-col="{ span: 18 }">
+      <a-form ref="formRef" :model="formState" name="horizontal_login" class="hostfrom" autocomplete="off"
+        :label-col="{ span: 6 }" :wrapper-col="{ span: 18 }">
         <a-form-item label="地区">
           <a-tree-select v-model:value="formState.region" show-search style="width: 63%"
             :dropdown-style="{ maxHeight: '400px', overflow: 'auto' }" placeholder="选择地区" allow-clear
@@ -19,7 +19,8 @@
           </a-radio-group>
         </a-form-item>
         <a-form-item label="账号" name="account" :rules="[{ message: '请选择账号!' }]">
-          <a-select size="middle" style="width: 200px" :options="accounts" v-model:value="formState.account" plplaceholder="选择地区"></a-select>
+          <a-select size="middle" style="width: 200px" :options="accounts" v-model:value="formState.account"
+            plplaceholder="选择地区"></a-select>
         </a-form-item>
         <a-form-item label="带宽" name="bw">
           <a-row>
@@ -31,6 +32,9 @@
             </a-col>
           </a-row>
         </a-form-item>
+        <a-form-item label="使用场景">
+          <a-select v-model:value="formState.secene" :options="secens" style="width: 120px"></a-select>
+        </a-form-item>
       </a-form>
     </a-modal>
   </div>
@@ -39,6 +43,7 @@
 import { defineComponent, ref, watch, reactive, onMounted } from 'vue';
 import type { SelectProps, TreeSelectProps } from 'ant-design-vue';
 import { getChildList, availablePlatforms } from '../../region/BusRegion.api';
+import { list } from '../../scene/BusScene.api';
 import { getAccount } from '../../platform/BusPlatform.api';
 import { openHost } from '../BusHost.api';
 
@@ -48,6 +53,7 @@ interface FormState {
   account: string;
   region: string;
   bw: string;
+  secene: string;
 }
 
 export default defineComponent({
@@ -62,12 +68,14 @@ export default defineComponent({
     const treeData = ref<TreeSelectProps['treeData']>();
     const platforms = ref()
     const accounts = ref<SelectProps['options']>();
+    const secens = ref<SelectProps['options']>();
 
     const formState = reactive<FormState>({
       platform: '',
       account: '',
       region: '1581479937965420545',
       bw: '10',
+      secene: '',
     });
 
     const visible = ref<boolean>(false);
@@ -93,9 +101,23 @@ export default defineComponent({
       return tree;
     };
 
+    const getScene = (data) => {
+      const secenArry: Array<any> = [];
+      formState.secene = data[0].id;
+      data.forEach(element => {
+        const seceneMap = new Map();
+        seceneMap.set('label', element.name);
+        seceneMap.set('value', element.id);
+        secenArry.push(Object.fromEntries(seceneMap));
+      });
+      return secenArry;
+    }
+
     onMounted(async () => {
       const regions = await getChildList();
       treeData.value = formartTree(regions.records, '0');
+      const scenes = await list();
+      secens.value = getScene(scenes.records);
     });
 
     const getPlatform = () => {
@@ -114,11 +136,11 @@ export default defineComponent({
         const taccounts: Array<any> = []
         res.forEach(item => {
           const map = new Map()
-          map.set('value',item.id)
-          map.set('label',item.account)
+          map.set('value', item.id)
+          map.set('label', item.account)
           taccounts.push(Object.fromEntries(map))
         });
-        if(taccounts.length > 0){
+        if (taccounts.length > 0) {
           formState.account = taccounts[0].value
           accounts.value = taccounts
         }
@@ -132,7 +154,7 @@ export default defineComponent({
       formState.region = '1581479937965420545';
       getPlatform();
     };
-   
+
 
     const changeRegion = () => {
       getPlatform()
@@ -152,7 +174,8 @@ export default defineComponent({
 
     const handleOk = (e: MouseEvent) => {
       openHost(formState)
-      context.emit("update:show", false)
+      console.log(formState)
+      context.emit("update:show", false);
       visible.value = false;
       resetForm();
     };
@@ -169,8 +192,10 @@ export default defineComponent({
       showModal,
       platforms,
       accounts,
+      secens,
       formRef,
       getPlatform,
+      getScene,
       resetForm,
       getAccounts,
       changeRegion,

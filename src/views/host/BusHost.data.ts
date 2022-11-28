@@ -119,6 +119,33 @@ export const searchFormSchema: FormSchema[] = [
       },
       colProps: {span: 6},
  	},
+	{
+      label: "自动续费",
+      field: "autoRenew",
+      component: 'JDictSelectTag',
+      componentProps:{
+          dictCode:"auto_renew"
+      },
+      colProps: {span: 6},
+ 	},
+	{
+      label: "状态",
+      field: "status",
+      component: 'JDictSelectTag',
+      componentProps:{
+          dictCode:"instance_status"
+      },
+      colProps: {span: 6},
+ 	},
+	{
+      label: "使用场景",
+      field: "scene",
+      component: 'JDictSelectTag',
+      componentProps:{
+          dictCode:"bus_scene,name,id"
+      },
+      colProps: {span: 6},
+ 	},
      {
       label: "创建日期",
       field: "createTime",
@@ -210,7 +237,7 @@ export const formSchema: FormSchema[] = [
     field: 'scene',
     component: 'JDictSelectTag',
     componentProps:{
-        dictCode:"scene"
+        dictCode:"bus_scene,name,id"
      },
   },
   {
@@ -245,7 +272,9 @@ export const busIpColumns: JVxeColumn[] = [
     {
       title: '是否是主IP',
       key: 'isMain',
-      type: JVxeTypes.inputNumber,
+      type: JVxeTypes.select,
+      options:[],
+      dictCode:"is_main",
       width:"200px",
       placeholder: '请输入${title}',
       defaultValue:'',

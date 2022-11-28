@@ -88,7 +88,5 @@ export const openHost = (params)=>{
 }
 
 export const spuglogin = (params)=>{
-  defHttp.post({url:Api.spugLogin, params}).then((data) =>{
-    console.log("X-Token："+data);
-  })
+  defHttp.post({url:Api.spugLogin, params})
 }

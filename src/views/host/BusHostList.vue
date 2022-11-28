@@ -8,7 +8,6 @@
         <a-button type="primary" @click="handleAdd" preIcon="ant-design:plus-outlined"> 新增</a-button>
         <a-button type="primary" preIcon="ant-design:export-outlined" @click="onExportXls"> 导出</a-button>
         <j-upload-button type="primary" preIcon="ant-design:import-outlined" @click="onImportXls">导入</j-upload-button>
-        <a-button type="primary" preIcon="ant-design:export-outlined" @click="onExportXls"> 导出</a-button>
         <a-button type="primary" preIcon="ant-design:desktop-outlined" @click="openTerminal">SSH终端</a-button>
         <a-dropdown v-if="selectedRowKeys.length > 0">
           <template #overlay>
@@ -49,30 +48,22 @@
 </template>
 
 <script lang="ts" name="depository-busHost" setup>
-import {ref, computed, unref, reactive} from 'vue';
+import { ref, computed, unref, reactive } from 'vue';
 import { BasicTable, useTable, TableAction } from '/@/components/Table';
 import { useListPage } from '/@/hooks/system/useListPage'
 import { useModal } from '/@/components/Modal';
 import BusHostModal from './components/BusHostModal.vue'
 import { columns, searchFormSchema } from './BusHost.data';
-import {
-  list,
-  deleteOne,
-  batchDelete,
-  getImportUrl,
-  getExportUrl,
-  destroy,
-  spuglogin
-} from './BusHost.api';
 import { downloadFile } from '/@/utils/common/renderUtils';
 import BusHostOpenModal from './components/BusHostOpenModal.vue';
+import { list, deleteOne, batchDelete, getImportUrl, getExportUrl, destroy, spuglogin} from './BusHost.api';
 const checkedKeys = ref<Array<string | number>>([]);
 //注册model
 const [registerModal, { openModal }] = useModal();
 //注册table数据
 const { prefixCls, tableContext, onExportXls, onImportXls } = useListPage({
   tableProps: {
-    title: '主机表',
+    title: 'bus_host',
     api: list,
     columns,
     canResize: false,
@@ -84,6 +75,8 @@ const { prefixCls, tableContext, onExportXls, onImportXls } = useListPage({
       fieldMapToNumber: [
       ],
       fieldMapToTime: [
+        ['createTime', ['createTime_begin', 'createTime_end'], 'YYYY-MM-DD'],
+        ['expire', ['expire_begin', 'expire_end'], 'YYYY-MM-DD'],
       ],
     },
     actionColumn: {
@@ -92,7 +85,7 @@ const { prefixCls, tableContext, onExportXls, onImportXls } = useListPage({
     },
   },
   exportConfig: {
-    name: "主机表",
+    name: "bus_host",
     url: getExportUrl,
   },
   importConfig: {
@@ -104,8 +97,8 @@ const { prefixCls, tableContext, onExportXls, onImportXls } = useListPage({
 const [registerTable, { reload }, { rowSelection, selectedRowKeys }] = tableContext
 const visible = ref<boolean>(false)
 const spug = reactive({
-  username : "esong",
-  password : "esong123"
+  username: "rexchou",
+  password: "Esong@2022!"
 })
 /**
  * 开通主机事件
@@ -113,7 +106,6 @@ const spug = reactive({
 function handleOpen() {
   visible.value = true;
 }
-
 /**
  * 新增事件
  */
@@ -196,24 +188,22 @@ function getDropDownAction(record) {
         title: '是否确认销毁',
         confirm: handleDestroy.bind(null, record),
       },
-
     },
-
     {
       label: '删除',
       popConfirm: {
         title: '是否确认删除',
         confirm: handleDelete.bind(null, record),
-      },
-
+      }
     },
-
   ]
 }
+
 function openTerminal() {
-  spuglogin(spug);
-  window.open('http://localhost:3000/ssh')
-}
+      spuglogin(spug);
+      window.open('http://127.0.0.1:3000/ssh')
+    }
+
 </script>
 
 <style scoped>

@@ -222,11 +222,11 @@ export const formSchema: FormSchema[] = [
         dictCode:"instance_status"
      },
   },
-  {
-    label: '已使用流量',
-    field: 'used',
-    component: 'InputNumber',
-  },
+  // {
+  //   label: '已使用流量',
+  //   field: 'used',
+  //   component: 'InputNumber',
+  // },
   {
     label: '流量上限',
     field: 'traffic',

@@ -50,6 +50,11 @@ export const columns: BasicColumn[] = [
     dataIndex: 'departIds_dictText',
   },
   {
+    title: '余额',
+    width: 150,
+    dataIndex: 'balance',
+  },
+  {
     title: '状态',
     dataIndex: 'status_dictText',
     width: 80,
@@ -302,6 +307,11 @@ export const formSchema: FormSchema[] = [
     field: 'telephone',
     component: 'Input',
     rules: [{ pattern: /^0\d{2,3}-[1-9]\d{6,7}$/, message: '请输入正确的座机号码' }],
+  },
+  {
+    label: '余额',
+    field: 'balance',
+    component: 'Input',
   },
   {
     label: '工作流引擎',

@@ -51,6 +51,11 @@ export const columns: BasicColumn[] = [
     dataIndex: 'payStatus_dictText'
    },
    {
+     title: '订单状态',
+     align:"center",
+     dataIndex: 'orderStatus_dictText'
+   },
+   {
     title: '创建人',
     align:"center",
     dataIndex: 'createBy'
@@ -137,6 +142,14 @@ export const formSchema: FormSchema[] = [
     componentProps:{
         dictCode:"pay_status"
      },
+  },
+  {
+    label: '订单状态',
+    field: 'orderStatus',
+    component: 'JDictSelectTag',
+    componentProps:{
+      dictCode:"order_status"
+    },
   },
   {
     label: '到期时间',

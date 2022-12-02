@@ -1,0 +1,195 @@
+import {BasicColumn} from '/@/components/Table';
+import {FormSchema} from '/@/components/Table';
+import { rules} from '/@/utils/helper/validator';
+import { render } from '/@/utils/common/renderUtils';
+import {JVxeTypes,JVxeColumn} from '/@/components/jeecg/JVxeTable/types'
+//列表数据
+export const columns: BasicColumn[] = [
+   {
+    title: '场景',
+    align:"center",
+    dataIndex: 'scene_dictText'
+   },
+   {
+    title: '协议',
+    align:"center",
+    dataIndex: 'protocol_dictText'
+   },
+   {
+    title: '地区',
+    align:"center",
+    dataIndex: 'region_dictText'
+   },
+   {
+    title: '平台',
+    align:"center",
+    dataIndex: 'platform_dictText'
+   },
+   {
+    title: '专线',
+    align:"center",
+    dataIndex: 'dedicated'
+   },
+   {
+    title: '时长',
+    align:"center",
+    dataIndex: 'duration_dictText'
+   },
+   {
+    title: '订单金额',
+    align:"center",
+    dataIndex: 'amount'
+   },
+   {
+    title: '支付方式',
+    align:"center",
+    dataIndex: 'payChannel_dictText'
+   },
+   {
+    title: '支付状态',
+    align:"center",
+    dataIndex: 'payStatus_dictText'
+   },
+   {
+    title: '创建人',
+    align:"center",
+    dataIndex: 'createBy'
+   },
+   {
+    title: '创建日期',
+    align:"center",
+    dataIndex: 'createTime'
+   },
+   {
+    title: '到期时间',
+    align:"center",
+    dataIndex: 'expire'
+   },
+];
+//查询数据
+export const searchFormSchema: FormSchema[] = [
+];
+//表单数据
+export const formSchema: FormSchema[] = [
+  {
+    label: '场景',
+    field: 'scene',
+    component: 'JDictSelectTag',
+    componentProps:{
+        dictCode:"bus_scene,name,id"
+     },
+  },
+  {
+    label: '协议',
+    field: 'protocol',
+    component: 'JDictSelectTag',
+    componentProps:{
+        dictCode:"bus_protocol,name,id"
+     },
+  },
+  {
+    label: '地区',
+    field: 'region',
+    component: 'JTreeSelect',
+    componentProps:{
+        dict:"bus_region,name,id",
+        pidValue:"0",
+    },
+  },
+  {
+    label: '平台',
+    field: 'platform',
+    component: 'JDictSelectTag',
+    componentProps:{
+        dictCode:"bus_platform,name,id"
+     },
+  },
+  {
+    label: '专线',
+    field: 'dedicated',
+    component: 'Input',
+  },
+  {
+    label: '时长',
+    field: 'duration',
+    component: 'JDictSelectTag',
+    componentProps:{
+        dictCode:"bus_duration,duration,id"
+     },
+  },
+  {
+    label: '订单金额',
+    field: 'amount',
+    component: 'Input',
+  },
+  {
+    label: '支付方式',
+    field: 'payChannel',
+    component: 'JDictSelectTag',
+    componentProps:{
+        dictCode:"pay_channel"
+     },
+  },
+  {
+    label: '支付状态',
+    field: 'payStatus',
+    component: 'JDictSelectTag',
+    componentProps:{
+        dictCode:"pay_status"
+     },
+  },
+  {
+    label: '到期时间',
+    field: 'expire',
+    component: 'DatePicker',
+    componentProps: {
+       showTime:true,
+       valueFormat: 'YYYY-MM-DD HH:mm:ss'
+     },
+  },
+	// TODO 主键隐藏字段，目前写死为ID
+	{
+	  label: '',
+	  field: 'id',
+	  component: 'Input',
+	  show: false
+	},
+];
+//子表单数据
+//子表表格配置
+export const busOrderDetailColumns: JVxeColumn[] = [
+    {
+      title: '产品名称',
+      key: 'productName',
+      type: JVxeTypes.input,
+      width:"200px",
+      placeholder: '请输入${title}',
+      defaultValue:'',
+    },
+    {
+      title: '价格',
+      key: 'price',
+      type: JVxeTypes.inputNumber,
+      width:"200px",
+      placeholder: '请输入${title}',
+      defaultValue:'',
+    },
+    {
+      title: '数量',
+      key: 'quantity',
+      type: JVxeTypes.inputNumber,
+      width:"200px",
+      placeholder: '请输入${title}',
+      defaultValue:'',
+    },
+  ]
+
+
+/**
+* 流程表单调用这个方法获取formSchema
+* @param param
+*/
+export function getBpmFormSchema(_formData): FormSchema[]{
+// 默认和原始表单保持一致 如果流程中配置了权限数据，这里需要单独处理formSchema
+  return formSchema;
+}

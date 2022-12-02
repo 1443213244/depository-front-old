@@ -26,7 +26,7 @@ export const columns: BasicColumn[] = [
     dataIndex: 'platform_dictText'
    },
    {
-    title: '专线',
+    title: '专线带宽',
     align:"center",
     dataIndex: 'dedicated'
    },
@@ -105,7 +105,7 @@ export const formSchema: FormSchema[] = [
      },
   },
   {
-    label: '专线',
+    label: '专线带宽',
     field: 'dedicated',
     component: 'Input',
   },

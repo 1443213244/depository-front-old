@@ -3,7 +3,7 @@
       <BasicForm @register="registerForm" ref="formRef"/>
   <!-- 子表单区域 -->
     <a-tabs v-model:activeKey="activeKey" animated @change="handleChangeTabs">
-      <a-tab-pane tab="IP详情表" key="busOrderDetail" :forceRender="true">
+      <a-tab-pane tab="订单详情表" key="busOrderDetail" :forceRender="true">
         <JVxeTable
           keep-source
           resizable
@@ -17,21 +17,6 @@
           :disabled="formDisabled"
           :toolbar="true"
           />
-      </a-tab-pane>
-      <a-tab-pane tab="专线详情表" key="busOrderDetail" :forceRender="true">
-        <JVxeTable
-          keep-source
-          resizable
-          ref="busOrderDetail"
-          :loading="busOrderDetailTable.loading"
-          :columns="busOrderDetailTable.columns"
-          :dataSource="busOrderDetailTable.dataSource"
-          :height="340"
-          :rowNumber="true"
-          :rowSelection="true"
-          :disabled="formDisabled"
-          :toolbar="true"
-        />
       </a-tab-pane>
     </a-tabs>
   </BasicModal>

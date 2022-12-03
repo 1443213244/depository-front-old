@@ -50,14 +50,7 @@
   import {useModal} from '/@/components/Modal';
   import BusOrderModal from './components/BusOrderModal.vue'
   import {columns, searchFormSchema} from './BusOrder.data';
-  import {
-    list,
-    deleteOne,
-    batchDelete,
-    getImportUrl,
-    getExportUrl,
-    saveOrUpdate
-  } from './BusOrder.api';
+  import {list, deleteOne, batchDelete, getImportUrl,getExportUrl} from './BusOrder.api';
   import {downloadFile} from '/@/utils/common/renderUtils';
   const checkedKeys = ref<Array<string | number>>([]);
   //注册model
@@ -125,14 +118,6 @@
        showFooter: false,
      });
    }
-
-  /**
-   * 取消订单
-   * @param record
-   */
-   async function handleCancel(record: Recordable) {
-     await saveOrUpdate(record,true);
-   }
    /**
     * 删除事件
     */
@@ -172,21 +157,13 @@
       {
         label: '详情',
         onClick: handleDetail.bind(null, record),
-      },
-      {
-        label: '取消订单',
+      }, {
+        label: '删除',
         popConfirm: {
-          title: '是否取消订单',
-          confirm: handleCancel.bind(null, record),
+          title: '是否确认删除',
+          confirm: handleDelete.bind(null, record),
         }
-      },
-      // {
-      //   label: '删除',
-      //   popConfirm: {
-      //     title: '是否确认删除',
-      //     confirm: handleDelete.bind(null, record),
-      //   }
-      // }
+      }
     ]
   }
 

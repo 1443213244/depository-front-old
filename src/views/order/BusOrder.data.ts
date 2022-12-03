@@ -51,11 +51,6 @@ export const columns: BasicColumn[] = [
     dataIndex: 'payStatus_dictText'
    },
    {
-     title: '订单状态',
-     align:"center",
-     dataIndex: 'orderStatus_dictText'
-   },
-   {
     title: '创建人',
     align:"center",
     dataIndex: 'createBy'
@@ -112,7 +107,7 @@ export const formSchema: FormSchema[] = [
   {
     label: '专线带宽',
     field: 'dedicated',
-    component: 'Input',
+    component: 'InputNumber',
   },
   {
     label: '时长',
@@ -123,41 +118,11 @@ export const formSchema: FormSchema[] = [
      },
   },
   {
-    label: '订单金额',
-    field: 'amount',
-    component: 'Input',
-  },
-  {
     label: '支付方式',
     field: 'payChannel',
     component: 'JDictSelectTag',
     componentProps:{
         dictCode:"pay_channel"
-     },
-  },
-  {
-    label: '支付状态',
-    field: 'payStatus',
-    component: 'JDictSelectTag',
-    componentProps:{
-        dictCode:"pay_status"
-     },
-  },
-  {
-    label: '订单状态',
-    field: 'orderStatus',
-    component: 'JDictSelectTag',
-    componentProps:{
-      dictCode:"order_status"
-    },
-  },
-  {
-    label: '到期时间',
-    field: 'expire',
-    component: 'DatePicker',
-    componentProps: {
-       showTime:true,
-       valueFormat: 'YYYY-MM-DD HH:mm:ss'
      },
   },
 	// TODO 主键隐藏字段，目前写死为ID

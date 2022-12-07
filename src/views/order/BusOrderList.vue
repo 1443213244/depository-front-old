@@ -52,6 +52,8 @@
   import {columns, searchFormSchema} from './BusOrder.data';
   import {list, deleteOne, batchDelete, getImportUrl,getExportUrl} from './BusOrder.api';
   import {downloadFile} from '/@/utils/common/renderUtils';
+  import {cancelOne} from "/@/views/order/BusOrder.api";
+
   const checkedKeys = ref<Array<string | number>>([]);
   //注册model
   const [registerModal, {openModal}] = useModal();
@@ -124,6 +126,12 @@
   async function handleDelete(record) {
      await deleteOne({id: record.id}, handleSuccess);
    }
+  /**
+   * 取消订单
+   */
+  async function handleCancelOrder(record) {
+    await cancelOne({ id: record.id, orderStatus: 1 }, handleSuccess);
+  }
    /**
     * 批量删除事件
     */
@@ -157,11 +165,18 @@
       {
         label: '详情',
         onClick: handleDetail.bind(null, record),
-      }, {
+      },/* {
         label: '删除',
         popConfirm: {
           title: '是否确认删除',
           confirm: handleDelete.bind(null, record),
+        }
+      }*/
+      {
+        label: '取消订单',
+        popConfirm: {
+          title: '是否取消订单',
+          confirm: handleCancelOrder.bind(null, record),
         }
       }
     ]

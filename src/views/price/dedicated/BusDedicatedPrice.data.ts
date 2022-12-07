@@ -19,6 +19,11 @@ export const columns: BasicColumn[] = [
     align:"center",
     dataIndex: 'price'
    },
+  {
+    title: '折扣',
+    align:"center",
+    dataIndex: 'discount'
+  },
    {
     title: '最小带宽(M)',
     align:"center",
@@ -46,6 +51,11 @@ export const formSchema: FormSchema[] = [
   {
     label: '价格',
     field: 'price',
+    component: 'InputNumber',
+  },
+  {
+    label: '折扣',
+    field: 'discount',
     component: 'InputNumber',
   },
   {

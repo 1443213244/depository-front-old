@@ -16,6 +16,7 @@ enum Api {
   openHost = '/depository/busHost/openHost',
   destroy = '/depository/busHost/destroy',
   spugLogin = '/depository/busHost/spugLogin',
+  soldOutOne = '/depository/busHost/soldOut',
 }
 /**
  * 导出api
@@ -90,3 +91,12 @@ export const openHost = (params)=>{
 export const spuglogin = (params)=>{
   defHttp.post({url:Api.spugLogin, params})
 }
+
+/**
+ * 主机下架
+ */
+export const soldOutOne = (params, handleSuccess) => {
+  return defHttp.post({ url: Api.soldOutOne, params }).then(() => {
+    handleSuccess();
+  });
+};

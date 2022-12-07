@@ -265,7 +265,6 @@ export const busIpColumns: JVxeColumn[] = [
       title: 'IP地址',
       key: 'ip',
       type: JVxeTypes.input,
-      width:"200px",
       placeholder: '请输入${title}',
       defaultValue:'',
     },
@@ -275,10 +274,23 @@ export const busIpColumns: JVxeColumn[] = [
       type: JVxeTypes.select,
       options:[],
       dictCode:"is_main",
-      width:"200px",
       placeholder: '请输入${title}',
       defaultValue:'',
     },
+  {
+    title: '代理生成数量',
+    key: 'proxyAmount',
+    type: JVxeTypes.input,
+    placeholder: '请输入${title}',
+    defaultValue:'',
+  },
+  {
+    title: '可出售数量',
+    key: 'saleAmount',
+    type: JVxeTypes.input,
+    placeholder: '请输入${title}',
+    defaultValue:'',
+  }
   ]
 
 

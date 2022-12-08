@@ -55,9 +55,24 @@ export const columns: BasicColumn[] = [
     dataIndex: 'isAvailable_dictText'
    },
    {
+    title: '订单ID',
+    align:"center",
+    dataIndex: 'orderId'
+   },
+   {
     title: '创建人',
     align:"center",
     dataIndex: 'createBy'
+   },
+   {
+    title: '创建日期',
+    align:"center",
+    dataIndex: 'createTime'
+   },
+   {
+    title: '到期时间',
+    align:"center",
+    dataIndex: 'expire'
    },
 ];
 //查询数据
@@ -81,6 +96,12 @@ export const searchFormSchema: FormSchema[] = [
       colProps: {span: 6},
  	},
 	{
+      label: "IP地址",
+      field: 'ip',
+      component: 'Input',
+      colProps: {span: 6},
+ 	},
+	{
       label: "端口",
       field: 'port',
       component: 'Input',
@@ -89,10 +110,7 @@ export const searchFormSchema: FormSchema[] = [
 	{
       label: "地区",
       field: 'region',
-      component: 'JDictSelectTag',
-      componentProps:{
-          dictCode:"bus_region,name,id"
-      },
+      component: 'Input',
       colProps: {span: 6},
  	},
 	{
@@ -120,6 +138,18 @@ export const searchFormSchema: FormSchema[] = [
       componentProps:{
           dictCode:"is_available"
       },
+      colProps: {span: 6},
+ 	},
+	{
+      label: "订单ID",
+      field: 'orderId',
+      component: 'Input',
+      colProps: {span: 6},
+ 	},
+	{
+      label: "创建人",
+      field: 'createBy',
+      component: 'Input',
       colProps: {span: 6},
  	},
 ];
@@ -164,10 +194,11 @@ export const formSchema: FormSchema[] = [
   {
     label: '地区',
     field: 'region',
-    component: 'JDictSelectTag',
+    component: 'JTreeSelect',
     componentProps:{
-        dictCode:"bus_region,name,id"
-     },
+        dict:"bus_region,name,id",
+        pidValue:"0",
+    },
   },
   {
     label: '平台',
@@ -191,6 +222,20 @@ export const formSchema: FormSchema[] = [
     component: 'JDictSelectTag',
     componentProps:{
         dictCode:"is_available"
+     },
+  },
+  {
+    label: '订单ID',
+    field: 'orderId',
+    component: 'Input',
+  },
+  {
+    label: '到期时间',
+    field: 'expire',
+    component: 'DatePicker',
+    componentProps: {
+       showTime: true,
+       valueFormat: 'YYYY-MM-DD HH:mm:ss'
      },
   },
 	// TODO 主键隐藏字段，目前写死为ID

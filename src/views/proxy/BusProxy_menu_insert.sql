@@ -3,24 +3,24 @@
 
 
 INSERT INTO sys_permission(id, parent_id, name, url, component, component_name, redirect, menu_type, perms, perms_type, sort_no, always_show, icon, is_route, is_leaf, keep_alive, hidden, hide_tab, description, status, del_flag, rule_flag, create_by, create_time, update_by, update_time, internal_or_external) 
-VALUES ('2022112910481470420', NULL, '代理信息表', '/depository/busProxyList', 'depository/BusProxyList', NULL, NULL, 0, NULL, '1', 0.00, 0, NULL, 1, 0, 0, 0, 0, NULL, '1', 0, 0, 'admin', '2022-11-29 10:48:42', NULL, NULL, 0);
+VALUES ('2022120811284360110', NULL, '代理信息表', '/depository/busProxyList', 'depository/BusProxyList', NULL, NULL, 0, NULL, '1', 0.00, 0, NULL, 1, 0, 0, 0, 0, NULL, '1', 0, 0, 'admin', '2022-12-08 11:28:11', NULL, NULL, 0);
 
 -- 权限控制sql
 -- 新增
 INSERT INTO sys_permission(id, parent_id, name, url, component, is_route, component_name, redirect, menu_type, perms, perms_type, sort_no, always_show, icon, is_leaf, keep_alive, hidden, hide_tab, description, create_by, create_time, update_by, update_time, del_flag, rule_flag, status, internal_or_external)
-VALUES ('2022112910481480421', '2022112910481470420', '添加代理信息表', NULL, NULL, 0, NULL, NULL, 2, 'depository:bus_proxy:add', '1', NULL, 0, NULL, 1, 0, 0, 0, NULL, 'admin', '2022-11-29 10:48:42', NULL, NULL, 0, 0, '1', 0);
+VALUES ('2022120811284360111', '2022120811284360110', '添加代理信息表', NULL, NULL, 0, NULL, NULL, 2, 'depository:bus_proxy:add', '1', NULL, 0, NULL, 1, 0, 0, 0, NULL, 'admin', '2022-12-08 11:28:11', NULL, NULL, 0, 0, '1', 0);
 -- 编辑
 INSERT INTO sys_permission(id, parent_id, name, url, component, is_route, component_name, redirect, menu_type, perms, perms_type, sort_no, always_show, icon, is_leaf, keep_alive, hidden, hide_tab, description, create_by, create_time, update_by, update_time, del_flag, rule_flag, status, internal_or_external)
-VALUES ('2022112910481480422', '2022112910481470420', '编辑代理信息表', NULL, NULL, 0, NULL, NULL, 2, 'depository:bus_proxy:edit', '1', NULL, 0, NULL, 1, 0, 0, 0, NULL, 'admin', '2022-11-29 10:48:42', NULL, NULL, 0, 0, '1', 0);
+VALUES ('2022120811284360112', '2022120811284360110', '编辑代理信息表', NULL, NULL, 0, NULL, NULL, 2, 'depository:bus_proxy:edit', '1', NULL, 0, NULL, 1, 0, 0, 0, NULL, 'admin', '2022-12-08 11:28:11', NULL, NULL, 0, 0, '1', 0);
 -- 删除
 INSERT INTO sys_permission(id, parent_id, name, url, component, is_route, component_name, redirect, menu_type, perms, perms_type, sort_no, always_show, icon, is_leaf, keep_alive, hidden, hide_tab, description, create_by, create_time, update_by, update_time, del_flag, rule_flag, status, internal_or_external)
-VALUES ('2022112910481480423', '2022112910481470420', '删除代理信息表', NULL, NULL, 0, NULL, NULL, 2, 'depository:bus_proxy:delete', '1', NULL, 0, NULL, 1, 0, 0, 0, NULL, 'admin', '2022-11-29 10:48:42', NULL, NULL, 0, 0, '1', 0);
+VALUES ('2022120811284360113', '2022120811284360110', '删除代理信息表', NULL, NULL, 0, NULL, NULL, 2, 'depository:bus_proxy:delete', '1', NULL, 0, NULL, 1, 0, 0, 0, NULL, 'admin', '2022-12-08 11:28:11', NULL, NULL, 0, 0, '1', 0);
 -- 批量删除
 INSERT INTO sys_permission(id, parent_id, name, url, component, is_route, component_name, redirect, menu_type, perms, perms_type, sort_no, always_show, icon, is_leaf, keep_alive, hidden, hide_tab, description, create_by, create_time, update_by, update_time, del_flag, rule_flag, status, internal_or_external)
-VALUES ('2022112910481480424', '2022112910481470420', '批量删除代理信息表', NULL, NULL, 0, NULL, NULL, 2, 'depository:bus_proxy:deleteBatch', '1', NULL, 0, NULL, 1, 0, 0, 0, NULL, 'admin', '2022-11-29 10:48:42', NULL, NULL, 0, 0, '1', 0);
+VALUES ('2022120811284360114', '2022120811284360110', '批量删除代理信息表', NULL, NULL, 0, NULL, NULL, 2, 'depository:bus_proxy:deleteBatch', '1', NULL, 0, NULL, 1, 0, 0, 0, NULL, 'admin', '2022-12-08 11:28:11', NULL, NULL, 0, 0, '1', 0);
 -- 导出excel
 INSERT INTO sys_permission(id, parent_id, name, url, component, is_route, component_name, redirect, menu_type, perms, perms_type, sort_no, always_show, icon, is_leaf, keep_alive, hidden, hide_tab, description, create_by, create_time, update_by, update_time, del_flag, rule_flag, status, internal_or_external)
-VALUES ('2022112910481480425', '2022112910481470420', '导出excel_代理信息表', NULL, NULL, 0, NULL, NULL, 2, 'depository:bus_proxy:exportXls', '1', NULL, 0, NULL, 1, 0, 0, 0, NULL, 'admin', '2022-11-29 10:48:42', NULL, NULL, 0, 0, '1', 0);
+VALUES ('2022120811284360115', '2022120811284360110', '导出excel_代理信息表', NULL, NULL, 0, NULL, NULL, 2, 'depository:bus_proxy:exportXls', '1', NULL, 0, NULL, 1, 0, 0, 0, NULL, 'admin', '2022-12-08 11:28:11', NULL, NULL, 0, 0, '1', 0);
 -- 导入excel
 INSERT INTO sys_permission(id, parent_id, name, url, component, is_route, component_name, redirect, menu_type, perms, perms_type, sort_no, always_show, icon, is_leaf, keep_alive, hidden, hide_tab, description, create_by, create_time, update_by, update_time, del_flag, rule_flag, status, internal_or_external)
-VALUES ('2022112910481480426', '2022112910481470420', '导入excel_代理信息表', NULL, NULL, 0, NULL, NULL, 2, 'depository:bus_proxy:importExcel', '1', NULL, 0, NULL, 1, 0, 0, 0, NULL, 'admin', '2022-11-29 10:48:42', NULL, NULL, 0, 0, '1', 0);
+VALUES ('2022120811284360116', '2022120811284360110', '导入excel_代理信息表', NULL, NULL, 0, NULL, NULL, 2, 'depository:bus_proxy:importExcel', '1', NULL, 0, NULL, 1, 0, 0, 0, NULL, 'admin', '2022-12-08 11:28:11', NULL, NULL, 0, 0, '1', 0);

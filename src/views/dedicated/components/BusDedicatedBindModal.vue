@@ -3,7 +3,11 @@
     <a-modal v-model:visible="visible" title="绑定代理" @ok="handleOk" width="1000px" @cancel="cancel">
       <a-form ref="formRef" :model="formState" name="horizontal_login" class="hostfrom" autocomplete="off"
         :label-col="{ span: 6 }" :wrapper-col="{ span: 18 }">
-        <a-form-item label="选择代理IP">
+        <a-form-item label="选择代理IP" name="proxyID" :rules="{
+        required: true,
+        message: '代理IP不能为空',
+        trigger: 'blur',
+      }">
           <a-select v-model:value="formState.proxyID" :options="proxys" style="width: 120px"></a-select>
         </a-form-item>
       </a-form>
@@ -35,7 +39,6 @@ export default defineComponent({
     }
   },
   setup(props, context) {
-    console.log(context.attrs)
     const visible = ref<boolean>(false);
     const formRef = ref();
     const formState = reactive<FormState>({
@@ -52,13 +55,15 @@ export default defineComponent({
 
     const formatProxySelect = (data) => {
       const proxyArry: Array<any> = [];
-      data.forEach(element => {
-        const proxyMap = new Map();
-        proxyMap.set('label', element.ip)
-        proxyMap.set('value', element.id)
-        proxyArry.push(Object.fromEntries(proxyMap));
-      });
-      formState.proxyID = data[0].id;
+      if (data.length !== 0) {
+        data.forEach(element => {
+          const proxyMap = new Map();
+          proxyMap.set('label', element.ip)
+          proxyMap.set('value', element.id)
+          proxyArry.push(Object.fromEntries(proxyMap));
+        });
+        formState.proxyID = data[0].id;
+      }
       return proxyArry;
     }
 
@@ -68,6 +73,7 @@ export default defineComponent({
 
     watch(() => props.show, (newValue) => {
       visible.value = newValue;
+      formState.proxyID = '';
       formState.dedicatedId = props.record.id;
       getProxys({ sceneId: props.record.sceneId });
     })

@@ -20,7 +20,7 @@ export const columns: BasicColumn[] = [
     dataIndex: 'num'
   },
   {
-    title: '时长类型',
+    title: '时长单位',
     align:"center",
     dataIndex: 'type_dictText'
   }
@@ -46,7 +46,7 @@ export const formSchema: FormSchema[] = [
     component: 'InputNumber',
   },
   {
-    label: '时长类型',
+    label: '时长单位',
     field: 'type',
     component: 'JDictSelectTag',
     componentProps: {

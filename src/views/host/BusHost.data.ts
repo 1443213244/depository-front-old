@@ -269,7 +269,7 @@ export const busIpColumns: JVxeColumn[] = [
       defaultValue:'',
     },
     {
-      title: '是否是主IP',
+      title: 'IP分类',
       key: 'isMain',
       type: JVxeTypes.select,
       options:[],
@@ -278,15 +278,15 @@ export const busIpColumns: JVxeColumn[] = [
       defaultValue:'',
     },
   {
-    title: '代理生成数量',
-    key: 'proxyAmount',
+    title: '最多出售代理数量',
+    key: 'saleLimit',
     type: JVxeTypes.input,
     placeholder: '请输入${title}',
     defaultValue:'',
   },
   {
-    title: '可出售数量',
-    key: 'saleAmount',
+    title: '已出售代理数量',
+    key: 'saleCount',
     type: JVxeTypes.input,
     placeholder: '请输入${title}',
     defaultValue:'',

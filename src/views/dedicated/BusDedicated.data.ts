@@ -157,16 +157,6 @@ export const formSchema: FormSchema[] = [
      },
   },
   {
-    label: '端口',
-    field: 'port',
-    component: 'InputNumber',
-    dynamicRules: ({model,schema}) => {
-          return [
-                 { required: true, message: '请输入端口!'},
-          ];
-     },
-  },
-  {
     label: '带宽(M)',
     field: 'bw',
     component: 'InputNumber',

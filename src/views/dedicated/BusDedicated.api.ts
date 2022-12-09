@@ -7,6 +7,8 @@ enum Api {
   list = '/depository/busDedicated/list',
   save='/depository/busDedicated/add',
   edit='/depository/busDedicated/edit',
+  unbind = '/depository/busDedicated/unbind',
+  bind = '/depository/busDedicated/bind',
   deleteOne = '/depository/busDedicated/delete',
   deleteBatch = '/depository/busDedicated/deleteBatch',
   importExcel = '/depository/busDedicated/importExcel',
@@ -35,6 +37,22 @@ export const deleteOne = (params,handleSuccess) => {
   return defHttp.delete({url: Api.deleteOne, params}, {joinParamsToUrl: true}).then(() => {
     handleSuccess();
   });
+}
+
+/**
+ * 解绑代理
+ */
+ export const unbind = (params,handleSuccess) => {
+  return defHttp.get({url: Api.unbind, params}, {joinParamsToUrl: true}).then(() => {
+    handleSuccess();
+  });
+}
+
+/**
+ * 绑定代理
+ */
+ export const bind = (params) => {
+  return defHttp.get({url: Api.bind, params}, {joinParamsToUrl: true});
 }
 /**
  * 批量删除

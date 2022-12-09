@@ -41,16 +41,6 @@ export const columns: BasicColumn[] = [
     dataIndex: 'amount'
    },
    {
-    title: '优惠金额',
-    align:"center",
-    dataIndex: 'discount'
-   },
-   {
-    title: '支付金额',
-    align:"center",
-    dataIndex: 'paid'
-   },
-   {
     title: '支付方式',
     align:"center",
     dataIndex: 'payChannel_dictText'
@@ -60,11 +50,6 @@ export const columns: BasicColumn[] = [
     align:"center",
     dataIndex: 'payStatus_dictText'
    },
-  {
-    title: '订单状态',
-    align:"center",
-    dataIndex: 'status_dictText'
-  },
    {
     title: '创建人',
     align:"center",
@@ -93,6 +78,11 @@ export const formSchema: FormSchema[] = [
     componentProps:{
         dictCode:"bus_scene,name,id"
      },
+    dynamicRules: ({model,schema}) => {
+          return [
+                 { required: true, message: '请输入场景!'},
+          ];
+     },
   },
   {
     label: '协议',
@@ -100,6 +90,11 @@ export const formSchema: FormSchema[] = [
     component: 'JDictSelectTag',
     componentProps:{
         dictCode:"bus_protocol,name,id"
+     },
+    dynamicRules: ({model,schema}) => {
+          return [
+                 { required: true, message: '请输入协议!'},
+          ];
      },
   },
   {
@@ -110,6 +105,11 @@ export const formSchema: FormSchema[] = [
         dict:"bus_region,name,id",
         pidValue:"0",
     },
+    dynamicRules: ({model,schema}) => {
+          return [
+                 { required: true, message: '请输入地区!'},
+          ];
+     },
   },
   {
     label: '平台',
@@ -118,11 +118,21 @@ export const formSchema: FormSchema[] = [
     componentProps:{
         dictCode:"bus_platform,name,id"
      },
+    dynamicRules: ({model,schema}) => {
+          return [
+                 { required: true, message: '请输入平台!'},
+          ];
+     },
   },
   {
     label: '专线带宽',
     field: 'dedicated',
     component: 'InputNumber',
+    dynamicRules: ({model,schema}) => {
+          return [
+                 { required: true, message: '请输入专线带宽!'},
+          ];
+     },
   },
   {
     label: '时长',
@@ -130,6 +140,11 @@ export const formSchema: FormSchema[] = [
     component: 'JDictSelectTag',
     componentProps:{
         dictCode:"bus_duration,duration,id"
+     },
+    dynamicRules: ({model,schema}) => {
+          return [
+                 { required: true, message: '请输入时长!'},
+          ];
      },
   },
   {

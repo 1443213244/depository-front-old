@@ -7,6 +7,7 @@ enum Api {
   list = '/depository/busProxy/list',
   save='/depository/busProxy/add',
   edit='/depository/busProxy/edit',
+  unbound = '/depository/busProxy/unbound',
   deleteOne = '/depository/busProxy/delete',
   deleteBatch = '/depository/busProxy/deleteBatch',
   importExcel = '/depository/busProxy/importExcel',
@@ -28,6 +29,9 @@ export const getImportUrl = Api.importExcel;
 export const list = (params) =>
   defHttp.get({url: Api.list, params});
 
+export const unbound = (params) =>{
+  return defHttp.get({url: Api.unbound, params},{joinParamsToUrl: true});
+}
 /**
  * 删除单个
  */

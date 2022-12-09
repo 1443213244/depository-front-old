@@ -43,7 +43,7 @@
     </BasicTable>
     <!-- 表单区域 -->
     <BusHostModal @register="registerModal" @success="handleSuccess"></BusHostModal>
-    <BusHostOpenModal v-model:show="visible"></BusHostOpenModal>
+    <BusHostOpenModal v-model:show="visible" @success="handleSuccess"></BusHostOpenModal>
   </div>
 </template>
 

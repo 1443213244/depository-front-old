@@ -69,11 +69,3 @@ export const saveOrUpdate = (params, isUpdate) => {
   let url = isUpdate ? Api.edit : Api.save;
   return defHttp.post({url: url, params});
 }
-/**
- * 取消订单
- */
-export const cancelOne = (params, handleSuccess) => {
-  return defHttp.post({ url: Api.edit, params }).then(() => {
-    handleSuccess();
-  });
-};

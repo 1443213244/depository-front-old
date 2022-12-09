@@ -5,6 +5,11 @@ import { render } from '/@/utils/common/renderUtils';
 import {JVxeTypes,JVxeColumn} from '/@/components/jeecg/JVxeTable/types'
 //列表数据
 export const columns: BasicColumn[] = [
+  {
+    title: '订单ID',
+    align:"center",
+    dataIndex: 'id'
+  },
    {
     title: '场景',
     align:"center",

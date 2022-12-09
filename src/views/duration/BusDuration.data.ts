@@ -5,7 +5,7 @@ import { render } from '/@/utils/common/renderUtils';
 //列表数据
 export const columns: BasicColumn[] = [
    {
-    title: '时长',
+    title: '时长名称',
     align:"center",
     dataIndex: 'duration'
    },
@@ -14,6 +14,16 @@ export const columns: BasicColumn[] = [
     align:"center",
     dataIndex: 'discount'
    },
+  {
+    title: '时长数值',
+    align:"center",
+    dataIndex: 'num'
+  },
+  {
+    title: '时长类型',
+    align:"center",
+    dataIndex: 'type_dictText'
+  }
 ];
 //查询数据
 export const searchFormSchema: FormSchema[] = [
@@ -21,7 +31,7 @@ export const searchFormSchema: FormSchema[] = [
 //表单数据
 export const formSchema: FormSchema[] = [
   {
-    label: '时长',
+    label: '时长名称',
     field: 'duration',
     component: 'Input',
   },
@@ -29,6 +39,19 @@ export const formSchema: FormSchema[] = [
     label: '折扣',
     field: 'discount',
     component: 'InputNumber',
+  },
+  {
+    label: '时长数值',
+    field: 'num',
+    component: 'InputNumber',
+  },
+  {
+    label: '时长类型',
+    field: 'type',
+    component: 'JDictSelectTag',
+    componentProps: {
+      dictCode: 'duration_type',
+    },
   },
 	// TODO 主键隐藏字段，目前写死为ID
 	{

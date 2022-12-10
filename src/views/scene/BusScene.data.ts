@@ -14,6 +14,16 @@ export const columns: BasicColumn[] = [
     align:"center",
     dataIndex: 'protocol_dictText'
    },
+   {
+    title: '专线入口IP',
+    align:"center",
+    dataIndex: 'entranceIp'
+   },
+   {
+    title: '专线出口IP',
+    align:"center",
+    dataIndex: 'exportIp'
+   },
 ];
 //查询数据
 export const searchFormSchema: FormSchema[] = [
@@ -32,6 +42,16 @@ export const formSchema: FormSchema[] = [
     componentProps:{
         dictCode:"bus_protocol,name,id"
      },
+  },
+  {
+    label: '专线入口IP',
+    field: 'entranceIp',
+    component: 'Input',
+  },
+  {
+    label: '专线出口IP',
+    field: 'exportIp',
+    component: 'Input',
   },
 	// TODO 主键隐藏字段，目前写死为ID
 	{

@@ -151,8 +151,8 @@ async function handleDelete(record) {
 /**
  * 批量删除事件
  */
-async function batchHandleDelete(record) {
-  await deleteOne({ id: record.id }, handleSuccess);
+async function batchHandleDelete() {
+  await batchDelete({ids: selectedRowKeys.value}, handleSuccess);
 }
 /**
  * 成功回调

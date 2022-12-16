@@ -10,7 +10,7 @@ export const columns: BasicColumn[] = [
     dataIndex: 'billType_dictText'
    },
    {
-    title: '总金额',
+    title: '产品定价',
     align:"center",
     dataIndex: 'amount'
    },
@@ -52,7 +52,7 @@ export const searchFormSchema: FormSchema[] = [
       colProps: {span: 6},
  	},
 	{
-      label: "总金额",
+      label: "产品定价",
       field: 'amount',
       component: 'Input',
       colProps: {span: 6},
@@ -106,7 +106,7 @@ export const formSchema: FormSchema[] = [
      },
   },
   {
-    label: '总金额',
+    label: '产品定价',
     field: 'amount',
     component: 'InputNumber',
   },

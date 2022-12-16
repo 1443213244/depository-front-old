@@ -18,6 +18,11 @@
             <a-radio-button :value="item.id" v-for="item in platforms">{{ item.name }}</a-radio-button>
           </a-radio-group>
         </a-form-item>
+        <a-form-item label="主机分类" name="platform" :rules="[{ message: '请选择主机分类!' }]">
+<!--          <a-radio-group v-model:value="formState.platform" button-style="solid" @change="changPlatform">-->
+<!--            <a-radio-button :value="item.id" v-for="item in platforms">{{ item.name }}</a-radio-button>-->
+<!--          </a-radio-group>-->
+        </a-form-item>
         <a-form-item label="账号" name="account" :rules="[{ message: '请选择账号!' }]">
           <a-select size="middle" style="width: 200px" :options="accounts" v-model:value="formState.account"
             plplaceholder="选择地区"></a-select>

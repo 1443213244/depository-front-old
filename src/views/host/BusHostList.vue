@@ -153,7 +153,16 @@ async function handleDelete(record) {
  * 主机下架
  */
 async function handleSoldOut(record) {
-  await soldOutOne(record, handleSuccess);
+  await soldOutOne({id:record.id,status:0}, handleSuccess);
+}
+
+/**
+ * 主机上架
+ * @param record
+ * @param status
+ */
+async function handlePutAway(record) {
+  await soldOutOne({id:record.id,status:2}, handleSuccess);
 }
 /**
  * 批量删除事件
@@ -188,6 +197,13 @@ function getDropDownAction(record) {
     {
       label: '详情',
       onClick: handleDetail.bind(null, record),
+    },
+    {
+      label: '上架',
+      popConfirm: {
+        title: '是否上架主机',
+        confirm: handlePutAway.bind(null, record),
+      }
     },
     {
       label: '下架',

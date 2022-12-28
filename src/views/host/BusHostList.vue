@@ -1,5 +1,6 @@
 <template>
   <div>
+    <a-spin :spinning="loading">
     <!--引用表格-->
     <BasicTable @register="registerTable" :rowSelection="rowSelection">
       <!--插槽:table标题-->
@@ -41,6 +42,7 @@
           @click="downloadFile(text)">下载</a-button>
       </template>
     </BasicTable>
+    </a-spin>
     <!-- 表单区域 -->
     <BusHostModal @register="registerModal" @success="handleSuccess"></BusHostModal>
     <BusHostOpenModal v-model:show="visible" @success="handleSuccess"></BusHostOpenModal>
@@ -59,6 +61,7 @@ import BusHostOpenModal from './components/BusHostOpenModal.vue';
 import { list, deleteOne, batchDelete, getImportUrl, getExportUrl, destroy, spuglogin} from './BusHost.api';
 import {soldOutOne} from "/@/views/host/BusHost.api";
 const checkedKeys = ref<Array<string | number>>([]);
+const loading = ref<boolean>(false);
 //注册model
 const [registerModal, { openModal }] = useModal();
 //注册table数据

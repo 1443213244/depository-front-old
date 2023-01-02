@@ -287,9 +287,10 @@ export const busIpColumns: JVxeColumn[] = [
   {
     title: '已出售代理数量',
     key: 'saleCount',
-    type: JVxeTypes.input,
+    type: JVxeTypes.textarea,
     placeholder: '请输入${title}',
     defaultValue:'',
+    disabled: true,
   }
   ]
 

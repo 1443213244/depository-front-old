@@ -10,6 +10,11 @@ export const columns: BasicColumn[] = [
     align:"center",
     dataIndex: 'id'
   },
+  {
+    title: '订单状态',
+    align:"center",
+    dataIndex: 'status_dictText'
+  },
    {
     title: '场景',
     align:"center",

@@ -142,9 +142,8 @@ function handleDetail(record: Recordable) {
 /**
  * 销毁事件
  */
-function handleDestroy(record) {
-  console.log(record)
-  destroy({ id: record.id });
+async function handleDestroy(record) {
+  await destroy({id: record.id}, handleSuccess);
 }
 /**
  * 删除事件

@@ -179,7 +179,6 @@ export default defineComponent({
 
     const handleOk = (e: MouseEvent) => {
       openHost(formState)
-      console.log(formState)
       context.emit("update:show", false);
       visible.value = false;
       resetForm();

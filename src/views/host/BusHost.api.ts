@@ -44,10 +44,11 @@ export const list = (params) =>
 /**
  * 销毁单个
  */
-export const destroy = (params)=>{
-  defHttp.get({url: Api.destroy,params})
-}
-
+export const destroy = (params, handleSuccess) => {
+  return defHttp.get({ url: Api.destroy, params }, { joinParamsToUrl: true }).then(() => {
+    handleSuccess();
+  });
+};
 
 /**
  * 删除单个

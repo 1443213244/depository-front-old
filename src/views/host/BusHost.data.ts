@@ -170,14 +170,15 @@ export const formSchema: FormSchema[] = [
     label: '端口',
     field: 'port',
     component: 'InputNumber',
+    defaultValue: '22',
   },
   {
-    label: '账号',
+    label: 'root账号',
     field: 'username',
     component: 'Input',
   },
   {
-    label: '密码',
+    label: 'root密码',
     field: 'password',
     component: 'Input',
   },

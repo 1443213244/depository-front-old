@@ -229,7 +229,7 @@ export const formSchema: FormSchema[] = [
   //   component: 'InputNumber',
   // },
   {
-    label: '流量上限',
+    label: '流量上限(以GB为单位)',
     field: 'traffic',
     component: 'InputNumber',
   },

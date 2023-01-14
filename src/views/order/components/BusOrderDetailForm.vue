@@ -4,7 +4,7 @@
 <script lang="ts">
     import {defineComponent} from 'vue';
     import {BasicForm, useForm} from '/@/components/Form/index';
-    import {busOrderDetailFormSchema} from '../BusOrder.data';
+    // import {busOrderDetailFormSchema} from '../BusOrder.data';
     import {defHttp} from '/@/utils/http/axios';
     import { VALIDATE_FAILED } from '/@/utils/common/vxeUtils'
 

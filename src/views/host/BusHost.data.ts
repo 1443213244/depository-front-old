@@ -176,6 +176,7 @@ export const formSchema: FormSchema[] = [
     label: 'root账号',
     field: 'username',
     component: 'Input',
+    defaultValue: 'root',
   },
   {
     label: 'root密码',
@@ -185,9 +186,9 @@ export const formSchema: FormSchema[] = [
   {
     label: '平台',
     field: 'platform',
-    component: 'JDictSelectTag',
+    component: 'JSearchSelect',
     componentProps:{
-        dictCode:"bus_platform,name,id"
+        dict:"bus_platform,name,id"
      },
   },
   {
@@ -202,9 +203,9 @@ export const formSchema: FormSchema[] = [
   {
     label: '所属账号',
     field: 'account',
-    component: 'JDictSelectTag',
+    component: 'JSearchSelect',
     componentProps:{
-        dictCode:"bus_account,account,id"
+        dict:"bus_account,account,id"
      },
   },
   {
@@ -215,14 +216,14 @@ export const formSchema: FormSchema[] = [
         dictCode:"auto_renew"
      },
   },
-  {
-    label: '状态',
-    field: 'status',
-    component: 'JDictSelectTag',
-    componentProps:{
-        dictCode:"instance_status"
-     },
-  },
+  // {
+  //   label: '状态',
+  //   field: 'status',
+  //   component: 'JDictSelectTag',
+  //   componentProps:{
+  //       dictCode:"instance_status"
+  //    },
+  // },
   // {
   //   label: '已使用流量',
   //   field: 'used',
@@ -231,7 +232,10 @@ export const formSchema: FormSchema[] = [
   {
     label: '流量上限(以GB为单位)',
     field: 'traffic',
-    component: 'InputNumber',
+    component: 'JDictSelectTag',
+    componentProps:{
+      dictCode: 'traffic_limit',
+    }
   },
   {
     label: '使用场景',
@@ -241,10 +245,15 @@ export const formSchema: FormSchema[] = [
         dictCode:"bus_scene,name,id"
      },
   },
+  // {
+  //   label: '备注',
+  //   field: 'remarks',
+  //   component: 'Input',
+  // },
   {
-    label: '备注',
-    field: 'remarks',
-    component: 'Input',
+    label: '购买时间',
+    field: 'createTime',
+    component: 'DatePicker',
   },
   {
     label: '到期时间',

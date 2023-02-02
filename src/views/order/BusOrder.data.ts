@@ -202,6 +202,33 @@ export const busOrderDetailColumns: JVxeColumn[] = [
     },
   ]
 
+  export const busOrderDetailFormSchema: JVxeColumn[] = [
+    {
+      title: '产品名称',
+      key: 'productName',
+      type: JVxeTypes.input,
+      width:"200px",
+      placeholder: '请输入${title}',
+      defaultValue:'',
+    },
+    {
+      title: '价格',
+      key: 'price',
+      type: JVxeTypes.inputNumber,
+      width:"200px",
+      placeholder: '请输入${title}',
+      defaultValue:'',
+    },
+    {
+      title: '数量',
+      key: 'quantity',
+      type: JVxeTypes.inputNumber,
+      width:"200px",
+      placeholder: '请输入${title}',
+      defaultValue:'',
+    },
+  ]
+
 
 /**
 * 流程表单调用这个方法获取formSchema

@@ -47,7 +47,7 @@ export const columns: BasicColumn[] = [
    {
     title: '主机',
     align:"center",
-    dataIndex: 'host_dictText'
+    dataIndex: 'host'
    },
    {
     title: '状态',
@@ -125,10 +125,7 @@ export const searchFormSchema: FormSchema[] = [
 	{
       label: "主机",
       field: 'host',
-      component: 'JDictSelectTag',
-      componentProps:{
-          dictCode:"bus_host,instanceid,id"
-      },
+      component: 'Input',
       colProps: {span: 6},
  	},
 	{
@@ -211,10 +208,7 @@ export const formSchema: FormSchema[] = [
   {
     label: '主机',
     field: 'host',
-    component: 'JDictSelectTag',
-    componentProps:{
-        dictCode:"bus_host,instanceid,id"
-     },
+    component: 'Input',
   },
   {
     label: '状态',

@@ -17,6 +17,7 @@ enum Api {
   destroy = '/depository/busHost/destroy',
   spugLogin = '/depository/busHost/spugLogin',
   soldOutOne = '/depository/busHost/soldOut',
+  handleProxyTest = '/depository/busHost/testProxy',
 }
 /**
  * 导出api
@@ -98,6 +99,12 @@ export const spuglogin = (params)=>{
  */
 export const soldOutOne = (params, handleSuccess) => {
   return defHttp.post({ url: Api.soldOutOne, params }).then(() => {
+    handleSuccess();
+  });
+};
+
+export const handleProxy = (params, handleSuccess) => {
+  return defHttp.post({ url: Api.handleProxyTest, params }).then(() => {
     handleSuccess();
   });
 };

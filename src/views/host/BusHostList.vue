@@ -58,7 +58,16 @@ import BusHostModal from './components/BusHostModal.vue'
 import { columns, searchFormSchema } from './BusHost.data';
 import { downloadFile } from '/@/utils/common/renderUtils';
 import BusHostOpenModal from './components/BusHostOpenModal.vue';
-import { list, deleteOne, batchDelete, getImportUrl, getExportUrl, destroy, spuglogin} from './BusHost.api';
+import {
+  list,
+  deleteOne,
+  batchDelete,
+  getImportUrl,
+  getExportUrl,
+  destroy,
+  spuglogin,
+  handleProxy
+} from './BusHost.api';
 import {soldOutOne} from "/@/views/host/BusHost.api";
 const checkedKeys = ref<Array<string | number>>([]);
 const loading = ref<boolean>(false);
@@ -158,6 +167,10 @@ async function handleSoldOut(record) {
   await soldOutOne({id:record.id,status:0}, handleSuccess);
 }
 
+async function handleProxyTest(record) {
+  await handleProxy({id:record.id}, handleSuccess);
+}
+
 /**
  * 主机上架
  * @param record
@@ -201,28 +214,35 @@ function getDropDownAction(record) {
       onClick: handleDetail.bind(null, record),
     },
     {
-      label: '上架',
+      label: '主机上架',
       popConfirm: {
         title: '是否上架主机',
         confirm: handlePutAway.bind(null, record),
       }
     },
     {
-      label: '下架',
+      label: '主机代理测试',
+      popConfirm: {
+        title: '是否测试主机的代理连通性',
+        confirm: handleProxyTest.bind(null, record),
+      }
+    },
+    {
+      label: '主机下架',
       popConfirm: {
         title: '是否下架主机',
         confirm: handleSoldOut.bind(null, record),
       }
     },
     {
-      label: '销毁',
+      label: '主机销毁',
       popConfirm: {
         title: '是否确认销毁',
         confirm: handleDestroy.bind(null, record),
       },
     },
     {
-      label: '删除',
+      label: '主机删除',
       popConfirm: {
         title: '是否确认删除',
         confirm: handleDelete.bind(null, record),

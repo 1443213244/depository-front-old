@@ -307,9 +307,9 @@ export const busIpColumns: JVxeColumn[] = [
     key: 'status',
     type: JVxeTypes.select,
     options:[],
-    dictCode:"ip_status",
+    dictCode:"proxy_status",
     placeholder: '请输入${title}',
-    defaultValue:'',
+    defaultValue:'0',
   }
   ]
 

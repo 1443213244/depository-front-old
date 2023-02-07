@@ -66,7 +66,8 @@ import {
   getExportUrl,
   destroy,
   spuglogin,
-  handleProxy
+  handleProxy,
+  generateTestProxy
 } from './BusHost.api';
 import {soldOutOne} from "/@/views/host/BusHost.api";
 const checkedKeys = ref<Array<string | number>>([]);
@@ -167,6 +168,9 @@ async function handleSoldOut(record) {
   await soldOutOne({id:record.id,status:0}, handleSuccess);
 }
 
+async function handleGenerateProxy(record) {
+  await generateTestProxy({id:record.id}, handleSuccess);
+}
 async function handleProxyTest(record) {
   await handleProxy({id:record.id}, handleSuccess);
 }
@@ -218,6 +222,13 @@ function getDropDownAction(record) {
       popConfirm: {
         title: '是否上架主机',
         confirm: handlePutAway.bind(null, record),
+      }
+    },
+    {
+      label: '生成测试代理',
+      popConfirm: {
+        title: '是否手动生成测试代理',
+        confirm: handleGenerateProxy.bind(null, record),
       }
     },
     {

@@ -18,6 +18,7 @@ enum Api {
   spugLogin = '/depository/busHost/spugLogin',
   soldOutOne = '/depository/busHost/soldOut',
   handleProxyTest = '/depository/busHost/testProxy',
+  generateTestProxy = '/depository/busHost/generateTestProxy',
 }
 /**
  * 导出api
@@ -88,6 +89,12 @@ export const saveOrUpdate = (params, isUpdate) => {
 
 export const openHost = (params)=>{
   defHttp.post({url:Api.openHost, params})
+}
+
+export const generateTestProxy = (params, handleSuccess) => {
+  return defHttp.post({ url: Api.generateTestProxy, params }).then(() => {
+    handleSuccess();
+  });
 }
 
 export const spuglogin = (params)=>{

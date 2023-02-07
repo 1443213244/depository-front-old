@@ -169,7 +169,16 @@ async function handleSoldOut(record) {
 }
 
 async function handleGenerateProxy(record) {
-  await generateTestProxy({id:record.id}, handleSuccess);
+  await generateTestProxy({
+    id:record.id,
+    scene:record.scene,
+    username:record.username,
+    password:record.password,
+    region:record.region,
+    platform:record.platform,
+    instanceid:record.instanceid,
+    expire:record.expire
+  }, handleSuccess);
 }
 async function handleProxyTest(record) {
   await handleProxy({id:record.id}, handleSuccess);
@@ -218,24 +227,24 @@ function getDropDownAction(record) {
       onClick: handleDetail.bind(null, record),
     },
     {
-      label: '主机上架',
-      popConfirm: {
-        title: '是否上架主机',
-        confirm: handlePutAway.bind(null, record),
-      }
-    },
-    {
-      label: '生成测试代理',
+      label: '生成socks5测试代理',
       popConfirm: {
         title: '是否手动生成测试代理',
         confirm: handleGenerateProxy.bind(null, record),
       }
     },
     {
-      label: '主机代理测试',
+      label: 'socks5代理测试',
       popConfirm: {
         title: '是否测试主机的代理连通性',
         confirm: handleProxyTest.bind(null, record),
+      }
+    },
+    {
+      label: '主机上架',
+      popConfirm: {
+        title: '是否上架主机',
+        confirm: handlePutAway.bind(null, record),
       }
     },
     {

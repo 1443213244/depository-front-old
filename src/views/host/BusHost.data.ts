@@ -251,15 +251,19 @@ export const formSchema: FormSchema[] = [
   //   component: 'Input',
   // },
   {
-    label: '购买时间',
-    field: 'createTime',
-    component: 'DatePicker',
+    label: '购买时长',
+    field: 'duration',
+    // component: 'DatePicker',
+    component: 'JDictSelectTag',
+    componentProps: {
+      dictCode: 'order_expire',
+    },
   },
-  {
-    label: '到期时间',
-    field: 'expire',
-    component: 'DatePicker',
-  },
+  // {
+  //   label: '到期时间',
+  //   field: 'expire',
+  //   component: 'DatePicker',
+  // },
 	// TODO 主键隐藏字段，目前写死为ID
 	{
 	  label: '',

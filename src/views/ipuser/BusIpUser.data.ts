@@ -10,7 +10,7 @@ export const columns: BasicColumn[] = [
     dataIndex: 'id'
   },
    {
-    title: '代理的IP地址',
+    title: 'IP地址',
     align:"center",
     dataIndex: 'ip'
    },
@@ -19,11 +19,26 @@ export const columns: BasicColumn[] = [
     align:"center",
     dataIndex: 'finalUsername'
    },
+  {
+    title: '销售平台名称',
+    align:"center",
+    dataIndex: 'createBy'
+  },
+  {
+    title: '绑定类型',
+    align:"center",
+    dataIndex: 'type_dictText'
+  },
+  {
+    title: '创建日期',
+    align:"center",
+    dataIndex: 'createTime'
+  },
 ];
 //查询数据
 export const searchFormSchema: FormSchema[] = [
 	{
-      label: "代理的IP地址",
+      label: "IP地址",
       field: 'ip',
       component: 'Input',
       colProps: {span: 6},
@@ -34,11 +49,26 @@ export const searchFormSchema: FormSchema[] = [
       component: 'Input',
       colProps: {span: 6},
  	},
+  {
+    label: "销售平台名称",
+    field: 'createBy',
+    component: 'Input',
+    colProps: {span: 6},
+  },
+  {
+    label: "绑定类型",
+    field: "type",
+    component: 'JDictSelectTag',
+    componentProps:{
+      dictCode:"ip_type"
+    },
+    colProps: {span: 6},
+  },
 ];
 //表单数据
 export const formSchema: FormSchema[] = [
   {
-    label: '代理的IP地址',
+    label: 'IP地址',
     field: 'ip',
     component: 'Input',
   },
@@ -46,6 +76,19 @@ export const formSchema: FormSchema[] = [
     label: '终端用户名',
     field: 'finalUsername',
     component: 'Input',
+  },
+  {
+    label: '销售平台名称',
+    field: 'createBy',
+    component: 'Input',
+  },
+  {
+    label: '绑定类型',
+    field: 'type',
+    component: 'JDictSelectTag',
+    componentProps:{
+        dictCode:"ip_type"
+     },
   },
 	// TODO 主键隐藏字段，目前写死为ID
 	{

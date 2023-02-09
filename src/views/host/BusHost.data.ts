@@ -66,12 +66,12 @@ export const columns: BasicColumn[] = [
     dataIndex: 'scene_dictText'
    },
    {
-    title: '备注',
+    title: '开通方式',
     align:"center",
     dataIndex: 'remarks'
    },
    {
-    title: '创建日期',
+    title: '购买日期',
     align:"center",
     dataIndex: 'createTime',
     customRender:({text}) =>{
@@ -147,7 +147,7 @@ export const searchFormSchema: FormSchema[] = [
       colProps: {span: 6},
  	},
      {
-      label: "创建日期",
+      label: "购买日期",
       field: "createTime",
       component: 'RangePicker',
       colProps: {span: 6},
@@ -246,7 +246,7 @@ export const formSchema: FormSchema[] = [
      },
   },
   // {
-  //   label: '备注',
+  //   label: '开通方式',
   //   field: 'remarks',
   //   component: 'Input',
   // },

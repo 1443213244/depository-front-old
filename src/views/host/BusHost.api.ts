@@ -15,6 +15,7 @@ enum Api {
   busIpList = '/depository/busHost/queryBusIpByMainId',
   openHost = '/depository/busHost/openHost',
   destroy = '/depository/busHost/destroy',
+  manualDestroy = '/depository/busHost/manualDestroy',
   spugLogin = '/depository/busHost/spugLogin',
   soldOutOne = '/depository/busHost/soldOut',
   handleProxyTest = '/depository/busHost/testProxy',
@@ -44,10 +45,19 @@ export const list = (params) =>
 
 
 /**
- * 销毁单个
+ * 自动销毁单个
  */
 export const destroy = (params, handleSuccess) => {
   return defHttp.get({ url: Api.destroy, params }, { joinParamsToUrl: true }).then(() => {
+    handleSuccess();
+  });
+};
+
+/**
+ * 手动销毁单个
+ */
+export const manualDestroy = (params, handleSuccess) => {
+  return defHttp.get({ url: Api.manualDestroy, params }, { joinParamsToUrl: true }).then(() => {
     handleSuccess();
   });
 };

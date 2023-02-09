@@ -65,6 +65,7 @@ import {
   getImportUrl,
   getExportUrl,
   destroy,
+  manualDestroy,
   spuglogin,
   handleProxy,
   generateTestProxy
@@ -150,10 +151,17 @@ function handleDetail(record: Recordable) {
   });
 }
 /**
- * 销毁事件
+ * 自动销毁事件
  */
 async function handleDestroy(record) {
   await destroy({id: record.id}, handleSuccess);
+}
+
+/**
+ * 手动销毁事件
+ */
+async function handleManualDestroy(record) {
+  await manualDestroy({id: record.id}, handleSuccess);
 }
 /**
  * 删除事件
@@ -234,7 +242,7 @@ function getDropDownAction(record) {
     //   }
     // },
     {
-      label: 'socks5代理测试',
+      label: '代理测试',
       popConfirm: {
         title: '是否测试主机的代理连通性',
         confirm: handleProxyTest.bind(null, record),
@@ -255,14 +263,21 @@ function getDropDownAction(record) {
       }
     },
     {
-      label: '主机销毁',
+      label: '自动销毁',
       popConfirm: {
         title: '是否确认销毁',
         confirm: handleDestroy.bind(null, record),
       },
     },
     {
-      label: '主机删除',
+      label: '手动销毁',
+      popConfirm: {
+        title: '确认是否已经手动销毁',
+        confirm: handleManualDestroy.bind(null, record),
+      },
+    },
+    {
+      label: '删除',
       popConfirm: {
         title: '是否确认删除',
         confirm: handleDelete.bind(null, record),

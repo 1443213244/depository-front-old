@@ -234,7 +234,7 @@ function getDropDownAction(record) {
     //   }
     // },
     {
-      label: 'socks5代理测试',
+      label: '代理测试',
       popConfirm: {
         title: '是否测试主机的代理连通性',
         confirm: handleProxyTest.bind(null, record),

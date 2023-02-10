@@ -30,6 +30,11 @@ export const columns: BasicColumn[] = [
     dataIndex: 'type_dictText'
   },
   {
+    title: '分配状态',
+    align:"center",
+    dataIndex: 'allocationState_dictText'
+  },
+  {
     title: '创建日期',
     align:"center",
     dataIndex: 'createTime'
@@ -89,6 +94,14 @@ export const formSchema: FormSchema[] = [
     componentProps:{
         dictCode:"ip_type"
      },
+  },
+  {
+    label: '分配状态',
+    field: 'allocationState',
+    component: 'JDictSelectTag',
+    componentProps:{
+      dictCode: 'allocation_state',
+    },
   },
 	// TODO 主键隐藏字段，目前写死为ID
 	{

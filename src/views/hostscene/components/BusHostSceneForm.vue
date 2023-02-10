@@ -12,8 +12,8 @@
     import {computed, defineComponent} from 'vue';
     import {defHttp} from '/@/utils/http/axios';
     import { propTypes } from '/@/utils/propTypes';
-    import {getBpmFormSchema} from '../../../../../../../../../../../../depository-front/src/views/hostscene/BusHostScene.data';
-    import {saveOrUpdate} from '../../../../../../../../../../../../depository-front/src/views/hostscene/BusHostScene.api';
+    import {getBpmFormSchema} from '../BusHostScene.data';
+    import {saveOrUpdate} from '../BusHostScene.api';
 
     export default defineComponent({
         name: "BusHostSceneForm",

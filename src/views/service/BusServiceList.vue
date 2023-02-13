@@ -50,7 +50,14 @@
   import { useListPage } from '/@/hooks/system/useListPage'
   import BusServiceModal from './components/BusServiceModal.vue'
   import {columns, searchFormSchema} from './BusService.data';
-  import {list, deleteOne, batchDelete, getImportUrl,getExportUrl} from './BusService.api';
+  import {
+    list,
+    deleteOne,
+    batchDelete,
+    getImportUrl,
+    getExportUrl,
+    finishService
+  } from './BusService.api';
   import { downloadFile } from '/@/utils/common/renderUtils';
   const checkedKeys = ref<Array<string | number>>([]);
   //注册model
@@ -124,6 +131,11 @@
   async function handleDelete(record) {
      await deleteOne({id: record.id}, handleSuccess);
    }
+
+   //工单完成
+  async function handleFinish(record) {
+    await finishService({ id: record.id }, handleSuccess);
+  }
    /**
     * 批量删除事件
     */
@@ -155,7 +167,15 @@
          {
            label: '详情',
            onClick: handleDetail.bind(null, record),
-         }, {
+         },
+         {
+           label: '工单完成',
+           popConfirm: {
+             title: '是否完成工单',
+             confirm: handleFinish().bind(null, record),
+           }
+         },
+         {
            label: '删除',
            popConfirm: {
              title: '是否确认删除',

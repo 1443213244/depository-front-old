@@ -8,6 +8,7 @@ enum Api {
   save='/org.jeecg.modules.depository/busService/add',
   edit='/org.jeecg.modules.depository/busService/edit',
   deleteOne = '/org.jeecg.modules.depository/busService/delete',
+  finishService = '/org.jeecg.modules.depository/busService/finishService',
   deleteBatch = '/org.jeecg.modules.depository/busService/deleteBatch',
   importExcel = '/org.jeecg.modules.depository/busService/importExcel',
   exportXls = '/org.jeecg.modules.depository/busService/exportXls',
@@ -33,6 +34,12 @@ export const list = (params) =>
  */
 export const deleteOne = (params,handleSuccess) => {
   return defHttp.delete({url: Api.deleteOne, params}, {joinParamsToUrl: true}).then(() => {
+    handleSuccess();
+  });
+}
+
+export const finishService = (params,handleSuccess) => {
+  return defHttp.post({url: Api.finishService, params}, {joinParamsToUrl: true}).then(() => {
     handleSuccess();
   });
 }

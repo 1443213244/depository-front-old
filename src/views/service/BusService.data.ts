@@ -25,6 +25,16 @@ export const columns: BasicColumn[] = [
     dataIndex: 'content'
    },
   {
+    title: '工单状态',
+    align:"center",
+    dataIndex: 'serviceStatus_dictText'
+  },
+  {
+    title: '终端用户名',
+    align:"center",
+    dataIndex: 'finalUsername'
+  },
+  {
     title: '创建人',
     align:"center",
     dataIndex: 'createBy'
@@ -52,6 +62,14 @@ export const formSchema: FormSchema[] = [
     label: '内容',
     field: 'content',
     component: 'Input',
+  },
+  {
+    label: '工单状态',
+    field: 'serviceStatus',
+    component: 'JDictSelectTag',
+    componentProps: {
+      dictCode: 'service_status',
+    },
   },
 	// TODO 主键隐藏字段，目前写死为ID
 	{

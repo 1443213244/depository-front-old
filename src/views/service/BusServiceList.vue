@@ -172,7 +172,7 @@
            label: '工单完成',
            popConfirm: {
              title: '是否完成工单',
-             confirm: handleFinish().bind(null, record),
+             confirm: handleFinish.bind(null, record),
            }
          },
          {

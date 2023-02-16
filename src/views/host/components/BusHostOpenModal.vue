@@ -3,6 +3,9 @@
     <a-modal v-model:visible="visible" title="开通主机" @ok="handleOk" width="1000px" @cancel="cancel">
       <a-form ref="formRef" :model="formState" name="horizontal_login" class="hostfrom" autocomplete="off"
         :label-col="{ span: 6 }" :wrapper-col="{ span: 18 }">
+        <a-form-item label="使用场景">
+          <a-select v-model:value="formState.secene" :options="secens" style="width: 120px"></a-select>
+        </a-form-item>
         <a-form-item label="地区">
           <a-tree-select v-model:value="formState.region" show-search style="width: 63%"
             :dropdown-style="{ maxHeight: '400px', overflow: 'auto' }" placeholder="选择地区" allow-clear
@@ -36,9 +39,6 @@
               <a-input-number v-model:value="formState.bw" :min="1" :max="20" style="margin-left: 5px" />
             </a-col>
           </a-row>
-        </a-form-item>
-        <a-form-item label="使用场景">
-          <a-select v-model:value="formState.secene" :options="secens" style="width: 120px"></a-select>
         </a-form-item>
       </a-form>
     </a-modal>
@@ -80,7 +80,7 @@ export default defineComponent({
       account: '',
       region: '1581479937965420545',
       bw: '10',
-      secene: '',
+      secene: '1596714239539908609',
     });
 
     const visible = ref<boolean>(false);
@@ -126,7 +126,7 @@ export default defineComponent({
     });
 
     const getPlatform = () => {
-      availablePlatforms({ 'id': formState.region }).then(
+      availablePlatforms({ 'id': formState.region,'scene':formState.secene }).then(
         res => {
           formState.platform = res[0].id;
           getAccounts();

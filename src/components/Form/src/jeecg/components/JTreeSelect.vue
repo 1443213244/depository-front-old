@@ -270,4 +270,20 @@
   });
 </script>
 
-<style lang="less"></style>
+<style lang="less">
+.ant-select-tree-treenode{
+  position: relative;
+}
+.ant-select-tree-switcher {
+  position: static;
+}
+.ant-select-tree-switcher_open::before, .ant-select-tree-switcher_close::before {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  z-index: 9999;
+}
+</style>

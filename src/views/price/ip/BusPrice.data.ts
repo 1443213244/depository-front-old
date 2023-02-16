@@ -19,6 +19,11 @@ export const columns: BasicColumn[] = [
     align:"center",
     dataIndex: 'platformCode_dictText'
    },
+  {
+    title: '场景',
+    align:"center",
+    dataIndex: 'sceneId_dictText'
+  },
    {
     title: '价格',
     align:"center",
@@ -35,11 +40,11 @@ export const searchFormSchema: FormSchema[] = [
 ];
 //表单数据
 export const formSchema: FormSchema[] = [
-  {
-    label: '定价名称',
-    field: 'name',
-    component: 'Input',
-  },
+  // {
+  //   label: '定价名称',
+  //   field: 'name',
+  //   component: 'Input',
+  // },
   {
     label: '地区',
     field: 'regionCode',
@@ -56,6 +61,14 @@ export const formSchema: FormSchema[] = [
     componentProps:{
         dictCode:"bus_platform,name,id"
      },
+  },
+  {
+    label: '场景',
+    field: 'sceneId',
+    component: 'JDictSelectTag',
+    componentProps:{
+      dictCode:"bus_scene,name,id"
+    },
   },
   {
     label: '价格',

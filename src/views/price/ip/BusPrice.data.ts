@@ -30,7 +30,7 @@ export const columns: BasicColumn[] = [
     dataIndex: 'price'
    },
    {
-    title: '是否可购买',
+    title: '是否支持自动开通',
     align:"center",
     dataIndex: 'isAvailable_dictText'
    },
@@ -76,7 +76,7 @@ export const formSchema: FormSchema[] = [
     component: 'InputNumber',
   },
   {
-    label: '是否可购买',
+    label: '是否支持自动开通',
     field: 'isAvailable',
     component: 'JDictSelectTag',
     componentProps:{

@@ -37,6 +37,55 @@ export const columns: BasicColumn[] = [
 ];
 //查询数据
 export const searchFormSchema: FormSchema[] = [
+  {
+    label: '定价名称',
+    field: 'name',
+    component: 'Input',
+    colProps: {span: 6},
+  },
+  {
+    label: '地区',
+    field: 'regionCode',
+    component: 'JTreeSelect',
+    componentProps:{
+      dict:"bus_region,name,id",
+      pidValue:"0",
+    },
+    colProps: {span: 6},
+  },
+  {
+    label: '平台',
+    field: 'platformCode',
+    component: 'JDictSelectTag',
+    componentProps:{
+      dictCode:"bus_platform,name,id"
+    },
+    colProps: {span: 6},
+  },
+  {
+    label: '场景',
+    field: 'sceneId',
+    component: 'JDictSelectTag',
+    componentProps:{
+      dictCode:"bus_scene,name,id"
+    },
+    colProps: {span: 6},
+  },
+  {
+    label: '价格',
+    field: 'price',
+    component: 'InputNumber',
+    colProps: {span: 6},
+  },
+  {
+    label: '是否支持自动开通',
+    field: 'isAvailable',
+    component: 'JDictSelectTag',
+    componentProps:{
+      dictCode:"is_live"
+    },
+    colProps: {span: 6},
+  },
 ];
 //表单数据
 export const formSchema: FormSchema[] = [

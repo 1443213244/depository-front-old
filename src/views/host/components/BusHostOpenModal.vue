@@ -162,6 +162,7 @@ export default defineComponent({
 
 
     const changeRegion = () => {
+      platforms.value = ''
       getPlatform()
     };
 

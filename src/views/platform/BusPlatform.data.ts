@@ -10,9 +10,40 @@ export const columns: BasicColumn[] = [
     align:"center",
     dataIndex: 'name'
    },
+  {
+    title: '自动开通',
+    align:"center",
+    dataIndex: 'isAvailableAuto_dictText'
+  },
+  {
+    title: '自动销毁',
+    align:"center",
+    dataIndex: 'isAvailableDestroy_dictText'
+  },
 ];
 //查询数据
 export const searchFormSchema: FormSchema[] = [
+  {
+    label: '平台名称',
+    field: 'name',
+    component: 'Input',
+  },
+  {
+    label: '自动开通',
+    field: 'isAvailableAuto',
+    component: 'JDictSelectTag',
+    componentProps:{
+      dictCode:"is_available_auto"
+    },
+  },
+  {
+    label: '自动销毁',
+    field: 'isAvailableDestroy',
+    component: 'JDictSelectTag',
+    componentProps:{
+      dictCode:"is_available_destroy"
+    },
+  },
 ];
 //表单数据
 export const formSchema: FormSchema[] = [
@@ -20,6 +51,22 @@ export const formSchema: FormSchema[] = [
     label: '平台名称',
     field: 'name',
     component: 'Input',
+  },
+  {
+    label: '自动开通',
+    field: 'isAvailableAuto',
+    component: 'JDictSelectTag',
+    componentProps:{
+      dictCode:"is_available_auto"
+    },
+  },
+  {
+    label: '自动销毁',
+    field: 'isAvailableDestroy',
+    component: 'JDictSelectTag',
+    componentProps:{
+      dictCode:"is_available_destroy"
+    },
   },
 	// TODO 主键隐藏字段，目前写死为ID
 	{

@@ -15,32 +15,32 @@ export const columns: BasicColumn[] = [
     dataIndex: 'code'
    },
    {
-    title: '腾讯编码',
+    title: '腾讯云',
     align:"center",
     dataIndex: 'qcloud'
    },
    {
-    title: 'luminat编码',
+    title: 'luminati',
     align:"center",
     dataIndex: 'luminat'
    },
    {
-    title: 'vultr编码',
+    title: 'vultr',
     align:"center",
     dataIndex: 'vultr'
    },
    {
-    title: '亚马逊编码',
+    title: 'AWS',
     align:"center",
     dataIndex: 'aws'
    },
    {
-    title: 'Ucloud',
+    title: 'UCD',
     align:"center",
     dataIndex: 'ucloud'
    },
    {
-    title: '阿里云',
+    title: 'ALI',
     align:"center",
     dataIndex: 'aliyun'
    },

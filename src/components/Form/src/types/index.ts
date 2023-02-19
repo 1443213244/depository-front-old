@@ -120,6 +120,7 @@ export type ComponentType =
   | 'JImageUpload'
   | 'JDictSelectTag'
   | 'JSelectDept'
+  | 'JSelectRegion'
   | 'JAreaSelect'
   | 'JEditor'
   | 'JMarkdownEditor'

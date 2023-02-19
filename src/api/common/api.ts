@@ -9,6 +9,7 @@ enum Api {
   roleList = '/sys/role/list',
   queryDepartTreeSync = '/sys/sysDepart/queryDepartTreeSync',
   queryTreeList = '/sys/sysDepart/queryTreeList',
+  queryRegionTreeList = '/region/queryTreeList',
   loadTreeData = '/sys/category/loadTreeData',
   loadDictItem = '/sys/category/loadDictItem/',
   getDictItems = '/sys/dict/getDictItems/',
@@ -56,6 +57,13 @@ export const queryDepartTreeSync = (params?) => {
  */
 export const queryTreeList = (params?) => {
   return defHttp.get({ url: Api.queryTreeList, params });
+};
+
+/**
+ * 获取地区树
+ */
+export const queryRegionTreeList = (params?) => {
+  return defHttp.get({ url: Api.queryRegionTreeList, params });
 };
 
 /**

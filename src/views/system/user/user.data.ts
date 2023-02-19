@@ -313,6 +313,56 @@ export const formSchema: FormSchema[] = [
     field: 'balance',
     component: 'Input',
   },
+  // {
+  //   label: '授权平台',
+  //   field: 'selectedplatforms',
+  //   component: 'JSelectDept',
+  //   componentProps: ({ formActionType, formModel }) => {
+  //     return {
+  //       sync: false,
+  //       checkStrictly: true,
+  //       defaultExpandLevel: 2,
+
+  //       onSelect: (options, values) => {
+  //         const { updateSchema } = formActionType;
+  //         //所属部门修改后更新负责部门下拉框数据
+  //         updateSchema([
+  //           {
+  //             field: 'platformIds',
+  //             componentProps: { options },
+  //           },
+  //         ]);
+  //         //所属部门修改后更新负责部门数据
+  //         formModel.platformIds && (formModel.platformIds = formModel.platformIds.filter((item) => values.value.indexOf(item) > -1));
+  //       },
+  //     };
+  //   },
+  // },
+  {
+    label: '授权地区',
+    field: 'selectedregions',
+    component: 'JSelectRegion',
+    componentProps: ({ formActionType, formModel }) => {
+      return {
+        sync: false,
+        checkStrictly: true,
+        defaultExpandLevel: 3,
+
+        onSelect: (options, values) => {
+          const { updateSchema } = formActionType;
+          //授权地区修改后更新授权下拉框数据
+          updateSchema([
+            {
+              field: 'regionIds',
+              componentProps: { options },
+            },
+          ]);
+          //授权地区修改后更新地区数据
+          formModel.regionIds && (formModel.regionIds = formModel.regionsIds.filter((item) => values.value.indexOf(item) > -1));
+        },
+      };
+    },
+  },
   {
     label: '工作流引擎',
     field: 'activitiSync',

@@ -8,6 +8,7 @@ enum Api {
   agentSave = '/sys/sysUserAgent/add',
   agentEdit = '/sys/sysUserAgent/edit',
   getUserRole = '/sys/user/queryUserRole',
+  getUserRegion = '/region/userRegionList',
   duplicateCheck = '/sys/duplicate/check',
   deleteUser = '/sys/user/delete',
   deleteBatch = '/sys/user/deleteBatch',
@@ -97,6 +98,11 @@ export const getAllTenantList = (params) => defHttp.get({ url: Api.allTenantList
  * 获取指定用户负责部门
  */
 export const getUserDepartList = (params) => defHttp.get({ url: Api.userDepartList, params }, { successMessageMode: 'none' });
+
+/**
+ * 获取指定用户授权的地区
+ */
+export const getUserRegion = (params) => defHttp.get({ url: Api.getUserRegion, params }, { successMessageMode: 'none' });
 /**
  * 获取全部职务
  */

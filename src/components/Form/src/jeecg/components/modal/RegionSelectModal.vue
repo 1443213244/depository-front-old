@@ -62,10 +62,10 @@
       const attrs = useAttrs();
       const treeRef = ref<Nullable<TreeActionType>>(null);
       
-      //update-begin-author:taoyan date:2022-10-28 for: 部门选择警告类型不匹配
+      //update-begin-author:taoyan date:2022-10-28 for: 地区选择警告类型不匹配
       let propValue = props.value === ''?[]:props.value;
       const getBindValue = Object.assign({}, unref(props), unref(attrs), {value: propValue});
-      //update-end-author:taoyan date:2022-10-28 for: 部门选择警告类型不匹配
+      //update-end-author:taoyan date:2022-10-28 for: 地区选择警告类型不匹配
       
       const queryUrl = getQueryUrl();
       const [{ visibleChange, checkedKeys, getCheckStrictly, getSelectTreeData, onCheck, onLoadData, treeData, checkALL, expandAll, onSelect }] =
@@ -93,7 +93,7 @@
       function getQueryUrl() {
         // let queryFn = props.sync ? queryDepartTreeSync : queryTreeList;
         let queryFn = queryRegionTreeList;
-        //update-begin-author:taoyan date:2022-7-4 for: issues/I5F3P4 online配置部门选择后编辑，查看数据应该显示部门名称，不是部门代码
+        //update-begin-author:taoyan date:2022-7-4 for: issues/I5F3P4 online配置地区选择后编辑，查看数据应该显示地区名称，不是地区代码
         return (params) => queryFn(Object.assign({}, params, { primaryKey: props.rowKey }));
         //update-end-author:taoyan date:2022-7-4 for: issues/I5F3P4 online配置部门选择后编辑，查看数据应该显示部门名称，不是部门代码
       }

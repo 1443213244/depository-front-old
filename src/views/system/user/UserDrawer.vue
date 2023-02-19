@@ -52,7 +52,6 @@ const [registerDrawer, { setDrawerProps, closeDrawer }] = useDrawerInner(async (
 
     //查所属部门/赋值
     const userDepart = await getUserDepartList({ userId: data.record.id });
-    console.log(userDepart)
     if (userDepart && userDepart.length > 0) {
       data.record.selecteddeparts = userDepart;
       let selectDepartKeys = Array.from(userDepart, ({ key }) => key);
@@ -71,7 +70,6 @@ const [registerDrawer, { setDrawerProps, closeDrawer }] = useDrawerInner(async (
 
     //查询授权地区/赋值
     const userRegion = await getUserRegion({ userId: data.record.id });
-    console.log(userRegion)
     if (userRegion && userRegion.length > 0) {
       data.record.selectedregions = userRegion;
       let selectRegionKeys = Array.from(userRegion, ({ key }) => key);
@@ -80,7 +78,6 @@ const [registerDrawer, { setDrawerProps, closeDrawer }] = useDrawerInner(async (
         return { label: item.title, value: item.key };
       });
     }
-    console.log(regionOptions.value)
     
     //授权地区/赋值
     data.record.regionIds && !Array.isArray(data.record.regionIds) && (data.record.regionIds = data.record.regionIds.split(','));

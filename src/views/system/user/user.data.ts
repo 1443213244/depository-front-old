@@ -346,7 +346,7 @@ export const formSchema: FormSchema[] = [
       return {
         sync: false,
         checkStrictly: true,
-        defaultExpandLevel: 3,
+        defaultExpandLevel: 2,
 
         onSelect: (options, values) => {
           const { updateSchema } = formActionType;

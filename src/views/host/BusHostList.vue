@@ -234,13 +234,13 @@ function getDropDownAction(record) {
       label: '详情',
       onClick: handleDetail.bind(null, record),
     },
-    // {
-    //   label: '生成socks5测试代理',
-    //   popConfirm: {
-    //     title: '是否手动生成测试代理',
-    //     confirm: handleGenerateProxy.bind(null, record),
-    //   }
-    // },
+    {
+      label: '手动生成测试代理',
+      popConfirm: {
+        title: '是否手动生成测试代理',
+        confirm: handleGenerateProxy.bind(null, record),
+      }
+    },
     {
       label: '代理测试',
       popConfirm: {

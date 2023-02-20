@@ -169,7 +169,7 @@
            onClick: handleDetail.bind(null, record),
          },
          {
-           label: '工单完成',
+           label: '处理预订',
            popConfirm: {
              title: '是否完成工单',
              confirm: handleFinish.bind(null, record),

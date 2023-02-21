@@ -12,7 +12,7 @@ export const columns: BasicColumn[] = [
    {
     title: '父级节点',
     align: 'center',
-    dataIndex: 'pid'
+    dataIndex: 'pid_dictText'
    },
    {
     title: '是否有子节点',
@@ -45,7 +45,7 @@ export const formSchema: FormSchema[] = [
     field: 'pid',
     component: 'JTreeSelect',
     componentProps: {
-      dict: "bus_region,2,id",
+      dict: "bus_region,name,id",
       pidField: "pid",
       pidValue: "0",
       hasChildField: "has_child",

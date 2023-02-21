@@ -14,8 +14,18 @@ export const columns: BasicColumn[] = [
     align:"center",
     dataIndex: 'code'
    },
+  {
+    title: 'ALI',
+    align:"center",
+    dataIndex: 'aliyun'
+  },
+  {
+    title: 'ALI-L',
+    align:"center",
+    dataIndex: 'aliyunLight'
+  },
    {
-    title: '腾讯云',
+    title: 'qcloud',
     align:"center",
     dataIndex: 'qcloud'
    },
@@ -35,18 +45,78 @@ export const columns: BasicColumn[] = [
     dataIndex: 'aws'
    },
    {
-    title: 'UCD',
+    title: 'ucloud',
     align:"center",
     dataIndex: 'ucloud'
    },
-   {
-    title: 'ALI',
+  {
+    title: 'AWS-L',
     align:"center",
-    dataIndex: 'aliyun'
-   },
+    dataIndex: 'awsLight'
+  },
+  {
+    title: 'scloud',
+    align:"center",
+    dataIndex: 'scloud'
+  },
 ];
 //查询数据
 export const searchFormSchema: FormSchema[] = [
+  {
+    label: '地区名称',
+    field: 'name',
+    component: 'Input',
+  },
+  {
+    label: '编码',
+    field: 'code',
+    component: 'Input',
+  },
+  {
+    label: 'ALI',
+    field: 'aliyun',
+    component: 'Input',
+  },
+  {
+    label: 'ALI-L',
+    field: 'aliyunlight',
+    component: 'Input',
+  },
+  {
+    label: 'qcloud',
+    field: 'qcloud',
+    component: 'Input',
+  },
+  {
+    label: 'luminat',
+    field: 'luminat',
+    component: 'Input',
+  },
+  {
+    label: 'vultr',
+    field: 'vultr',
+    component: 'Input',
+  },
+  {
+    label: 'AWS',
+    field: 'aws',
+    component: 'Input',
+  },
+  {
+    label: 'ucloud',
+    field: 'ucloud',
+    component: 'Input',
+  },
+  {
+    label: 'AWS-L',
+    field: 'awslight',
+    component: 'Input',
+  },
+  {
+    label: 'scloud',
+    field: 'scloud',
+    component: 'Input',
+  },
 ];
 //表单数据
 export const formSchema: FormSchema[] = [
@@ -61,33 +131,48 @@ export const formSchema: FormSchema[] = [
     component: 'Input',
   },
   {
-    label: '腾讯编码',
+    label: 'ALI',
+    field: 'aliyun',
+    component: 'Input',
+  },
+  {
+    label: 'ALI-L',
+    field: 'aliyunlight',
+    component: 'Input',
+  },
+  {
+    label: 'qcloud',
     field: 'qcloud',
     component: 'Input',
   },
   {
-    label: 'luminat编码',
+    label: 'luminat',
     field: 'luminat',
     component: 'Input',
   },
   {
-    label: 'vultr编码',
+    label: 'vultr',
     field: 'vultr',
     component: 'Input',
   },
   {
-    label: '亚马逊编码',
+    label: 'AWS',
     field: 'aws',
     component: 'Input',
   },
   {
-    label: 'Ucloud',
+    label: 'ucloud',
     field: 'ucloud',
     component: 'Input',
   },
   {
-    label: '阿里云',
-    field: 'aliyun',
+    label: 'AWS-L',
+    field: 'awslight',
+    component: 'Input',
+  },
+  {
+    label: 'scloud',
+    field: 'scloud',
     component: 'Input',
   },
 	// TODO 主键隐藏字段，目前写死为ID

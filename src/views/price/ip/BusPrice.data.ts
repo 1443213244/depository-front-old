@@ -37,12 +37,12 @@ export const columns: BasicColumn[] = [
 ];
 //查询数据
 export const searchFormSchema: FormSchema[] = [
-  {
-    label: '定价名称',
-    field: 'name',
-    component: 'Input',
-    colProps: {span: 6},
-  },
+  // {
+  //   label: '定价名称',
+  //   field: 'name',
+  //   component: 'Input',
+  //   colProps: {span: 6},
+  // },
   {
     label: '地区',
     field: 'regionCode',

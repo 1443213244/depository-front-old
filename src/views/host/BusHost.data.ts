@@ -105,12 +105,16 @@ export const searchFormSchema: FormSchema[] = [
       },
       colProps: {span: 6},
  	},
-	{
-      label: "地区",
-      field: "region",
-      component: 'Input',
-      colProps: {span: 6},
- 	},
+  {
+    label: '地区',
+    field: 'region',
+    component: 'JTreeSelect',
+    componentProps:{
+      dict:"bus_region,name,id",
+      pidValue:"0",
+    },
+    colProps: {span: 6},
+  },
 	{
       label: "所属账号",
       field: "account",

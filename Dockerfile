@@ -1,5 +1,5 @@
 FROM nginx
-MAINTAINER jeecgos@163.com
+MAINTAINER SongWuFan
 VOLUME /tmp
 ENV LANG en_US.UTF-8
 RUN echo "server {  \

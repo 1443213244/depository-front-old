@@ -47,6 +47,22 @@ export const columns: BasicColumn[] = [
 ];
 //查询数据
 export const searchFormSchema: FormSchema[] = [
+  {
+    label: '分类',
+    field: 'serviceType',
+    component: 'JDictSelectTag',
+    componentProps: {
+      dictCode: 'service_type',
+    },
+  },
+  {
+    label: '工单状态',
+    field: 'serviceStatus',
+    component: 'JDictSelectTag',
+    componentProps: {
+      dictCode: 'service_status',
+    },
+  }
 ];
 //表单数据
 export const formSchema: FormSchema[] = [

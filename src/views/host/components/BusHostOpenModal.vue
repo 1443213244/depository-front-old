@@ -152,7 +152,7 @@ export default defineComponent({
     const resetForm = () => {
       formRef.value.resetFields();
       formState.region = '1581479937965420545';
-      getPlatform();
+      // getPlatform();
     };
 
 

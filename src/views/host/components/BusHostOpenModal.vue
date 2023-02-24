@@ -130,7 +130,7 @@ export default defineComponent({
       )
     };
 
-    getPlatform();
+    // getPlatform();
 
     const getAccounts = () => {
       formState.account = '';

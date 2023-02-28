@@ -51,6 +51,16 @@ export const columns: BasicColumn[] = [
     dataIndex: 'amount'
    },
    {
+     title: '优惠金额',
+     align:"center",
+     dataIndex: 'discount'
+   },
+   {
+     title: '实付金额',
+     align:"center",
+     dataIndex: 'paid'
+   },
+   {
     title: '支付方式',
     align:"center",
     dataIndex: 'payChannel_dictText'

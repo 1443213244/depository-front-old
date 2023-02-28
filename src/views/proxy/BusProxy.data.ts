@@ -83,6 +83,12 @@ export const searchFormSchema: FormSchema[] = [
     component: 'Input',
     colProps: {span: 6},
   },
+  {
+    label: "IP地址",
+    field: 'ip',
+    component: 'Input',
+    colProps: {span: 6},
+  },
 	{
       label: "协议",
       field: 'protocol',
@@ -99,12 +105,6 @@ export const searchFormSchema: FormSchema[] = [
       componentProps:{
           dictCode:"bus_scene,name,id"
       },
-      colProps: {span: 6},
- 	},
-	{
-      label: "IP地址",
-      field: 'ip',
-      component: 'Input',
       colProps: {span: 6},
  	},
 	{

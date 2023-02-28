@@ -60,6 +60,11 @@ export const columns: BasicColumn[] = [
      align:"center",
      dataIndex: 'paid'
    },
+  {
+    title: '平台金额',
+    align:"center",
+    dataIndex: 'userBalance'
+  },
    {
     title: '支付方式',
     align:"center",
@@ -84,7 +89,7 @@ export const columns: BasicColumn[] = [
     title: '到期时间',
     align:"center",
     dataIndex: 'expire'
-   },
+   }
 ];
 //查询数据
 export const searchFormSchema: FormSchema[] = [

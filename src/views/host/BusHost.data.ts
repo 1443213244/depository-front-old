@@ -301,7 +301,7 @@ export const busIpColumns: JVxeColumn[] = [
     key: 'saleLimit',
     type: JVxeTypes.input,
     placeholder: '请输入${title}',
-    defaultValue:'',
+    defaultValue:'2',
   },
   {
     title: '已出售代理数量',

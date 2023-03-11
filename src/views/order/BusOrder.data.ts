@@ -61,7 +61,7 @@ export const columns: BasicColumn[] = [
      dataIndex: 'paid'
    },
   {
-    title: '平台金额',
+    title: '平台余额',
     align:"center",
     dataIndex: 'userBalance'
   },

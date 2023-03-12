@@ -294,14 +294,15 @@ export const busIpColumns: JVxeColumn[] = [
       options:[],
       dictCode:"is_main",
       placeholder: '请输入${title}',
-      defaultValue:'',
+      defaultValue:'1',
     },
   {
     title: '最多出售代理数量',
     key: 'saleLimit',
     type: JVxeTypes.input,
     placeholder: '请输入${title}',
-    defaultValue:'2',
+    // defaultValue:'2',
+    disabled: true,
   },
   {
     title: '已出售代理数量',
@@ -319,6 +320,7 @@ export const busIpColumns: JVxeColumn[] = [
     dictCode:"proxy_status",
     placeholder: '请输入${title}',
     defaultValue:'2',
+    disabled: true,
   }
   ]
 

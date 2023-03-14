@@ -42,10 +42,12 @@
     <UserDrawer @register="registerDrawer" @success="handleSuccess" />
     <!--修改密码-->
     <PasswordModal @register="registerPasswordModal" @success="reload" />
+    <RechargeModal @register="registerRechargeModal" @success="reload" />
     <!--用户代理-->
     <UserAgentModal @register="registerAgentModal" @success="reload" />
     <!--回收站-->
     <UserRecycleBinModal @register="registerModal" @success="reload" />
+    <RechargeModal @register="rechargeModal" @success="reload" />
   </div>
 </template>
 
@@ -56,6 +58,7 @@
   import UserDrawer from './UserDrawer.vue';
   import UserRecycleBinModal from './UserRecycleBinModal.vue';
   import PasswordModal from './PasswordModal.vue';
+  import RechargeModal from './RechargeModal.vue';
   import UserAgentModal from './UserAgentModal.vue';
   import JThirdAppButton from '/@/components/jeecg/thirdApp/JThirdAppButton.vue';
   import { useDrawer } from '/@/components/Drawer';
@@ -75,6 +78,8 @@
   const [registerModal, { openModal }] = useModal();
   //密码model
   const [registerPasswordModal, { openModal: openPasswordModal }] = useModal();
+  //充值model
+  const [registerRechargeModal, { openModal: openRechargeModal }] = useModal();
   //代理人model
   const [registerAgentModal, { openModal: openAgentModal }] = useModal();
 
@@ -175,6 +180,10 @@
   function handleChangePassword(username) {
     openPasswordModal(true, { username });
   }
+
+  function handleRecharge(record){
+    openRechargeModal(true, { record });
+  }
   /**
    * 打开代理人弹窗
    */
@@ -250,6 +259,10 @@
       {
         label: '密码',
         onClick: handleChangePassword.bind(null, record.username),
+      },
+      {
+        label: '充值',
+        onClick: handleRecharge.bind(null, record),
       },
       {
         label: '删除',

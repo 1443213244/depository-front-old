@@ -405,6 +405,10 @@ export const formPasswordSchema: FormSchema[] = [
   },
 ];
 
+export const formRechargeSchema: FormSchema[] = [
+
+]
+
 export const formAgentSchema: FormSchema[] = [
   {
     label: '',

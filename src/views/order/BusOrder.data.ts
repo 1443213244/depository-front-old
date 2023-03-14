@@ -3,7 +3,11 @@ import { FormSchema } from '/@/components/Table';
 import { rules } from '/@/utils/helper/validator';
 import { render } from '/@/utils/common/renderUtils';
 import { JVxeTypes, JVxeColumn } from '/@/components/jeecg/JVxeTable/types';
+import { Button } from '/@/components/Button';
+import { Badge } from 'ant-design-vue';
 //列表数据
+// @ts-ignore
+// @ts-ignore
 export const columns: BasicColumn[] = [
   {
     title: '订单ID',
@@ -59,6 +63,9 @@ export const columns: BasicColumn[] = [
     title: '实付金额',
     align: 'center',
     dataIndex: 'paid',
+    slots: {
+      customRender: 'paid',
+    },
   },
   {
     title: '平台余额',

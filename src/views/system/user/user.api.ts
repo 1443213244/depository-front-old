@@ -25,6 +25,7 @@ enum Api {
   frozenBatch = '/sys/user/frozenBatch',
   getUserAgent = '/sys/sysUserAgent/queryByUserName',
   syncUser = '/act/process/extActProcess/doSyncUser',
+  recharge = '/depository/busOrder/recharge',
 }
 /**
  * 导出api
@@ -143,6 +144,10 @@ export const deleteRecycleBin = (params, handleSuccess) => {
 export const changePassword = (params) => {
   return defHttp.put({ url: Api.changePassword, params });
 };
+
+export const recharge = (params) => {
+  return defHttp.put({ url: Api.recharge, params });
+}
 /**
  * 冻结解冻
  * @param params

@@ -47,7 +47,6 @@
     <UserAgentModal @register="registerAgentModal" @success="reload" />
     <!--回收站-->
     <UserRecycleBinModal @register="registerModal" @success="reload" />
-    <RechargeModal @register="rechargeModal" @success="reload" />
   </div>
 </template>
 
@@ -181,8 +180,8 @@
     openPasswordModal(true, { username });
   }
 
-  function handleRecharge(record){
-    openRechargeModal(true, { record });
+  function handleRecharge(username, balance) {
+    openRechargeModal(true, { username, balance });
   }
   /**
    * 打开代理人弹窗
@@ -262,7 +261,7 @@
       },
       {
         label: '充值',
-        onClick: handleRecharge.bind(null, record),
+        onClick: handleRecharge.bind(null, record.username, record.balance),
       },
       {
         label: '删除',

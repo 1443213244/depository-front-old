@@ -7,13 +7,13 @@
   import { ref, computed, unref } from 'vue';
   import { BasicModal, useModalInner } from '/@/components/Modal';
   import { BasicForm, useForm } from '/@/components/Form/index';
-  import { formPasswordSchema } from './user.data';
-  import { changePassword } from './user.api';
+  import {changePassword, recharge} from './user.api';
+  import { formRechargeSchema } from '/@/views/system/user/user.data';
   // 声明Emits
   const emit = defineEmits(['success', 'register']);
   //表单配置
   const [registerForm, { resetFields, setFieldsValue, validate }] = useForm({
-    schemas: formPasswordSchema,
+    schemas: formRechargeSchema,
     showActionButtonGroup: false,
   });
   //表单赋值
@@ -30,7 +30,7 @@
       const values = await validate();
       setModalProps({ confirmLoading: true });
       //提交表单
-      await changePassword(values);
+      await recharge(values);
       //关闭弹窗
       closeModal();
       //刷新列表

@@ -406,7 +406,26 @@ export const formPasswordSchema: FormSchema[] = [
 ];
 
 export const formRechargeSchema: FormSchema[] = [
-
+  {
+    label: '用户账号',
+    field: 'username',
+    component: 'Input',
+    componentProps: { readOnly: true, disabled: true,},
+  },
+  {
+    label: '用户余额',
+    field: 'balance',
+    component: 'Input',
+    componentProps: { readOnly: true, disabled: true,},
+  },
+  {
+    label: '充值金额',
+    field: 'recharge',
+    component: 'InputNumber',
+    componentProps: {
+      placeholder: '请输入要充值的金额',
+    },
+  }
 ]
 
 export const formAgentSchema: FormSchema[] = [

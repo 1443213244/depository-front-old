@@ -32,7 +32,7 @@
       </template>
       <template #paid="slotProps">
         <span v-if="slotProps.record.status === '0'">{{ '-' + slotProps.text }}</span>
-        <span v-else-if="slotProps.record.status === '4'">{{ '+' + slotProps.text }}</span>
+        <span v-else-if="slotProps.record.status === '4' || slotProps.record.status === '5'">{{ '+' + slotProps.text }}</span>
         <span v-else>{{ slotProps.text }}</span>
       </template>
       <!--省市区字段回显插槽-->

@@ -17,11 +17,11 @@ export const settingList = [
     name: '基本设置',
     component: 'BaseSetting',
   },
-  {
-    key: '2',
-    name: '安全设置',
-    component: 'SecureSetting',
-  },
+  // {
+  //   key: '2',
+  //   name: '安全设置',
+  //   component: 'SecureSetting',
+  // },
   /* {
     key: '3',
     name: '账号绑定',
@@ -47,6 +47,13 @@ export const baseSetschemas: FormSchema[] = [
     component: 'Input',
     label: '昵称',
     colProps: { span: 18 },
+  },
+  {
+    field: 'balance',
+    component: 'Input',
+    label: '余额',
+    colProps: { span: 18 },
+    componentProps: { disabled: true },
   },
   {
     field: 'sex',

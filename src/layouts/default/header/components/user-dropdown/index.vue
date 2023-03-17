@@ -156,7 +156,7 @@
             updatePassword();
             break;
           case 'account':
-            go(`/system/user/account`);
+            go(`/page-demo/account/setting`);
             break;
         }
       }

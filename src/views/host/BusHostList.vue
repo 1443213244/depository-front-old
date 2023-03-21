@@ -289,7 +289,7 @@ function getDropDownAction(record) {
 function openTerminal() {
       // spuglogin(spug);
       // window.open('http://127.0.0.1:3000/ssh')
-  window.open('http://47.243.67.216/ssh')
+  window.open('http://spug.cloud2345.com/ssh')
     }
 
 </script>

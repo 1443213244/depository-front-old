@@ -263,19 +263,25 @@ export const formSchema: FormSchema[] = [
     componentProps: {
       dictCode: 'order_expire',
     },
+    ifShow: ({ values }) => {
+      return values.autoRenew == 1;
+    },
   },
-  // {
-  //   label: '到期时间',
-  //   field: 'expire',
-  //   component: 'DatePicker',
-  // },
-	// TODO 主键隐藏字段，目前写死为ID
-	{
-	  label: '',
-	  field: 'id',
-	  component: 'Input',
-	  show: false
-	},
+  {
+    label: '到期时间',
+    field: 'expire',
+    component: 'DatePicker',
+    ifShow: ({ values }) => {
+      return values.autoRenew == 0;
+    },
+  },
+  // TODO 主键隐藏字段，目前写死为ID
+  {
+    label: '',
+    field: 'id',
+    component: 'Input',
+    show: false
+  },
 ];
 //子表单数据
 //子表表格配置

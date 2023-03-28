@@ -91,9 +91,9 @@ export const searchFormSchema: FormSchema[] = [
 	{
       label: "绑定代理",
       field: 'proxyId',
-      component: 'JDictSelectTag',
+      component: 'JSearchSelect',
       componentProps:{
-          dictCode:"bus_proxy,ip,id"
+        dict:"bus_proxy,ip,id"
       },
       colProps: {span: 6},
  	},

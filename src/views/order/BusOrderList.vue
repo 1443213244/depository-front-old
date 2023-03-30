@@ -31,7 +31,7 @@
         <div v-html="text"></div>
       </template>
       <template #paid="slotProps">
-        <span v-if="slotProps.record.status === '0'">{{ '-' + slotProps.text }}</span>
+        <span v-if="slotProps.record.status === '0' || slotProps.record.status === '6'">{{ '-' + slotProps.text }}</span>
         <span v-else-if="slotProps.record.status === '4' || slotProps.record.status === '5'">{{ '+' + slotProps.text }}</span>
         <span v-else>{{ slotProps.text }}</span>
       </template>

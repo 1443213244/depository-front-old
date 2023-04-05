@@ -25,6 +25,11 @@ export const columns: BasicColumn[] = [
     dataIndex: 'content'
    },
   {
+    title: '原因',
+    align:"center",
+    dataIndex: 'remarks'
+  },
+  {
     title: '工单状态',
     align:"center",
     dataIndex: 'serviceStatus_dictText'
@@ -77,6 +82,11 @@ export const formSchema: FormSchema[] = [
   {
     label: '内容',
     field: 'content',
+    component: 'Input',
+  },
+  {
+    label: '原因',
+    field: 'remarks',
     component: 'Input',
   },
   {

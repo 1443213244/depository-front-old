@@ -50,6 +50,11 @@ export const columns: BasicColumn[] = [
     align:"center",
     dataIndex: 'status_dictText'
    },
+  {
+    title: '已出售IP代理数',
+    align:"center",
+    dataIndex: 'ipCount'
+  },
    {
     title: '已使用流量',
     align:"center",
@@ -96,6 +101,34 @@ export const searchFormSchema: FormSchema[] = [
       component: 'Input',
       colProps: {span: 6},
  	},
+  {
+    label: "状态",
+    field: "status",
+    component: 'JDictSelectTag',
+    componentProps:{
+      dictCode:"instance_status"
+    },
+    colProps: {span: 6},
+  },
+  {
+    label: "使用场景",
+    field: "scene",
+    component: 'JDictSelectTag',
+    componentProps:{
+      dictCode:"bus_scene,name,id"
+    },
+    colProps: {span: 6},
+  },
+  {
+    label: '地区',
+    field: 'region',
+    component: 'JTreeSelect',
+    componentProps:{
+      dict:"bus_region,name,id",
+      pidValue:"0",
+    },
+    colProps: {span: 6},
+  },
 	{
       label: "平台",
       field: "platform",
@@ -106,13 +139,9 @@ export const searchFormSchema: FormSchema[] = [
       colProps: {span: 6},
  	},
   {
-    label: '地区',
-    field: 'region',
-    component: 'JTreeSelect',
-    componentProps:{
-      dict:"bus_region,name,id",
-      pidValue:"0",
-    },
+    label: "已出售IP代理数",
+    field: "ipCount",
+    component: 'InputNumber',
     colProps: {span: 6},
   },
 	{
@@ -130,24 +159,6 @@ export const searchFormSchema: FormSchema[] = [
       component: 'JDictSelectTag',
       componentProps:{
           dictCode:"auto_renew"
-      },
-      colProps: {span: 6},
- 	},
-	{
-      label: "状态",
-      field: "status",
-      component: 'JDictSelectTag',
-      componentProps:{
-          dictCode:"instance_status"
-      },
-      colProps: {span: 6},
- 	},
-	{
-      label: "使用场景",
-      field: "scene",
-      component: 'JDictSelectTag',
-      componentProps:{
-          dictCode:"bus_scene,name,id"
       },
       colProps: {span: 6},
  	},

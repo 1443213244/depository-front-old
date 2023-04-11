@@ -272,7 +272,7 @@ function getDropDownAction(record) {
     {
       label: '手动销毁',
       popConfirm: {
-        title: '确认是否已经手动销毁',
+        title: '确认是否手动销毁，将同时删除测试代理及专线',
         confirm: handleManualDestroy.bind(null, record),
       },
     },

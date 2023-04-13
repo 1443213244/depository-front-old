@@ -237,7 +237,7 @@ function getDropDownAction(record) {
     {
       label: '手动生成测试代理',
       popConfirm: {
-        title: '是否手动生成测试代理',
+        title: '是否手动生成测试代理，生成代理之后将自动测试连通性',
         confirm: handleGenerateProxy.bind(null, record),
       }
     },

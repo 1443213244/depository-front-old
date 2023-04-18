@@ -34,6 +34,16 @@ export const columns: BasicColumn[] = [
     align:"center",
     dataIndex: 'port'
    },
+  {
+    title: '专线入口',
+    align:"center",
+    dataIndex: 'entranceIp'
+  },
+  {
+    title: '专线端口',
+    align:"center",
+    dataIndex: 'dedicatePort'
+  },
    {
     title: '地区',
     align:"center",
@@ -113,6 +123,18 @@ export const searchFormSchema: FormSchema[] = [
       component: 'Input',
       colProps: {span: 6},
  	},
+  {
+    label: "专线入口",
+    field: 'entranceIp',
+    component: 'Input',
+    colProps: {span: 6},
+  },
+  {
+    label: "专线端口",
+    field: 'dedicatePort',
+    component: 'Input',
+    colProps: {span: 6},
+  },
 	{
       label: "地区",
       field: 'region',

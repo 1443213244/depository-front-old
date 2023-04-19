@@ -4,6 +4,26 @@ import { rules} from '/@/utils/helper/validator';
 import { render } from '/@/utils/common/renderUtils';
 //列表数据
 export const columns: BasicColumn[] = [
+  {
+    title: 'IP地址',
+    align:"center",
+    dataIndex: 'ip'
+  },
+  {
+    title: '端口',
+    align:"center",
+    dataIndex: 'port'
+  },
+  {
+    title: '专线入口',
+    align:"center",
+    dataIndex: 'entranceIp'
+  },
+  {
+    title: '专线端口',
+    align:"center",
+    dataIndex: 'dedicatePort'
+  },
    {
     title: '协议',
     align:"center",
@@ -14,35 +34,15 @@ export const columns: BasicColumn[] = [
     align:"center",
     dataIndex: 'scene_dictText'
    },
-   {
+  {
     title: '账号',
     align:"center",
     dataIndex: 'account'
-   },
-   {
+  },
+  {
     title: '密码',
     align:"center",
     dataIndex: 'password'
-   },
-   {
-    title: 'IP地址',
-    align:"center",
-    dataIndex: 'ip'
-   },
-   {
-    title: '端口',
-    align:"center",
-    dataIndex: 'port'
-   },
-  {
-    title: '专线入口',
-    align:"center",
-    dataIndex: 'entranceIp'
-  },
-  {
-    title: '专线端口',
-    align:"center",
-    dataIndex: 'dedicatePort'
   },
    {
     title: '地区',

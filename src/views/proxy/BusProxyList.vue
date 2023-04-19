@@ -40,6 +40,7 @@
     </BasicTable>
     <!-- 表单区域 -->
     <BusProxyModal @register="registerModal" @success="handleSuccess"></BusProxyModal>
+<!--    <ConfigModal @register="ConfigModal" @success="handleConfig"></ConfigModal>-->
   </div>
 </template>
 
@@ -52,9 +53,12 @@
   import {columns, searchFormSchema} from './BusProxy.data';
   import {list, deleteOne, batchDelete, getImportUrl,getExportUrl} from './BusProxy.api';
   import { downloadFile } from '/@/utils/common/renderUtils';
+  // import ConfigModal from './components/ConfigModal.vue';
+  import {getAreaTextByCode} from "../../components/Form/src/utils/Area";
   const checkedKeys = ref<Array<string | number>>([]);
   //注册model
   const [registerModal, {openModal}] = useModal();
+  // const [configModal] = ConfigModal();
   //注册table数据
   const { prefixCls,tableContext,onExportXls,onImportXls } = useListPage({
       tableProps:{
@@ -118,6 +122,16 @@
        showFooter: false,
      });
    }
+  /**
+   * 配置文件
+   */
+  // function handleConfig(record: Recordable) {
+  //   configModal(true, {
+  //     record,
+  //     isUpdate: true,
+  //     showFooter: false,
+  //   });
+  // }
    /**
     * 删除事件
     */
@@ -156,6 +170,10 @@
            label: '详情',
            onClick: handleDetail.bind(null, record),
          },
+         // {
+         //   label: '获取配置文件',
+         //   onClick: handleConfig.bind(null, record),
+         // },
          // {
          //   label: '删除',
          //   popConfirm: {

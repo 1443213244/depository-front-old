@@ -95,14 +95,14 @@ export const formSchema: FormSchema[] = [
         dictCode:"ip_type"
      },
   },
-  // {
-  //   label: '分配状态',
-  //   field: 'allocationState',
-  //   component: 'JDictSelectTag',
-  //   componentProps:{
-  //     dictCode: 'allocation_state',
-  //   },
-  // },
+  {
+    label: '分配状态',
+    field: 'allocationState',
+    component: 'JDictSelectTag',
+    componentProps:{
+      dictCode: 'allocation_state',
+    },
+  },
 	// TODO 主键隐藏字段，目前写死为ID
 	{
 	  label: '',

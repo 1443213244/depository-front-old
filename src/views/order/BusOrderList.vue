@@ -145,10 +145,10 @@
    */
   function getTableAction(record) {
     return [
-      // {
-      //   label: '编辑',
-      //   onClick: handleEdit.bind(null, record),
-      // }
+      {
+        label: '编辑',
+        onClick: handleEdit.bind(null, record),
+      }
     ];
   }
 

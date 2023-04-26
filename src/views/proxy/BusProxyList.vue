@@ -170,10 +170,10 @@
            label: '详情',
            onClick: handleDetail.bind(null, record),
          },
-         {
-           label: '获取配置文件',
-           onClick: handleConfig.bind(null, record),
-         },
+         // {
+         //   label: '获取配置文件',
+         //   onClick: handleConfig.bind(null, record),
+         // },
          // {
          //   label: '删除',
          //   popConfirm: {

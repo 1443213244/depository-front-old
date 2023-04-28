@@ -75,6 +75,11 @@ export const columns: BasicColumn[] = [
     align:"center",
     dataIndex: 'remarks'
    },
+  {
+    title: '创建人',
+    align:"center",
+    dataIndex: 'createBy'
+  },
    {
     title: '购买日期',
     align:"center",

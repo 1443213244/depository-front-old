@@ -51,7 +51,7 @@
   import { useListPage } from '/@/hooks/system/useListPage'
   import BusProxyModal from './components/BusProxyModal.vue'
   import {columns, searchFormSchema} from './BusProxy.data';
-  import {list, deleteOne, batchDelete, getImportUrl,getExportUrl} from './BusProxy.api';
+  import {list, deleteOne, batchDelete, getImportUrl,getExportUrl,replaceIp} from './BusProxy.api';
   import { downloadFile } from '/@/utils/common/renderUtils';
   import ConfigModal from './components/ConfigModal.vue';
   import {getAreaTextByCode} from "../../components/Form/src/utils/Area";
@@ -138,6 +138,11 @@
   async function handleDelete(record) {
      await deleteOne({id: record.id}, handleSuccess);
    }
+
+  async function handleReplaceIp(record) {
+    await replaceIp(record, handleSuccess);
+  }
+
    /**
     * 批量删除事件
     */
@@ -170,6 +175,13 @@
            label: '详情',
            onClick: handleDetail.bind(null, record),
          },
+         {
+           label: '更换IP',
+           popConfirm: {
+             title: '是否确认更换用户IP',
+             confirm: handleReplaceIp.bind(null, record),
+           }
+         }
          // {
          //   label: '获取配置文件',
          //   onClick: handleConfig.bind(null, record),

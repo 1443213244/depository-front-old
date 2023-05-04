@@ -12,6 +12,7 @@ enum Api {
   deleteBatch = '/depository/busProxy/deleteBatch',
   importExcel = '/depository/busProxy/importExcel',
   exportXls = '/depository/busProxy/exportXls',
+  replace = '/depository/busProxy/changeProxy1',
 }
 /**
  * 导出api
@@ -58,6 +59,15 @@ export const batchDelete = (params, handleSuccess) => {
     }
   });
 }
+
+/**
+ * 更换IP
+ */
+export const replaceIp = (params, handleSuccess) => {
+  return defHttp.post({ url: Api.replace, params }, { joinParamsToUrl: true }).then(() => {
+    handleSuccess();
+  });
+};
 /**
  * 保存或者更新
  * @param params

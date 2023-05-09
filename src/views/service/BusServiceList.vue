@@ -56,7 +56,8 @@
     batchDelete,
     getImportUrl,
     getExportUrl,
-    finishService
+    finishService,
+    cancelReserve
   } from './BusService.api';
   import { downloadFile } from '/@/utils/common/renderUtils';
   const checkedKeys = ref<Array<string | number>>([]);
@@ -136,6 +137,12 @@
   async function handleFinish(record) {
     await finishService({ id: record.id }, handleSuccess);
   }
+
+  //工单完成
+  async function handleCancel(record) {
+    await cancelReserve({ id: record.id }, handleSuccess);
+  }
+
    /**
     * 批量删除事件
     */
@@ -171,8 +178,15 @@
          {
            label: '处理预订',
            popConfirm: {
-             title: '是否完成工单',
+             title: '是否手动推送预定',
              confirm: handleFinish.bind(null, record),
+           }
+         },
+         {
+           label: '取消预订',
+           popConfirm: {
+             title: '是否取消预订',
+             confirm: handleCancel.bind(null, record),
            }
          },
          {

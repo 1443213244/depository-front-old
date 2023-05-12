@@ -82,6 +82,7 @@
     "vue-infinite-scroll": "^2.0.2",
     "vue-json-pretty": "^2.2.3",
     "vue-print-nb-jeecg": "^1.0.11",
+    "vue-qrcode": "^2.2.0",
     "vue-router": "^4.1.6",
     "vue-types": "^4.2.1",
     "vuedraggable": "^4.1.0",

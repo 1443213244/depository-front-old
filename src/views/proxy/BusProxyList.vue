@@ -40,6 +40,7 @@
     </BasicTable>
     <!-- 表单区域 -->
     <BusProxyModal @register="registerModal" @success="handleSuccess"></BusProxyModal>
+    <config-modal v-model:show="show" :record="currentRecord" @ok="handleOk()"></config-modal>
 <!--    <ConfigModal @register="ConfigModal" @success="handleConfig"></ConfigModal>-->
   </div>
 </template>
@@ -55,6 +56,12 @@
   import { downloadFile } from '/@/utils/common/renderUtils';
   import ConfigModal from './components/ConfigModal.vue';
   import {getAreaTextByCode} from "../../components/Form/src/utils/Area";
+
+  components: {
+    ConfigModal
+  }
+
+  const currentRecord = ref<Object>();
   const checkedKeys = ref<Array<string | number>>([]);
   //注册model
   const [registerModal, {openModal}] = useModal();
@@ -93,6 +100,12 @@
 
   const [registerTable, {reload},{ rowSelection, selectedRowKeys }] = tableContext
 
+  const show = ref<Boolean>(false);
+
+  function handleOk(){
+    show.value = false;
+  }
+
    /**
     * 新增事件
     */
@@ -126,11 +139,8 @@
    * 配置文件
    */
   function handleConfig(record: Recordable) {
-    configModal(true, {
-      record,
-      isUpdate: true,
-      showFooter: false,
-    });
+    currentRecord.value = record;
+    show.value = true;
   }
    /**
     * 删除事件
@@ -181,11 +191,11 @@
              title: '是否确认更换用户IP',
              confirm: handleReplaceIp.bind(null, record),
            }
+         },
+         {
+           label: '获取配置文件',
+           onClick: handleConfig.bind(null, record),
          }
-         // {
-         //   label: '获取配置文件',
-         //   onClick: handleConfig.bind(null, record),
-         // },
          // {
          //   label: '删除',
          //   popConfirm: {

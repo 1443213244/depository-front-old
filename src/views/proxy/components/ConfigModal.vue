@@ -1,57 +1,62 @@
 <template>
-  <a-modal v-model:visible="visible" title="Basic Modal" @ok="handleOk" @cancel="handleCancel" width="800px">
+  <a-modal v-model:visible="visible" title="配置文件" @ok="handleOk" @cancel="handleCancel" width="800px">
     <div class="box">
-      <div class="wg" v-if="protocol === '1599695581498376194'">
-        <qrcode :value="link" :size="255" :fg-color="'#F00'" :bg-color="'#0F0'" />
+      <div class="wg" v-if="protocol === '1597084999450202113'">
+        <qrcode :value="original" :size="255" :fg-color="'#F00'" :bg-color="'#0F0'" />
         <div class="ios">
           ios客户端
-          <a-divider />
+          <br>
           <a href="https://itunes.apple.com/us/app/wireguard/id1441195209?ls=1&mt=8">App Store</a>
         </div>
+        <a-divider />
         <div class="andriond">
           Android客户端
-          <a-divider />
+          <br>
           <a href="https://play.google.com/store/apps/details?id=com.wireguard.android">点我下载</a>
         </div>
+        <a-divider />
         <div class="windows">
           windows客户端
-          <a-divider />
+          <br>
           <a href="https://download.wireguard.com/windows-client/wireguard-installer.exe">点我下载</a>
         </div>
+        <a-divider />
         <div class="macos">
           mac os
-          <a-divider />
+          <br>
           <a href="https://itunes.apple.com/us/app/wireguard/id1451685025?ls=1&mt=12">Apple Store</a>
-          <a-divider />
         </div>
-        <div class="box">
+        <a-divider />
+        <div class="configBox">
           <div class="config">
             <div>直播配置文件</div>
-            <!-- <div id="item" @click="down(peer.key)"><a>点我下载</a> -->
+            <div id="item" @click="downloadFile"><a>点我下载</a>
+            </div>
+          </div>
+          <a-divider />
+          <div class="info">
+            <p>
+              配置文件功能等同与二维码
+              主要供PC端和无人直播使用
+              <span style="color:red">无论哪种方式，只能在一个
+                终端上开启，否则线路异常</span>
+            </p>
           </div>
         </div>
-        <div class="info">
-          <p>
-            配置文件功能等同与二维码
-            主要供PC端和无人直播使用
-            <span style="color:red">无论哪种方式，只能在一个
-              终端上开启，否则线路异常</span>
-          </p>
-        </div>
       </div>
-      <div class="gost" v-if="protocol != '1599695581498376194'">
+      <div class="gost" v-if="protocol !== '1597084999450202113'">
         <div class="item">
           ios客户端
           <!--          </br>-->
           <a href="https://apps.apple.com/app/id932747118">点我下载</a>
-          <qrcode :value="link" :size="255" :fg-color="'#F00'" :bg-color="'#0F0'" />
+          <qrcode :value="ios_qrcode" :size="255" :fg-color="'#F00'" :bg-color="'#0F0'" />
         </div>
         <br>
         <div class="item">
           android客户端
           <!--          </br>-->
           <a href="https://cowtransfer.com/s/9742ac34c8de47">点我下载</a>
-          <qrcode :value="link" :size="255" :fg-color="'#F00'" :bg-color="'#0F0'" />
+          <qrcode :value="andriond_qrcode" :size="255" :fg-color="'#F00'" :bg-color="'#0F0'" />
         </div>
         <br>
         <div class="item">
@@ -59,7 +64,7 @@
           <!--          </br>-->
           <a href="https://cowtransfer.com/s/e367d5e5b7df45">点我下载</a>
         </div>
-        <code>gost -L :11111 -F {{ link }}</code>
+        <code>gost -L :11111 -F {{ original }}</code>
         <div style="clear: both"></div>
       </div>
     </div>
@@ -81,7 +86,10 @@ export default defineComponent({
     Qrcode
   },
   setup(props, { emit }) {
-    const link = ref<String>('');
+    const currentRecord = ref<any>();
+    const original = ref<String>('');
+    const andriond_qrcode = ref<String>('');
+    const ios_qrcode = ref<String>('');
     const protocol = ref<String>('');
     const visible = ref<boolean>(false);
     watch(() => props.show, (newVale, oldVale) => {
@@ -92,11 +100,32 @@ export default defineComponent({
     })
 
     async function getServer(record) {
+      currentRecord.value = record;
       protocol.value = record.protocol;
+      console.log(protocol);
       let params = { ip: record.ip, publicKey: record.account, passwd: record.password };
       let res = await defHttp.get({ url: "/depository/busProxy/getpeerconf1", params });
-      link.value = res;
-      console.log(protocol);
+      original.value = res;
+      if (record.protocol != '1597084999450202113') {
+        let link = res.split('://')
+        if (link[0] != 'ss') {
+          andriond_qrcode.value = 'ss://' + Base64.encode('rc4-md5:gost') + '\@' + link[1].split('@')[1] + '?plugin=gost' + encodeURIComponent(';-F ' + link[0] + '://' + record.key + ':' + record.password + '@#SS_HOST:#SS_PORT')
+        } else {
+          andriond_qrcode.value = 'ss://' + Base64.encode(record.key + ':' + record.password) + '@' + link[1].split('@')[1]
+        }
+        if (link[0] === 'socks5') {
+          ios_qrcode.value = link[0] + '://' + Base64.encode(link[1])
+        } else {
+          ios_qrcode.value = 'relay://' + Base64.encode(link[1]) + '?obfs=none&gost=eyJyb3V0ZSI6Im10bHMifQ'
+        }
+      }
+    }
+
+    function downloadFile() {
+      let content = original.value;
+      let blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+      console.log(currentRecord.value.account)
+      saveAs(blob, currentRecord.value.account + '.conf');
     }
 
     const handleOk = (e: MouseEvent) => {
@@ -105,14 +134,18 @@ export default defineComponent({
     };
 
     const handleCancel = (e: MouseEvent) => {
-      console.log(e);
       visible.value = false;
+      emit('ok');
     };
     return {
       visible,
+      currentRecord,
       protocol,
-      link,
+      original,
+      andriond_qrcode,
+      ios_qrcode,
       getServer,
+      downloadFile,
       handleOk,
       handleCancel
     };
@@ -123,7 +156,15 @@ export default defineComponent({
 .box {
   width: 600px;
   margin: 0 auto;
-};
-.item {width: 200px; margin: 0 auto;}
+}
+
+.wg {
+  width: 200px;
+  margin: 0 auto;
+}
+.item {
+  width: 200px;
+  margin: 0 auto;
+}
 </style>
 

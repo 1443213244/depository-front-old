@@ -55,6 +55,11 @@ export const columns: BasicColumn[] = [
     dataIndex: 'balance',
   },
   {
+    title: '折扣',
+    width: 150,
+    dataIndex: 'userDiscount',
+  },
+  {
     title: '状态',
     dataIndex: 'status_dictText',
     width: 80,
@@ -311,6 +316,11 @@ export const formSchema: FormSchema[] = [
   {
     label: '余额',
     field: 'balance',
+    component: 'Input',
+  },
+  {
+    label: '折扣',
+    field: 'userDiscount',
     component: 'Input',
   },
   // {

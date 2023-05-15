@@ -146,7 +146,7 @@
    /**
     * 批量删除事件
     */
-  async function batchHandleDelete() {
+  async function batchHandleDelete()  {
      await batchDelete({ids: selectedRowKeys.value}, handleSuccess);
    }
    /**

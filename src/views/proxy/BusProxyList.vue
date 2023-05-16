@@ -195,14 +195,14 @@
          {
            label: '获取配置文件',
            onClick: handleConfig.bind(null, record),
+         },
+         {
+           label: '删除',
+           popConfirm: {
+             title: '是否确认删除',
+             confirm: handleDelete.bind(null, record),
+           }
          }
-         // {
-         //   label: '删除',
-         //   popConfirm: {
-         //     title: '是否确认删除',
-         //     confirm: handleDelete.bind(null, record),
-         //   }
-         // }
        ]
    }
 

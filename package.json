@@ -60,6 +60,7 @@
     "enquire.js": "^2.1.6",
     "file-saver": "^2.0.5",
     "intro.js": "^5.1.0",
+    "js-base64": "^3.7.5",
     "lodash-es": "^4.17.21",
     "lodash.get": "^4.4.2",
     "md5": "^2.3.0",

@@ -158,7 +158,6 @@
         * 下拉操作栏
         */
   function getDropDownAction(record){
-       console.log(record.status)
        return [
          {
            label: '详情',

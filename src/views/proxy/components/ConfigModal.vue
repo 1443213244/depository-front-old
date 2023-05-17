@@ -103,7 +103,11 @@ export default defineComponent({
       currentRecord.value = record;
       protocol.value = record.protocol;
       console.log(protocol);
-      let params = { ip: record.ip, publicKey: record.account, passwd: record.password, orderId: record.orderId};
+      let orderId = 'null';
+      if (record.orderId !== null) {
+        orderId = record.orderId
+      }
+      let params = { ip: record.ip, publicKey: record.account, passwd: record.password, orderId: orderId};
       let res = await defHttp.get({ url: "/depository/busProxy/getpeerconf1", params });
       original.value = res;
       if (record.protocol != '1597084999450202113') {

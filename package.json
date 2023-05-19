@@ -40,6 +40,7 @@
     "@jeecg/online": "3.4.3-GA",
     "@logicflow/core": "^1.1.30",
     "@logicflow/extension": "^1.1.30",
+    "@types/file-saver": "^2.0.5",
     "@vue/runtime-core": "^3.2.43",
     "@vue/shared": "^3.2.43",
     "@vueuse/core": "^8.9.4",

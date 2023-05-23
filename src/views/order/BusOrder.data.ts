@@ -5,6 +5,8 @@ import { render } from '/@/utils/common/renderUtils';
 import { JVxeTypes, JVxeColumn } from '/@/components/jeecg/JVxeTable/types';
 import { Button } from '/@/components/Button';
 import { Badge } from 'ant-design-vue';
+import { usePermission } from '/@/hooks/web/usePermission';
+const { hasPermission } = usePermission();
 //列表数据
 // @ts-ignore
 // @ts-ignore
@@ -117,6 +119,18 @@ export const searchFormSchema: FormSchema[] = [
       dictCode: 'pay_status',
     },
     colProps: { span: 6 },
+  },
+  {
+    label: '创建人',
+    field: 'createBy',
+    component: 'JDictSelectTag',
+    componentProps: {
+      dictCode: 'sys_user,username,username',
+    },
+    colProps: { span: 6 },
+    ifShow: ({ values}) => {
+      return hasPermission('order:createBy');
+    },
   },
 ];
 //表单数据

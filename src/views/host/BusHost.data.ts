@@ -261,7 +261,7 @@ export const formSchema: FormSchema[] = [
   {
     label: '使用场景',
     field: 'scene',
-    component: 'JDictSelectTag',
+    component: 'JSelectMultiple',
     componentProps:{
         dictCode:"bus_scene,name,id"
      },

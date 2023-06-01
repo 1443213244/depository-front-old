@@ -5,29 +5,14 @@ import { render } from '/@/utils/common/renderUtils';
 //列表数据
 export const columns: BasicColumn[] = [
    {
-    title: 'IP定价ID',
+    title: '专线定价ID',
     align:"center",
-    dataIndex: 'ipPriceId'
+    dataIndex: 'dedicatedPriceId'
    },
    {
-    title: 'IP定价名称',
+    title: '场景',
     align:"center",
-    dataIndex: 'name'
-   },
-   {
-    title: '地区ID',
-    align:"center",
-    dataIndex: 'regionId'
-   },
-   {
-    title: '平台ID',
-    align:"center",
-    dataIndex: 'platformId'
-   },
-   {
-    title: '场景ID',
-    align:"center",
-    dataIndex: 'sceneId'
+    dataIndex: 'sceneId_dictText'
    },
    {
     title: '平台折扣',
@@ -42,43 +27,51 @@ export const columns: BasicColumn[] = [
 ];
 //查询数据
 export const searchFormSchema: FormSchema[] = [
-];
-//表单数据
-export const formSchema: FormSchema[] = [
   {
-    label: 'IP定价ID',
-    field: 'ipPriceId',
-    component: 'Input',
-  },
-  {
-    label: 'IP定价名称',
-    field: 'name',
-    component: 'Input',
-  },
-  {
-    label: '地区ID',
-    field: 'regionId',
-    component: 'Input',
-  },
-  {
-    label: '平台ID',
-    field: 'platformId',
-    component: 'Input',
-  },
-  {
-    label: '场景ID',
+    label: '场景',
     field: 'sceneId',
-    component: 'Input',
-  },
-  {
-    label: '平台折扣',
-    field: 'discount',
-    component: 'Input',
+    component: 'JDictSelectTag',
+    componentProps:{
+      dictCode:"bus_scene,name,id"
+    },
   },
   {
     label: '平台用户名',
     field: 'username',
+    component: 'JDictSelectTag',
+    componentProps: {
+      dictCode: 'sys_user,username,username',
+    },
+    colProps: { span: 6 },
+  },
+];
+//表单数据
+export const formSchema: FormSchema[] = [
+  {
+    label: '专线定价ID',
+    field: 'dedicatedPriceId',
     component: 'Input',
+  },
+  {
+    label: '场景',
+    field: 'sceneId',
+    component: 'JDictSelectTag',
+    componentProps:{
+      dictCode:"bus_scene,name,id"
+    },
+  },
+  {
+    label: '平台折扣',
+    field: 'discount',
+    component: 'InputNumber',
+  },
+  {
+    label: '平台用户名',
+    field: 'username',
+    component: 'JDictSelectTag',
+    componentProps: {
+      dictCode: 'sys_user,username,username',
+    },
   },
 	// TODO 主键隐藏字段，目前写死为ID
 	{

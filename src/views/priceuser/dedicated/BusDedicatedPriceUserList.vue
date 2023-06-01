@@ -39,18 +39,18 @@
       </template>
     </BasicTable>
     <!-- 表单区域 -->
-    <BusPriceUserModal @register="registerModal" @success="handleSuccess"></BusPriceUserModal>
+    <BusDedicatedPriceUserModal @register="registerModal" @success="handleSuccess"></BusDedicatedPriceUserModal>
   </div>
 </template>
 
-<script lang="ts" name="org.jeecg.modules.depository-busPriceUser" setup>
+<script lang="ts" name="depository-busDedicatedPriceUser" setup>
   import {ref, computed, unref} from 'vue';
   import {BasicTable, useTable, TableAction} from '/@/components/Table';
   import {useModal} from '/@/components/Modal';
   import { useListPage } from '/@/hooks/system/useListPage'
-  import BusPriceUserModal from './components/BusPriceUserModal.vue'
-  import {columns, searchFormSchema} from './BusPriceUser.data';
-  import {list, deleteOne, batchDelete, getImportUrl,getExportUrl} from './BusPriceUser.api';
+  import BusDedicatedPriceUserModal from './components/BusDedicatedPriceUserModal.vue'
+  import {columns, searchFormSchema} from './BusDedicatedPriceUser.data';
+  import {list, deleteOne, batchDelete, getImportUrl,getExportUrl} from './BusDedicatedPriceUser.api';
   import { downloadFile } from '/@/utils/common/renderUtils';
   const checkedKeys = ref<Array<string | number>>([]);
   //注册model
@@ -58,7 +58,7 @@
   //注册table数据
   const { prefixCls,tableContext,onExportXls,onImportXls } = useListPage({
       tableProps:{
-           title: '用户IP定价',
+           title: '平台单独专线定价折扣',
            api: list,
            columns,
            canResize:false,
@@ -78,7 +78,7 @@
             },
       },
        exportConfig: {
-            name:"用户IP定价",
+            name:"平台单独专线定价折扣",
             url: getExportUrl,
           },
           importConfig: {

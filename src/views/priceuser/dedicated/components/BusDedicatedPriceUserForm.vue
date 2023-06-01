@@ -12,11 +12,11 @@
     import {computed, defineComponent} from 'vue';
     import {defHttp} from '/@/utils/http/axios';
     import { propTypes } from '/@/utils/propTypes';
-    import {getBpmFormSchema} from '../BusPriceUser.data';
-    import {saveOrUpdate} from '../BusPriceUser.api';
+    import {getBpmFormSchema} from '../BusDedicatedPriceUser.data';
+    import {saveOrUpdate} from '../BusDedicatedPriceUser.api';
     
     export default defineComponent({
-        name: "BusPriceUserForm",
+        name: "BusDedicatedPriceUserForm",
         components:{
             BasicForm
         },
@@ -40,7 +40,7 @@
             });
 
             let formData = {};
-            const queryByIdUrl = '/org.jeecg.modules.depository/busPriceUser/queryById';
+            const queryByIdUrl = '/depository/busDedicatedPriceUser/queryById';
             async function initFormData(){
                 let params = {id: props.formData.dataId};
                 const data = await defHttp.get({url: queryByIdUrl, params});

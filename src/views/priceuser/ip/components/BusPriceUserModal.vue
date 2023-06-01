@@ -6,8 +6,8 @@
 
 <script lang="ts" setup>
     import {ref, computed, unref} from 'vue';
-    import {BasicModal, useModalInner} from '/@/components/Modal';
-    import {BasicForm, useForm} from '/@/components/Form/index';
+    import {BasicModal, useModalInner} from '/src/components/Modal';
+    import {BasicForm, useForm} from '/src/components/Form';
     import {formSchema} from '../BusPriceUser.data';
     import {saveOrUpdate} from '../BusPriceUser.api';
     // Emits声明

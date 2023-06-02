@@ -60,6 +60,11 @@ export const columns: BasicColumn[] = [
     dataIndex: 'userDiscount',
   },
   {
+    title: '分配最大次数',
+    width: 150,
+    dataIndex: 'allocationLimit',
+  },
+  {
     title: '状态',
     dataIndex: 'status_dictText',
     width: 80,
@@ -322,6 +327,11 @@ export const formSchema: FormSchema[] = [
     label: '折扣',
     field: 'userDiscount',
     component: 'Input',
+  },
+  {
+    label: '分配最大次数',
+    field: 'allocationLimit',
+    component: 'InputNumber',
   },
   // {
   //   label: '授权平台',

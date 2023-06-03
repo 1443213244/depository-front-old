@@ -29,16 +29,31 @@ export const columns: BasicColumn[] = [
     align:"center",
     dataIndex: 'sceneId_dictText'
    },
+  {
+    title: '原始价格',
+    align:"center",
+    dataIndex: 'originalPrice'
+  },
    {
     title: '平台折扣',
     align:"center",
     dataIndex: 'discount'
    },
    {
+    title: '折扣价格',
+    align:"center",
+    dataIndex: 'discountPrice'
+   },
+  {
+    title: '是否授权',
+    align:"center",
+    dataIndex: 'isAuthorization_dictText'
+  },
+  {
     title: '平台用户名',
     align:"center",
     dataIndex: 'username'
-   },
+  },
 ];
 //查询数据
 export const searchFormSchema: FormSchema[] = [
@@ -81,6 +96,15 @@ export const searchFormSchema: FormSchema[] = [
     },
     colProps: { span: 6 },
   },
+  {
+    label: '是否授权',
+    field: 'isAuthorization',
+    component: 'JDictSelectTag',
+    componentProps:{
+      dictCode:"is_live"
+    },
+    colProps: {span: 6},
+  },
 ];
 //表单数据
 export const formSchema: FormSchema[] = [
@@ -120,6 +144,12 @@ export const formSchema: FormSchema[] = [
     },
   },
   {
+    label: '原始价格',
+    field: 'originalPrice',
+    component: 'Input',
+    show: false
+  },
+  {
     label: '平台折扣',
     field: 'discount',
     component: 'Input',
@@ -130,6 +160,14 @@ export const formSchema: FormSchema[] = [
     component: 'JDictSelectTag',
     componentProps: {
       dictCode: 'sys_user,username,username',
+    },
+  },
+  {
+    label: '是否授权',
+    field: 'isAuthorization',
+    component: 'JDictSelectTag',
+    componentProps:{
+      dictCode:"is_live"
     },
   },
 	// TODO 主键隐藏字段，目前写死为ID

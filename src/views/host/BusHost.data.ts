@@ -274,10 +274,9 @@ export const formSchema: FormSchema[] = [
   {
     label: '购买时长',
     field: 'duration',
-    // component: 'DatePicker',
     component: 'JDictSelectTag',
     componentProps: {
-      dictCode: 'order_expire',
+      dictCode: 'bus_duration,duration,id',
     },
     ifShow: ({ values }) => {
       return values.autoRenew == 1;
@@ -287,6 +286,10 @@ export const formSchema: FormSchema[] = [
     label: '到期时间',
     field: 'expire',
     component: 'DatePicker',
+    componentProps: {
+      showTime: true,
+      valueFormat: 'YYYY-MM-DD'
+    },
     ifShow: ({ values }) => {
       return values.autoRenew == 0;
     },

@@ -96,7 +96,10 @@ export const searchFormSchema: FormSchema[] = [
   {
     label: "IP地址",
     field: 'ip',
-    component: 'Input',
+    component: 'JSearchSelect',
+    componentProps:{
+      dict:"bus_ip,ip,ip"
+    },
     colProps: {span: 6},
   },
 	{

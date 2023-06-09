@@ -9,6 +9,7 @@ enum Api {
   edit='/org.jeecg.modules.depository/busPriceUser/edit',
   deleteOne = '/org.jeecg.modules.depository/busPriceUser/delete',
   deleteBatch = '/org.jeecg.modules.depository/busPriceUser/deleteBatch',
+  authBatch = '/org.jeecg.modules.depository/busPriceUser/authBatch',
   importExcel = '/org.jeecg.modules.depository/busPriceUser/importExcel',
   exportXls = '/org.jeecg.modules.depository/busPriceUser/exportXls',
 }
@@ -48,12 +49,32 @@ export const batchDelete = (params, handleSuccess) => {
     okText: '确认',
     cancelText: '取消',
     onOk: () => {
-      return defHttp.delete({url: Api.deleteBatch, data: params}, {joinParamsToUrl: true}).then(() => {
+      return defHttp.delete({url: Api.authBatch, data: params}, {joinParamsToUrl: true}).then(() => {
         handleSuccess();
       });
     }
   });
 }
+
+/**
+ * 批量授权
+ * @param params
+ */
+export const batchAuth = (params, handleSuccess) => {
+  createConfirm({
+    iconType: 'warning',
+    title: '确认授权',
+    content: '是否授权选中数据',
+    okText: '确认',
+    cancelText: '取消',
+    onOk: () => {
+      return defHttp.put({url: Api.authBatch, data: params}, {joinParamsToUrl: true}).then(() => {
+        handleSuccess();
+      });
+    }
+  });
+}
+
 /**
  * 保存或者更新
  * @param params

@@ -14,6 +14,10 @@
                     <Icon icon="ant-design:delete-outlined"></Icon>
                     删除
                   </a-menu-item>
+                  <a-menu-item key="2" @click="batchHandleAuth">
+                    <Icon icon="ant-design:check-circle-filled"></Icon>
+                    授权
+                  </a-menu-item>
                 </a-menu>
               </template>
               <a-button>批量操作
@@ -50,7 +54,7 @@
   import { useListPage } from '/src/hooks/system/useListPage'
   import BusPriceUserModal from './components/BusPriceUserModal.vue'
   import {columns, searchFormSchema} from './BusPriceUser.data';
-  import {list, deleteOne, batchDelete, getImportUrl,getExportUrl} from './BusPriceUser.api';
+  import {list, deleteOne, batchDelete, batchAuth, getImportUrl,getExportUrl} from './BusPriceUser.api';
   import { downloadFile } from '/src/utils/common/renderUtils';
   const checkedKeys = ref<Array<string | number>>([]);
   //注册model
@@ -130,6 +134,13 @@
   async function batchHandleDelete() {
      await batchDelete({ids: selectedRowKeys.value}, handleSuccess);
    }
+
+  /**
+   * 批量授权事件
+   */
+  async function batchHandleAuth() {
+    await batchAuth({ ids: selectedRowKeys.value }, handleSuccess);
+  }
    /**
     * 成功回调
     */

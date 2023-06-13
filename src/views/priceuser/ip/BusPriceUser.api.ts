@@ -10,6 +10,7 @@ enum Api {
   deleteOne = '/org.jeecg.modules.depository/busPriceUser/delete',
   deleteBatch = '/org.jeecg.modules.depository/busPriceUser/deleteBatch',
   authBatch = '/org.jeecg.modules.depository/busPriceUser/authBatch',
+  discountBatch = '/org.jeecg.modules.depository/busPriceUser/discountBatch',
   importExcel = '/org.jeecg.modules.depository/busPriceUser/importExcel',
   exportXls = '/org.jeecg.modules.depository/busPriceUser/exportXls',
 }
@@ -73,6 +74,15 @@ export const batchAuth = (params, handleSuccess) => {
       });
     }
   });
+}
+
+
+/**
+ * 批量设置折扣
+ * @param params
+ */
+export const discountBatch = (params) => {
+  return defHttp.put({ url: Api.discountBatch, params });
 }
 
 /**

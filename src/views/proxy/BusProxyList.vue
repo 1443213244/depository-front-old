@@ -52,10 +52,10 @@
   import { useListPage } from '/@/hooks/system/useListPage'
   import BusProxyModal from './components/BusProxyModal.vue'
   import {columns, searchFormSchema} from './BusProxy.data';
-  import {list, deleteOne, batchDelete, getImportUrl,getExportUrl,replaceIp} from './BusProxy.api';
+  import {list, deleteOne, batchDelete, getImportUrl,getExportUrl,replaceIp,replaceQRCode} from './BusProxy.api';
   import { downloadFile } from '/@/utils/common/renderUtils';
   import ConfigModal from './components/ConfigModal.vue';
-  import {getAreaTextByCode} from "../../components/Form/src/utils/Area";
+  import { getAreaTextByCode } from '../../components/Form/src/utils/Area';
 
   components: {
     ConfigModal
@@ -153,6 +153,10 @@
     await replaceIp(record, handleSuccess);
   }
 
+  async function handleReplaceQRCode(record) {
+    await replaceQRCode(record, handleSuccess);
+  }
+
    /**
     * 批量删除事件
     */
@@ -190,6 +194,13 @@
            popConfirm: {
              title: '是否确认更换用户IP',
              confirm: handleReplaceIp.bind(null, record),
+           }
+         },
+         {
+           label: '更换二维码',
+           popConfirm: {
+             title: '是否确认更换二维码',
+             confirm: handleReplaceQRCode.bind(null, record),
            }
          },
          {

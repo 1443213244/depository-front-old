@@ -1,8 +1,11 @@
 import {BasicColumn} from '/@/components/Table';
 import {FormSchema} from '/@/components/Table';
-import { rules} from '/@/utils/helper/validator';
-import { render } from '/@/utils/common/renderUtils';
-import {JVxeTypes,JVxeColumn} from '/@/components/jeecg/JVxeTable/types'
+import {JVxeTypes,JVxeColumn} from '/@/components/jeecg/JVxeTable/types';
+// import {getAccount} from '/@/views/platform/BusPlatform.api';
+// import { getPlatformList } from '/@/views/platform/BusPlatform.api';
+// import { listAccount } from '/@/views/platform/BusPlatform.api';
+// const platformOptions = await getPlatformList;
+// const accountOptionsData = await listAccount;
 //列表数据
 export const columns: BasicColumn[] = [
    {
@@ -212,13 +215,40 @@ export const formSchema: FormSchema[] = [
         dict:"bus_platform,name,id"
      },
   },
+  // {
+  //   label: '平台',
+  //   field: 'platform',
+  //   component: 'Select',
+  //   componentProps: ({ formModel, formActionType }) => {
+  //     return {
+  //       options: platformOptions,
+  //       placeholder: '省份与城市联动',
+  //       onChange: (e: any) => {
+  //         console.log(e)
+  //         let accountOptions = e == 1 ? accountOptionsData[platformOptions[0].id] : accountOptionsData[platformOptions[1].id];
+  //         console.log(accountOptions)
+  //         if (e === undefined) {
+  //           accountOptions = [];
+  //         }
+  //         formModel.acccount = undefined; //  reset city value
+  //         const { updateSchema } = formActionType;
+  //         updateSchema({
+  //           field: 'account',
+  //           componentProps: {
+  //             options: accountOptions,
+  //           },
+  //         });
+  //       },
+  //     };
+  //   },
+  // },
   {
     label: '地区',
     field: 'region',
     component: 'JTreeSelect',
     componentProps:{
-        dict:"bus_region,name,id",
-        pidValue:"0",
+      dict: 'bus_region,name,id',
+      pidValue: '0',
     },
   },
   {
@@ -229,6 +259,17 @@ export const formSchema: FormSchema[] = [
         dict:"bus_account,account,id"
      },
   },
+  // {
+  //   label: '所属账号',
+  //   field: 'account',
+  //   component: 'ApiSelect',
+  //   componentProps: {
+  //     api: getAccount,
+  //     params: { id: 'platform' },
+  //     labelField: 'account',
+  //     valueField: 'id',
+  //   },
+  // },
   {
     label: '自动续费',
     field: 'autoRenew',

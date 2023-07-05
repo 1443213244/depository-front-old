@@ -13,6 +13,7 @@ enum Api {
   importExcel = '/depository/busProxy/importExcel',
   exportXls = '/depository/busProxy/exportXls',
   replace = '/depository/busProxy/changeProxy1',
+  replaceQRCode = '/depository/busProxy/replaceQRCode',
 }
 /**
  * 导出api
@@ -68,6 +69,16 @@ export const replaceIp = (params, handleSuccess) => {
     handleSuccess();
   });
 };
+
+/**
+ * 更换二维码
+ */
+export const replaceQRCode = (params, handleSuccess) => {
+  return defHttp.put({ url: Api.replaceQRCode, params }, { joinParamsToUrl: true }).then(() => {
+    handleSuccess();
+  });
+};
+
 /**
  * 保存或者更新
  * @param params

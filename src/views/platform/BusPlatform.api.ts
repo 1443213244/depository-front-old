@@ -12,6 +12,8 @@ enum Api {
   importExcel = '/depository/busPlatform/importExcel',
   exportXls = '/depository/busPlatform/exportXls',
   busAccountList = '/depository/busPlatform/queryBusAccountByMainId',
+  // busPlatformList = '/depository/busPlatform/queryPlatform',
+  // listAccount = '/depository/busPlatform/queryPlatform',
 }
 /**
  * 导出api
@@ -28,6 +30,10 @@ export const getImportUrl = Api.importExcel;
  * @param params
  */
 export const busAccountList = Api.busAccountList;
+
+// export const getPlatformList = Api.busPlatformList;
+//
+// export const listAccount = Api.listAccount;
 /**
  * 列表接口
  * @param params

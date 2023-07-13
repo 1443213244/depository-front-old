@@ -6,6 +6,7 @@
       <template #tableTitle>
 <!--          <a-button type="primary" @click="handleAdd" v-auth="'depository:bus_proxy:add'" preIcon="ant-design:plus-outlined"> 新增</a-button>-->
           <a-button  type="primary" preIcon="ant-design:export-outlined" @click="onExportXls"> 导出</a-button>
+          <a-button  type="primary" preIcon="ant-design:export-outlined" @click="updateGostConfig"> 一键更新所有GOST配置</a-button>
 <!--          <j-upload-button  type="primary" v-auth="'depository:bus_proxy:importExcel'" preIcon="ant-design:import-outlined" @click="onImportXls">导入</j-upload-button>-->
           <a-dropdown v-if="selectedRowKeys.length > 0">
               <template #overlay>
@@ -13,6 +14,10 @@
                   <a-menu-item key="1" @click="batchHandleDelete">
                     <Icon icon="ant-design:delete-outlined"></Icon>
                     删除
+                  </a-menu-item>
+                  <a-menu-item key="2" @click="batchHandleUpdateConfig">
+                    <Icon icon="ant-design:check-circle-filled"></Icon>
+                    更新GOST代理配置
                   </a-menu-item>
                 </a-menu>
               </template>
@@ -52,7 +57,16 @@
   import { useListPage } from '/@/hooks/system/useListPage'
   import BusProxyModal from './components/BusProxyModal.vue'
   import {columns, searchFormSchema} from './BusProxy.data';
-  import {list, deleteOne, batchDelete, getImportUrl,getExportUrl,replaceIp,replaceQRCode} from './BusProxy.api';
+  import {
+    list,
+    deleteOne,
+    batchDelete,
+    getImportUrl,
+    getExportUrl,
+    replaceIp,
+    replaceQRCode,
+    batchUpdateConfig, updateConfig
+  } from './BusProxy.api';
   import { downloadFile } from '/@/utils/common/renderUtils';
   import ConfigModal from './components/ConfigModal.vue';
   import { getAreaTextByCode } from '../../components/Form/src/utils/Area';
@@ -115,6 +129,13 @@
        showFooter: true,
      });
   }
+
+  /**
+   * 更新GOST配置事件
+   */
+  async function updateGostConfig() {
+    await updateConfig(handleSuccess);
+  }
    /**
     * 编辑事件
     */
@@ -163,6 +184,14 @@
   async function batchHandleDelete() {
      await batchDelete({ids: selectedRowKeys.value}, handleSuccess);
    }
+
+  /**
+   * 批量更新配置
+   */
+  async function batchHandleUpdateConfig() {
+    await batchUpdateConfig({ ids: selectedRowKeys.value }, handleSuccess);
+  }
+
    /**
     * 成功回调
     */

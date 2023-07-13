@@ -10,6 +10,8 @@ enum Api {
   unbound = '/depository/busProxy/unbound',
   deleteOne = '/depository/busProxy/delete',
   deleteBatch = '/depository/busProxy/deleteBatch',
+  updateConfig = '/depository/busProxy/updateConfig',
+  updateConfigBatch = '/depository/busProxy/updateConfigBatch',
   importExcel = '/depository/busProxy/importExcel',
   exportXls = '/depository/busProxy/exportXls',
   replace = '/depository/busProxy/changeProxy1',
@@ -62,10 +64,36 @@ export const batchDelete = (params, handleSuccess) => {
 }
 
 /**
+ * 批量更新配置
+ * @param params
+ * @param handleSuccess
+ */
+export const batchUpdateConfig = (params, handleSuccess) => {
+  createConfirm({
+    iconType: 'warning',
+    title: '确认更新',
+    content: '是否更新选中数据',
+    okText: '确认',
+    cancelText: '取消',
+    onOk: () => {
+      return defHttp.put({url: Api.updateConfigBatch, data: params}, {joinParamsToUrl: true}).then(() => {
+        handleSuccess();
+      });
+    }
+  });
+}
+
+/**
  * 更换IP
  */
 export const replaceIp = (params, handleSuccess) => {
   return defHttp.post({ url: Api.replace, params }, { joinParamsToUrl: true }).then(() => {
+    handleSuccess();
+  });
+};
+
+export const updateConfig = (handleSuccess) => {
+  return defHttp.get({ url: Api.updateConfig }, { joinParamsToUrl: true }).then(() => {
     handleSuccess();
   });
 };

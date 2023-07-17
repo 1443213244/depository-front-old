@@ -118,7 +118,7 @@ export default defineComponent({
           andriond_qrcode.value = 'ss://' + Base64.encode(record.key + ':' + record.password) + '@' + link[1].split('@')[1]
         }
         if (link[0] === 'socks5') {
-          ios_qrcode.value = link[0] + '://' + Base64.encode(link[1])
+          ios_qrcode.value = 'socks://' + Base64.encode(link[1])
         } else {
           ios_qrcode.value = 'relay://' + Base64.encode(link[1]) + '?obfs=none&gost=eyJyb3V0ZSI6Im10bHMifQ'
         }

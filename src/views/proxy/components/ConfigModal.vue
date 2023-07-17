@@ -107,20 +107,24 @@ export default defineComponent({
       if (record.orderId !== null) {
         orderId = record.orderId
       }
-      let params = { ip: record.ip, publicKey: record.account, passwd: record.password, orderId: orderId};
+      let params = { ip: record.ip, publicKey: record.account, passwd: record.password, orderId: orderId };
       let res = await defHttp.get({ url: "/depository/busProxy/getpeerconf1", params });
       original.value = res;
       if (record.protocol != '1597084999450202113') {
         let link = res.split('://')
-        if (link[0] != 'ss') {
-          andriond_qrcode.value = 'ss://' + Base64.encode('rc4-md5:gost') + '\@' + link[1].split('@')[1] + '?plugin=gost' + encodeURIComponent(';-F ' + link[0] + '://' + record.key + ':' + record.password + '@#SS_HOST:#SS_PORT')
-        } else {
-          andriond_qrcode.value = 'ss://' + Base64.encode(record.key + ':' + record.password) + '@' + link[1].split('@')[1]
-        }
-        if (link[0] === 'socks5') {
-          ios_qrcode.value = 'socks://' + Base64.encode(link[1])
-        } else {
-          ios_qrcode.value = 'relay://' + Base64.encode(link[1]) + '?obfs=none&gost=eyJyb3V0ZSI6Im10bHMifQ'
+        switch (link[0]) {
+          case 'relay+mtls':
+            andriond_qrcode.value = 'ss://' + Base64.encode('rc4-md5:gost') + '\@' + link[1].split('@')[1] + '?plugin=gost' + encodeURIComponent(';-F ' + link[0] + '://' + record.key + ':' + record.password + '@#SS_HOST:#SS_PORT')
+            ios_qrcode.value = 'relay://' + Base64.encode(link[1]) + '?obfs=none&gost=eyJyb3V0ZSI6Im10bHMifQ'
+            break;
+          case 'ss':
+            andriond_qrcode.value = 'ss://' + Base64.encode(record.key + ':' + record.password) + '@' + link[1].split('@')[1]
+            ios_qrcode.value = link[0] + '://' + Base64.encode(link[1])
+            break;
+          default:
+            andriond_qrcode.value = 'ss://' + Base64.encode('rc4-md5:gost') + '\@' + link[1].split('@')[1] + '?plugin=gost' + encodeURIComponent(';-F ' + link[0] + '://' + record.key + ':' + record.password + '@#SS_HOST:#SS_PORT')
+            ios_qrcode.value = link[0] + '://' + Base64.encode(link[1])
+            break;
         }
       }
     }
@@ -166,6 +170,7 @@ export default defineComponent({
   width: 200px;
   margin: 0 auto;
 }
+
 .item {
   width: 200px;
   margin: 0 auto;

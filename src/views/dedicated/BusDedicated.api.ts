@@ -13,6 +13,7 @@ enum Api {
   deleteBatch = '/depository/busDedicated/deleteBatch',
   importExcel = '/depository/busDedicated/importExcel',
   exportXls = '/depository/busDedicated/exportXls',
+  restore = '/depository/busDedicated/restore',
 }
 /**
  * 导出api
@@ -46,6 +47,13 @@ export const deleteOne = (params,handleSuccess) => {
   return defHttp.get({url: Api.unbind, params}, {joinParamsToUrl: true}).then(() => {
     handleSuccess();
   });
+}
+
+/**
+ * 恢复专线
+ */
+export const restore = (params) => {
+  return defHttp.get({ url: Api.restore, params }, { joinParamsToUrl: true });
 }
 
 /**

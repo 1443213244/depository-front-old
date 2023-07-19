@@ -216,6 +216,17 @@ export const formSchema: FormSchema[] = [
 	},
 ];
 
+export const formRestoreSchema: FormSchema[] = [
+  {
+    label: '专线地址',
+    field: 'serverNumber',
+    component: 'Input',
+    componentProps: {
+      placeholder: '请输入专线地址，例如yh03.cloud2345.com',
+    },
+  }
+]
+
 /**
 * 流程表单调用这个方法获取formSchema
 * @param param

@@ -7,7 +7,7 @@
         <a-button type="primary" @click="handleAdd" preIcon="ant-design:plus-outlined"> 新增</a-button>
         <a-button type="primary" preIcon="ant-design:export-outlined" @click="onExportXls"> 导出</a-button>
         <j-upload-button type="primary" preIcon="ant-design:import-outlined" @click="onImportXls">导入</j-upload-button>
-        <a-button type="primary" preIcon="ant-design:arrow-right"> 一键恢复GOST专线配置</a-button>
+        <a-button type="primary" preIcon="ant-design:arrow-right" @click="handleRestore"> 一键恢复GOST专线配置</a-button>
         <a-dropdown v-if="selectedRowKeys.length > 0">
           <template #overlay>
             <a-menu>
@@ -42,7 +42,9 @@
     </BasicTable>
     <!-- 表单区域 -->
     <BusDedicatedModal @register="registerModal" @success="handleSuccess"></BusDedicatedModal>
+    <RestoreModal @register="restoreModal" @success="handleSuccess"></RestoreModal>
     <BusDedicatedBindModal v-model:show="visible" v-model:record="currentRecord" @success="handleSuccess"></BusDedicatedBindModal>
+
   </div>
 </template>
 
@@ -53,12 +55,15 @@ import { useModal } from '/@/components/Modal';
 import { useListPage } from '/@/hooks/system/useListPage'
 import BusDedicatedModal from './components/BusDedicatedModal.vue'
 import BusDedicatedBindModal from './components/BusDedicatedBindModal.vue'
+import RestoreModal from "/@/views/dedicated/components/RestoreModal.vue";
 import { columns, searchFormSchema } from './BusDedicated.data';
 import { list, deleteOne, batchDelete, getImportUrl, getExportUrl, unbind } from './BusDedicated.api';
 import { downloadFile } from '/@/utils/common/renderUtils';
 const checkedKeys = ref<Array<string | number>>([]);
 //注册model
 const [registerModal, { openModal }] = useModal();
+//恢复model
+const [restoreModal, { openModal: openRestoreModal }] = useModal();
 //注册table数据
 const { prefixCls, tableContext, onExportXls, onImportXls } = useListPage({
   tableProps: {
@@ -94,7 +99,6 @@ const { prefixCls, tableContext, onExportXls, onImportXls } = useListPage({
 
 const [registerTable, { reload }, { rowSelection, selectedRowKeys }] = tableContext
 const visible = ref<boolean>(false)
-
 const currentRecord = ref<Object>();
 
 /**
@@ -130,6 +134,10 @@ function handleBind(record: Recordable) {
 */
 async function handleUnbind(record) {
   await unbind({ id: record.id }, handleSuccess);
+}
+
+function handleRestore(serverNumber) {
+  openRestoreModal(true, { serverNumber: serverNumber});
 }
 
 /**

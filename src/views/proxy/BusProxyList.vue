@@ -6,7 +6,7 @@
       <template #tableTitle>
 <!--          <a-button type="primary" @click="handleAdd" v-auth="'depository:bus_proxy:add'" preIcon="ant-design:plus-outlined"> 新增</a-button>-->
           <a-button  type="primary" preIcon="ant-design:export-outlined" @click="onExportXls"> 导出</a-button>
-          <a-button  type="primary" preIcon="ant-design:export-outlined" @click="updateGostConfig"> 一键更新所有GOST配置</a-button>
+          <a-button  type="primary" preIcon="ant-design:export-outlined" @click="updateGostConfig"> 一键更新所有GOST转发协议</a-button>
 <!--          <j-upload-button  type="primary" v-auth="'depository:bus_proxy:importExcel'" preIcon="ant-design:import-outlined" @click="onImportXls">导入</j-upload-button>-->
           <a-dropdown v-if="selectedRowKeys.length > 0">
               <template #overlay>
@@ -17,7 +17,7 @@
                   </a-menu-item>
                   <a-menu-item key="2" @click="batchHandleUpdateConfig">
                     <Icon icon="ant-design:check-circle-filled"></Icon>
-                    更新GOST代理配置
+                    更新GOST转发协议
                   </a-menu-item>
                 </a-menu>
               </template>
@@ -47,6 +47,7 @@
     <BusProxyModal @register="registerModal" @success="handleSuccess"></BusProxyModal>
     <config-modal v-model:show="show" :record="currentRecord" @ok="handleOk()"></config-modal>
 <!--    <ConfigModal @register="ConfigModal" @success="handleConfig"></ConfigModal>-->
+    <UpdateProtocolModal @register="updateProtocolModal" @success="handleSuccess"></UpdateProtocolModal>
   </div>
 </template>
 
@@ -56,6 +57,7 @@
   import {useModal} from '/@/components/Modal';
   import { useListPage } from '/@/hooks/system/useListPage'
   import BusProxyModal from './components/BusProxyModal.vue'
+  import UpdateProtocolModal from './components/UpdateProtocolModal.vue'
   import {columns, searchFormSchema} from './BusProxy.data';
   import {
     list,
@@ -65,7 +67,7 @@
     getExportUrl,
     replaceIp,
     replaceQRCode,
-    batchUpdateConfig, updateConfig
+    updateConfig
   } from './BusProxy.api';
   import { downloadFile } from '/@/utils/common/renderUtils';
   import ConfigModal from './components/ConfigModal.vue';
@@ -78,7 +80,9 @@
   const currentRecord = ref<Object>();
   const checkedKeys = ref<Array<string | number>>([]);
   //注册model
-  const [registerModal, {openModal}] = useModal();
+  const [registerModal, { openModal }] = useModal();
+  //更新model
+  const [updateProtocolModal, { openModal: openUpdateProtocolModal }] = useModal();
   // const [configModal] = ConfigModal();
   //注册table数据
   const { prefixCls,tableContext,onExportXls,onImportXls } = useListPage({
@@ -133,8 +137,8 @@
   /**
    * 更新GOST配置事件
    */
-  async function updateGostConfig() {
-    await updateConfig(handleSuccess);
+  async function updateGostConfig(proxyProtocol) {
+    openUpdateProtocolModal(true, {proxyProtocol: proxyProtocol, type: 'all' });
   }
    /**
     * 编辑事件
@@ -188,8 +192,8 @@
   /**
    * 批量更新配置
    */
-  async function batchHandleUpdateConfig() {
-    await batchUpdateConfig({ ids: selectedRowKeys.value }, handleSuccess);
+  function batchHandleUpdateConfig(proxyProtocol) {
+    openUpdateProtocolModal(true, { ids: selectedRowKeys.value, proxyProtocol: proxyProtocol, type: 'batch' });
   }
 
    /**

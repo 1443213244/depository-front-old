@@ -68,20 +68,9 @@ export const batchDelete = (params, handleSuccess) => {
  * @param params
  * @param handleSuccess
  */
-export const batchUpdateConfig = (params, handleSuccess) => {
-  createConfirm({
-    iconType: 'warning',
-    title: '确认更新',
-    content: '是否更新选中数据',
-    okText: '确认',
-    cancelText: '取消',
-    onOk: () => {
-      return defHttp.put({url: Api.updateConfigBatch, data: params}, {joinParamsToUrl: true}).then(() => {
-        handleSuccess();
-      });
-    }
-  });
-}
+export const batchUpdateConfig = (params) => {
+  return defHttp.put({ url: Api.updateConfigBatch, data: params }, { joinParamsToUrl: true });
+};
 
 /**
  * 更换IP
@@ -92,10 +81,8 @@ export const replaceIp = (params, handleSuccess) => {
   });
 };
 
-export const updateConfig = (handleSuccess) => {
-  return defHttp.get({ url: Api.updateConfig }, { joinParamsToUrl: true }).then(() => {
-    handleSuccess();
-  });
+export const updateConfig = (params) => {
+  return defHttp.put({ url: Api.updateConfig, data: params}, { joinParamsToUrl: true });
 };
 
 /**

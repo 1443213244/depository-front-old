@@ -270,6 +270,31 @@ export const formSchema: FormSchema[] = [
 	},
 ];
 
+export const formUpdateProtocolSchema: FormSchema[] = [
+  // TODO 主键隐藏字段，目前写死为ID
+  {
+    label: '',
+    field: 'ids',
+    component: 'Input',
+    show: false
+  },
+  {
+    label: '转发协议',
+    field: 'hop2Protocol',
+    component: 'JDictSelectTag',
+    componentProps: {
+      dictCode: 'relay_protocol',
+    },
+  },
+  {
+    label: '',
+    field: 'type',
+    component: 'Input',
+    show: false
+  },
+
+]
+
 
 
 /**

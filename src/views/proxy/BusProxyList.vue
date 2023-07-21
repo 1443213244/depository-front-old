@@ -6,7 +6,7 @@
       <template #tableTitle>
 <!--          <a-button type="primary" @click="handleAdd" v-auth="'depository:bus_proxy:add'" preIcon="ant-design:plus-outlined"> 新增</a-button>-->
           <a-button  type="primary" preIcon="ant-design:export-outlined" @click="onExportXls"> 导出</a-button>
-          <a-button  type="primary" preIcon="ant-design:export-outlined" @click="updateGostConfig"> 一键更新所有GOST转发协议</a-button>
+          <a-button  type="primary" preIcon="ant-design:export-outlined" @click="updateGostConfig"> 一键更新所有GOST直连协议</a-button>
 <!--          <j-upload-button  type="primary" v-auth="'depository:bus_proxy:importExcel'" preIcon="ant-design:import-outlined" @click="onImportXls">导入</j-upload-button>-->
           <a-dropdown v-if="selectedRowKeys.length > 0">
               <template #overlay>
@@ -17,7 +17,7 @@
                   </a-menu-item>
                   <a-menu-item key="2" @click="batchHandleUpdateConfig">
                     <Icon icon="ant-design:check-circle-filled"></Icon>
-                    更新GOST转发协议
+                    更新GOST直连协议
                   </a-menu-item>
                 </a-menu>
               </template>

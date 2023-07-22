@@ -102,7 +102,6 @@ export default defineComponent({
     async function getServer(record) {
       currentRecord.value = record;
       protocol.value = record.protocol;
-      console.log(protocol);
       let orderId = 'null';
       if (record.orderId !== null) {
         orderId = record.orderId
@@ -114,15 +113,15 @@ export default defineComponent({
         let link = res.split('://')
         switch (link[0]) {
           case 'relay+mtls':
-            andriond_qrcode.value = 'ss://' + Base64.encode('rc4-md5:gost') + '\@' + link[1].split('@')[1] + '?plugin=gost' + encodeURIComponent(';-F ' + link[0] + '://' + record.key + ':' + record.password + '@#SS_HOST:#SS_PORT')
+            andriond_qrcode.value = 'ss://' + Base64.encode('rc4-md5:gost') + '\@' + link[1].split('@')[1] + '?plugin=gost' + encodeURIComponent(';-F ' + link[0] + '://' + record.account + ':' + record.password + '@#SS_HOST:#SS_PORT')
             ios_qrcode.value = 'relay://' + Base64.encode(link[1]) + '?obfs=none&gost=eyJyb3V0ZSI6Im10bHMifQ'
             break;
           case 'ss':
-            andriond_qrcode.value = 'ss://' + Base64.encode(record.key + ':' + record.password) + '@' + link[1].split('@')[1]
+            andriond_qrcode.value = 'ss://' + Base64.encode(record.account + ':' + record.password) + '@' + link[1].split('@')[1]
             ios_qrcode.value = link[0] + '://' + Base64.encode(link[1])
             break;
           default:
-            andriond_qrcode.value = 'ss://' + Base64.encode('rc4-md5:gost') + '\@' + link[1].split('@')[1] + '?plugin=gost' + encodeURIComponent(';-F ' + link[0] + '://' + record.key + ':' + record.password + '@#SS_HOST:#SS_PORT')
+            andriond_qrcode.value = 'ss://' + Base64.encode('rc4-md5:gost') + '\@' + link[1].split('@')[1] + '?plugin=gost' + encodeURIComponent(';-F ' + link[0] + '://' + record.account + ':' + record.password + '@#SS_HOST:#SS_PORT')
             ios_qrcode.value = link[0] + '://' + Base64.encode(link[1])
             break;
         }

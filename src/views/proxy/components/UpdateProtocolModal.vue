@@ -29,7 +29,6 @@
       const values = await validate();
       setModalProps({ confirmLoading: true });
       //提交表单
-      console.log(values);
       if (values.type === 'all') {
         await updateConfig(values);
       } else {

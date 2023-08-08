@@ -45,20 +45,30 @@
         </div>
       </div>
       <div class="gost" v-if="protocol !== '1597084999450202113'">
+        ios客户端
+        <a href="https://apps.apple.com/app/id932747118">点我下载</a>
         <div class="item">
-          ios客户端
-          <!--          </br>-->
-          <a href="https://apps.apple.com/app/id932747118">点我下载</a>
-          <qrcode :value="ios_qrcode" :size="255" :fg-color="'#F00'" :bg-color="'#0F0'" />
+          <div class="text">
+            ios专线二维码
+            <qrcode :value="ios_qrcode" :size="255" :fg-color="'#F00'" :bg-color="'#0F0'" />
+          </div>
+          <div class="text">
+            ios直连二维码
+            <qrcode :value="ios_direct_qrcode" :size="255" :fg-color="'#F00'" :bg-color="'#0F0'" />
+          </div>
         </div>
-        <br>
+        android客户端
+        <a href="https://cowtransfer.com/s/9742ac34c8de47">点我下载</a>
         <div class="item">
-          android客户端
-          <!--          </br>-->
-          <a href="https://cowtransfer.com/s/9742ac34c8de47">点我下载</a>
-          <qrcode :value="andriond_qrcode" :size="255" :fg-color="'#F00'" :bg-color="'#0F0'" />
+          <div class="text">
+            android专线二维码
+            <qrcode :value="andriond_qrcode" :size="255" :fg-color="'#F00'" :bg-color="'#0F0'" />
+          </div>
+          <div class="text">
+            android直连二维码
+            <qrcode :value="android_direct_qrcode" :size="255" :fg-color="'#F00'" :bg-color="'#0F0'" />
+          </div>
         </div>
-        <br>
         <div class="item">
           windows客户端
           <!--          </br>-->
@@ -89,7 +99,9 @@ export default defineComponent({
     const currentRecord = ref<any>();
     const original = ref<String>('');
     const andriond_qrcode = ref<String>('');
+    const android_direct_qrcode = ref<String>('');
     const ios_qrcode = ref<String>('');
+    const ios_direct_qrcode = ref<String>('');
     const protocol = ref<String>('');
     const visible = ref<boolean>(false);
     watch(() => props.show, (newVale, oldVale) => {
@@ -108,21 +120,28 @@ export default defineComponent({
       }
       let params = { ip: record.ip, publicKey: record.account, passwd: record.password, orderId: orderId };
       let res = await defHttp.get({ url: "/depository/busProxy/getpeerconf1", params });
-      original.value = res;
+      original.value = res.dedicatedConfig;
       if (record.protocol != '1597084999450202113') {
-        let link = res.split('://')
+        let link = res.dedicatedConfig.split('://')
+        let directLink = res.directConfig.split('://')
         switch (link[0]) {
           case 'relay+mtls':
             andriond_qrcode.value = 'ss://' + Base64.encode('rc4-md5:gost') + '\@' + link[1].split('@')[1] + '?plugin=gost' + encodeURIComponent(';-F ' + link[0] + '://' + record.account + ':' + record.password + '@#SS_HOST:#SS_PORT')
+            android_direct_qrcode.value = 'ss://' + Base64.encode('rc4-md5:gost') + '\@' + directLink[1].split('@')[1] + '?plugin=gost' + encodeURIComponent(';-F ' + directLink[0] + '://' + record.account + ':' + record.password + '@#SS_HOST:#SS_PORT')
             ios_qrcode.value = 'relay://' + Base64.encode(link[1]) + '?obfs=none&gost=eyJyb3V0ZSI6Im10bHMifQ'
+            ios_direct_qrcode.value = 'relay://' + Base64.encode(directLink[1]) + '?obfs=none&gost=eyJyb3V0ZSI6Im10bHMifQ'
             break;
           case 'ss':
             andriond_qrcode.value = 'ss://' + Base64.encode(record.account + ':' + record.password) + '@' + link[1].split('@')[1]
+            android_direct_qrcode.value = 'ss://' + Base64.encode(record.account + ':' + record.password) + '@' + directLink[1].split('@')[1];
             ios_qrcode.value = link[0] + '://' + Base64.encode(link[1])
+            ios_direct_qrcode = directLink[0] + '://' + Base64.encode(directLink[1])
             break;
           default:
             andriond_qrcode.value = 'ss://' + Base64.encode('rc4-md5:gost') + '\@' + link[1].split('@')[1] + '?plugin=gost' + encodeURIComponent(';-F ' + link[0] + '://' + record.account + ':' + record.password + '@#SS_HOST:#SS_PORT')
+            android_direct_qrcode.value = 'ss://' + Base64.encode('rc4-md5:gost') + '\@' + directLink[1].split('@')[1] + '?plugin=gost' + encodeURIComponent(';-F ' + directLink[0] + '://' + record.account + ':' + record.password + '@#SS_HOST:#SS_PORT')
             ios_qrcode.value = link[0] + '://' + Base64.encode(link[1])
+            ios_direct_qrcode.value = link[0] + '://' + Base64.encode(directLink[1])
             break;
         }
       }
@@ -150,7 +169,9 @@ export default defineComponent({
       protocol,
       original,
       andriond_qrcode,
+      android_direct_qrcode,
       ios_qrcode,
+      ios_direct_qrcode,
       getServer,
       downloadFile,
       handleOk,
@@ -171,8 +192,13 @@ export default defineComponent({
 }
 
 .item {
+  display: flex;
   width: 200px;
   margin: 0 auto;
+}
+
+.text {
+  flex: 0;
 }
 </style>
 

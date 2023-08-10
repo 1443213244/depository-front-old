@@ -152,7 +152,7 @@ export default defineComponent({
             break;
           case 'ss':
             android_direct_qrcode.value = 'ss://' + Base64.encode(record.account + ':' + record.password) + '@' + directLink[1].split('@')[1];
-            ios_direct_qrcode = directLink[0] + '://' + Base64.encode(directLink[1])
+            ios_direct_qrcode.value = directLink[0] + '://' + Base64.encode(directLink[1])
             break;
           default:
             android_direct_qrcode.value = 'ss://' + Base64.encode('rc4-md5:gost') + '\@' + directLink[1].split('@')[1] + '?plugin=gost' + encodeURIComponent(';-F ' + directLink[0] + '://' + record.account + ':' + record.password + '@#SS_HOST:#SS_PORT')

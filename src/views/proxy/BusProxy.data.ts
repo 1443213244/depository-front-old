@@ -317,6 +317,34 @@ export const formUpdateProtocolSchema: FormSchema[] = [
 
 ]
 
+export const formReplaceIpSchema: FormSchema[] = [
+  // TODO 主键隐藏字段，目前写死为ID
+  {
+    label: '',
+    field: 'ids',
+    component: 'Input',
+    show: false
+  },
+  {
+    label: '地区',
+    field: 'region',
+    component: 'JTreeSelect',
+    componentProps:{
+      dict: 'bus_region,name,id',
+      pidValue: '0',
+    },
+  },
+  {
+    label: '平台',
+    field: 'platform',
+    component: 'JDictSelectTag',
+    componentProps:{
+      dictCode: 'bus_platform,name,id',
+    },
+  },
+
+]
+
 
 
 /**

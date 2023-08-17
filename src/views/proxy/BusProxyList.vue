@@ -48,6 +48,7 @@
     <config-modal v-model:show="show" :record="currentRecord" @ok="handleOk()"></config-modal>
 <!--    <ConfigModal @register="ConfigModal" @success="handleConfig"></ConfigModal>-->
     <UpdateProtocolModal @register="updateProtocolModal" @success="handleSuccess"></UpdateProtocolModal>
+    <ReplaceIpModal @register="repalceIpModal" @success="handleSuccess"></ReplaceIpModal>
   </div>
 </template>
 
@@ -57,7 +58,7 @@
   import {useModal} from '/@/components/Modal';
   import { useListPage } from '/@/hooks/system/useListPage'
   import BusProxyModal from './components/BusProxyModal.vue'
-  import UpdateProtocolModal from './components/UpdateProtocolModal.vue'
+  import ReplaceIpModal from './components/ReplaceIpModal.vue'
   import {columns, searchFormSchema} from './BusProxy.data';
   import {
     list,
@@ -65,9 +66,7 @@
     batchDelete,
     getImportUrl,
     getExportUrl,
-    replaceIp,
-    replaceQRCode,
-    updateConfig
+    replaceQRCode
   } from './BusProxy.api';
   import { downloadFile } from '/@/utils/common/renderUtils';
   import ConfigModal from './components/ConfigModal.vue';
@@ -83,6 +82,8 @@
   const [registerModal, { openModal }] = useModal();
   //更新model
   const [updateProtocolModal, { openModal: openUpdateProtocolModal }] = useModal();
+  //更换
+  const [repalceIpModal, { openModal: openReplaceIpModal }] = useModal();
   // const [configModal] = ConfigModal();
   //注册table数据
   const { prefixCls,tableContext,onExportXls,onImportXls } = useListPage({
@@ -175,7 +176,11 @@
    }
 
   async function handleReplaceIp(record) {
-    await replaceIp(record, handleSuccess);
+    openReplaceIpModal(true, {
+      record,
+      isUpdate: true,
+      showFooter: true,
+    });
   }
 
   async function handleReplaceQRCode(record) {
@@ -224,10 +229,7 @@
          },
          {
            label: '更换IP',
-           popConfirm: {
-             title: '是否确认更换用户IP',
-             confirm: handleReplaceIp.bind(null, record),
-           }
+           onClick:handleReplaceIp.bind(null,record),
          },
          {
            label: '更换二维码',

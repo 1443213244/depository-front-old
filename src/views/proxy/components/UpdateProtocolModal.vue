@@ -6,7 +6,7 @@
 <script lang="ts" name="UpdateProtocolModal" setup>
   import { BasicModal, useModalInner } from '/@/components/Modal';
   import { BasicForm, useForm } from '/@/components/Form/index';
-  import {batchUpdateConfig, updateConfig} from '../BusProxy.api';
+  import { batchUpdateConfig, updateConfig } from '../BusProxy.api';
   import { formUpdateProtocolSchema } from '../BusProxy.data';
   // 声明Emits
   const emit = defineEmits(['success', 'register']);

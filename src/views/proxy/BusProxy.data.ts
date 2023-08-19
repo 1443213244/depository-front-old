@@ -321,7 +321,7 @@ export const formReplaceIpSchema: FormSchema[] = [
   // TODO 主键隐藏字段，目前写死为ID
   {
     label: '',
-    field: 'ids',
+    field: 'id',
     component: 'Input',
     show: false
   },

@@ -46,9 +46,8 @@
     <!-- 表单区域 -->
     <BusProxyModal @register="registerModal" @success="handleSuccess"></BusProxyModal>
     <config-modal v-model:show="show" :record="currentRecord" @ok="handleOk()"></config-modal>
-<!--    <ConfigModal @register="ConfigModal" @success="handleConfig"></ConfigModal>-->
-    <UpdateProtocolModal @register="updateProtocolModal" @success="handleSuccess"></UpdateProtocolModal>
     <ReplaceIpModal @register="repalceIpModal" @success="handleSuccess"></ReplaceIpModal>
+    <UpdateProtocolModal @register="updateProtocolModal" @success="handleSuccess"></UpdateProtocolModal>
   </div>
 </template>
 
@@ -56,9 +55,10 @@
   import {ref, computed, unref} from 'vue';
   import {BasicTable, useTable, TableAction} from '/@/components/Table';
   import {useModal} from '/@/components/Modal';
-  import { useListPage } from '/@/hooks/system/useListPage'
-  import BusProxyModal from './components/BusProxyModal.vue'
-  import ReplaceIpModal from './components/ReplaceIpModal.vue'
+  import { useListPage } from '/@/hooks/system/useListPage';
+  import BusProxyModal from './components/BusProxyModal.vue';
+  import UpdateProtocolModal from './components/UpdateProtocolModal.vue';
+  import ReplaceIpModal from './components/ReplaceIpModal.vue';
   import {columns, searchFormSchema} from './BusProxy.data';
   import {
     list,
@@ -84,7 +84,6 @@
   const [updateProtocolModal, { openModal: openUpdateProtocolModal }] = useModal();
   //更换
   const [repalceIpModal, { openModal: openReplaceIpModal }] = useModal();
-  // const [configModal] = ConfigModal();
   //注册table数据
   const { prefixCls,tableContext,onExportXls,onImportXls } = useListPage({
       tableProps:{
@@ -139,7 +138,7 @@
    * 更新GOST配置事件
    */
   async function updateGostConfig(proxyProtocol) {
-    openUpdateProtocolModal(true, {proxyProtocol: proxyProtocol, type: 'all' });
+    openUpdateProtocolModal(true, { proxyProtocol: proxyProtocol, type: 'all' });
   }
    /**
     * 编辑事件
@@ -178,8 +177,6 @@
   async function handleReplaceIp(record) {
     openReplaceIpModal(true, {
       record,
-      isUpdate: true,
-      showFooter: true,
     });
   }
 

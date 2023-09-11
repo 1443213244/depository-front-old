@@ -62,6 +62,7 @@
   import {columns, searchFormSchema} from './BusProxy.data';
   import {
     list,
+    testOne,
     deleteOne,
     batchDelete,
     getImportUrl,
@@ -160,6 +161,14 @@
        showFooter: false,
      });
    }
+
+  /**
+   * 测试事件
+   */
+  async function handleTest(record) {
+    await testOne({ id: record.id }, handleSuccess);
+  }
+
   /**
    * 配置文件
    */
@@ -223,6 +232,13 @@
          {
            label: '详情',
            onClick: handleDetail.bind(null, record),
+         },
+         {
+           label: '代理测试',
+           popConfirm: {
+             title: '是否测试代理连通性',
+             confirm: handleTest.bind(null, record),
+           }
          },
          {
            label: '更换IP',

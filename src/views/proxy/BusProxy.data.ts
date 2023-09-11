@@ -34,6 +34,11 @@ export const columns: BasicColumn[] = [
     align:"center",
     dataIndex: 'directProtocol_dictText'
   },
+  {
+    title: '连接状态',
+    align:"center",
+    dataIndex: 'connectStatus_dictText'
+  },
    {
     title: '场景',
     align:"center",

@@ -8,6 +8,7 @@ enum Api {
   save='/depository/busProxy/add',
   edit='/depository/busProxy/edit',
   unbound = '/depository/busProxy/unbound',
+  testOne = '/depository/busProxy/test',
   deleteOne = '/depository/busProxy/delete',
   deleteBatch = '/depository/busProxy/deleteBatch',
   updateConfig = '/depository/busProxy/updateConfig',
@@ -36,6 +37,16 @@ export const list = (params) =>
 export const unbound = (params) =>{
   return defHttp.get({url: Api.unbound, params},{joinParamsToUrl: true});
 }
+
+/**
+ * 测试单个
+ */
+export const testOne = (params, handleSuccess) => {
+  return defHttp.get({ url: Api.testOne, params }, { joinParamsToUrl: true }).then(() => {
+    handleSuccess();
+  });
+}
+
 /**
  * 删除单个
  */

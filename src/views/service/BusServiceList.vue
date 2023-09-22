@@ -140,7 +140,7 @@
 
   //工单完成
   async function handleCancel(record) {
-    await cancelReserve({ id: record.id }, handleSuccess);
+    await cancelReserve(record, handleSuccess);
   }
 
    /**

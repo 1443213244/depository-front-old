@@ -83,22 +83,27 @@ export const formSchema: FormSchema[] = [
     component: 'Input',
   },
   {
-    label: '销售平台名称',
+    label: '销售平台',
     field: 'createBy',
-    component: 'Input',
+    component: 'JDictSelectTag',
+    componentProps: {
+      dictCode: 'sys_user,username,username',
+    },
   },
   {
     label: '绑定类型',
     field: 'type',
     component: 'JDictSelectTag',
-    componentProps:{
-        dictCode:"ip_type"
-     },
+    defaultValue: '0',
+    componentProps: {
+      dictCode: 'ip_type',
+    },
   },
   {
     label: '分配状态',
     field: 'allocationState',
     component: 'JDictSelectTag',
+    defaultValue: '1',
     componentProps:{
       dictCode: 'allocation_state',
     },

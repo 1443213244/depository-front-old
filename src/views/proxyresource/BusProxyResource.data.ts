@@ -27,7 +27,7 @@ export const columns: BasicColumn[] = [
    {
     title: '代理协议',
     align:"center",
-    dataIndex: 'protocol'
+    dataIndex: 'protocol_dictText'
    },
    {
     title: '代理ip',
@@ -47,17 +47,17 @@ export const columns: BasicColumn[] = [
    {
     title: '代理平台',
     align:"center",
-    dataIndex: 'platform'
+    dataIndex: 'platform_dictText'
    },
    {
     title: '代理地区',
     align:"center",
-    dataIndex: 'region'
+    dataIndex: 'region_dictText'
    },
    {
     title: '使用场景',
     align:"center",
-    dataIndex: 'scene'
+    dataIndex: 'scene_dictText'
    },
    {
     title: '所属平台账号',
@@ -67,13 +67,18 @@ export const columns: BasicColumn[] = [
    {
     title: '自动续费',
     align:"center",
-    dataIndex: 'autoRenew'
+    dataIndex: 'autoRenew_dictText'
    },
    {
     title: '备注',
     align:"center",
     dataIndex: 'remarks'
    },
+  {
+    title: '状态',
+    align:"center",
+    dataIndex: 'status_dictText'
+  },
    {
     title: '开通时间',
     align:"center",
@@ -113,7 +118,10 @@ export const formSchema: FormSchema[] = [
   {
     label: '代理协议',
     field: 'protocol',
-    component: 'Input',
+    component: 'JDictSelectTag',
+    componentProps:{
+      dictCode: 'bus_protocol,name,id',
+    },
   },
   {
     label: '代理ip',
@@ -133,17 +141,26 @@ export const formSchema: FormSchema[] = [
   {
     label: '代理平台',
     field: 'platform',
-    component: 'Input',
+    component: 'JDictSelectTag',
+    componentProps:{
+      dictCode: 'bus_platform,name,id',
+    },
   },
   {
     label: '代理地区',
     field: 'region',
-    component: 'Input',
+    component: 'JDictSelectTag',
+    componentProps:{
+      dictCode: 'bus_region,name,id',
+    },
   },
   {
     label: '使用场景',
     field: 'scene',
-    component: 'Input',
+    component: 'JDictSelectTag',
+    componentProps:{
+      dictCode: 'bus_scene,name,id',
+    },
   },
   {
     label: '所属平台账号',
@@ -153,7 +170,10 @@ export const formSchema: FormSchema[] = [
   {
     label: '自动续费',
     field: 'autoRenew',
-    component: 'Input',
+    component: 'JDictSelectTag',
+    componentProps:{
+      dictCode: 'auto_renew',
+    },
   },
   {
     label: '备注',

@@ -20,6 +20,11 @@ export const columns: BasicColumn[] = [
     align:"center",
     dataIndex: 'isAvailableDestroy_dictText'
   },
+  {
+    title: '主机或代理',
+    align:"center",
+    dataIndex: 'isHostProxy_dictText'
+  },
 ];
 //查询数据
 export const searchFormSchema: FormSchema[] = [
@@ -66,6 +71,14 @@ export const formSchema: FormSchema[] = [
     component: 'JDictSelectTag',
     componentProps:{
       dictCode:"is_available_destroy"
+    },
+  },
+  {
+    label: '主机或代理',
+    field: 'isHostProxy',
+    component: 'JDictSelectTag',
+    componentProps:{
+      dictCode:"is_host_proxy"
     },
   },
 	// TODO 主键隐藏字段，目前写死为ID

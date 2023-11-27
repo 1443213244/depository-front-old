@@ -2,7 +2,16 @@
   <a-modal v-model:visible="visible" title="配置文件" @ok="handleOk" @cancel="handleCancel" width="800px">
     <div class="box">
       <div class="wg" v-if="protocol === '1597084999450202113'">
-        <qrcode :value="original" :size="255" :fg-color="'#F00'" :bg-color="'#0F0'" />
+        <div class="item">
+          <div class="text">
+            WG专线二维码
+            <qrcode :value="original" :size="255" :fg-color="'#F00'" :bg-color="'#0F0'" />
+          </div>
+          <div class="text">
+            WG直连二维码
+            <qrcode :value="originalDirect" :size="255" :fg-color="'#F00'" :bg-color="'#0F0'" />
+          </div>
+        </div>
         <div class="ios">
           ios客户端
           <br>

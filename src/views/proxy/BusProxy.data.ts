@@ -5,9 +5,24 @@ import { render } from '/@/utils/common/renderUtils';
 //列表数据
 export const columns: BasicColumn[] = [
   {
+    title: '终端用户名',
+    align:"center",
+    dataIndex: 'finalUsername'
+  },
+  {
+    title: '专线端口',
+    align:"center",
+    dataIndex: 'dedicatePort'
+  },
+  {
     title: 'IP地址',
     align:"center",
     dataIndex: 'ip'
+  },
+  {
+    title: '场景',
+    align:"center",
+    dataIndex: 'scene_dictText'
   },
   {
     title: '端口',
@@ -18,11 +33,6 @@ export const columns: BasicColumn[] = [
     title: '专线入口',
     align:"center",
     dataIndex: 'entranceIp'
-  },
-  {
-    title: '专线端口',
-    align:"center",
-    dataIndex: 'dedicatePort'
   },
    {
     title: '协议',
@@ -39,11 +49,6 @@ export const columns: BasicColumn[] = [
     align:"center",
     dataIndex: 'connectStatus_dictText'
   },
-   {
-    title: '场景',
-    align:"center",
-    dataIndex: 'scene_dictText'
-   },
   {
     title: '账号',
     align:"center",
@@ -98,8 +103,14 @@ export const columns: BasicColumn[] = [
 //查询数据
 export const searchFormSchema: FormSchema[] = [
   {
-    label: "订单ID",
-    field: 'orderId',
+    label: "终端用户名",
+    field: 'finalUsername',
+    component: 'Input',
+    colProps: {span: 6},
+  },
+  {
+    label: "专线端口",
+    field: 'dedicatePort',
     component: 'Input',
     colProps: {span: 6},
   },
@@ -110,6 +121,21 @@ export const searchFormSchema: FormSchema[] = [
     componentProps:{
       dict:"bus_ip,ip,ip"
     },
+    colProps: {span: 6},
+  },
+  {
+    label: "场景",
+    field: 'scene',
+    component: 'JDictSelectTag',
+    componentProps:{
+      dictCode:"bus_scene,name,id"
+    },
+    colProps: {span: 6},
+  },
+  {
+    label: "订单ID",
+    field: 'orderId',
+    component: 'Input',
     colProps: {span: 6},
   },
 	{
@@ -131,15 +157,6 @@ export const searchFormSchema: FormSchema[] = [
     colProps: { span: 6 },
   },
 	{
-      label: "场景",
-      field: 'scene',
-      component: 'JDictSelectTag',
-      componentProps:{
-          dictCode:"bus_scene,name,id"
-      },
-      colProps: {span: 6},
- 	},
-	{
       label: "端口",
       field: 'port',
       component: 'Input',
@@ -148,12 +165,6 @@ export const searchFormSchema: FormSchema[] = [
   {
     label: "专线入口",
     field: 'entranceIp',
-    component: 'Input',
-    colProps: {span: 6},
-  },
-  {
-    label: "专线端口",
-    field: 'dedicatePort',
     component: 'Input',
     colProps: {span: 6},
   },
@@ -201,6 +212,29 @@ export const searchFormSchema: FormSchema[] = [
 //表单数据
 export const formSchema: FormSchema[] = [
   {
+    label: '终端用户名',
+    field: 'finalUsername',
+    component: 'Input',
+  },
+  {
+    label: "专线端口",
+    field: 'dedicatePort',
+    component: 'Input',
+  },
+  {
+    label: 'IP地址',
+    field: 'ip',
+    component: 'Input',
+  },
+  {
+    label: "场景",
+    field: 'scene',
+    component: 'JDictSelectTag',
+    componentProps:{
+      dictCode:"bus_scene,name,id"
+    },
+  },
+  {
     label: '协议',
     field: 'protocol',
     component: 'JDictSelectTag',
@@ -217,14 +251,6 @@ export const formSchema: FormSchema[] = [
     },
   },
   {
-    label: '场景',
-    field: 'scene',
-    component: 'JDictSelectTag',
-    componentProps:{
-        dictCode:"bus_scene,name,id"
-     },
-  },
-  {
     label: '账号',
     field: 'account',
     component: 'Input',
@@ -232,11 +258,6 @@ export const formSchema: FormSchema[] = [
   {
     label: '密码',
     field: 'password',
-    component: 'Input',
-  },
-  {
-    label: 'IP地址',
-    field: 'ip',
     component: 'Input',
   },
   {
@@ -350,6 +371,24 @@ export const formReplaceIpSchema: FormSchema[] = [
 
 ]
 
+export const formSwitchDedicatedSchema: FormSchema[] = [
+    // TODO 主键隐藏字段，目前写死为ID
+  {
+    label: '订单号',
+    field: 'orderId',
+    component: 'Input',
+    show: false
+  },
+    {
+        label: '专线入口',
+        field: 'entranceIp',
+        component: 'JDictSelectTag',
+        componentProps:{
+            dictCode: 'bus_scene_dedicated,entrance_ip,entrance_ip',
+        },
+    },
+
+]
 
 
 /**

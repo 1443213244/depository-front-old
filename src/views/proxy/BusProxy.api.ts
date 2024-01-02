@@ -13,6 +13,7 @@ enum Api {
   deleteBatch = '/depository/busProxy/deleteBatch',
   updateConfig = '/depository/busProxy/updateConfig',
   updateConfigBatch = '/depository/busProxy/updateConfigBatch',
+  switchDedicated = '/depository/busProxy/switchDedicated',
   importExcel = '/depository/busProxy/importExcel',
   exportXls = '/depository/busProxy/exportXls',
   replace = '/depository/busProxy/changeProxy1',
@@ -90,6 +91,10 @@ export const replaceIp = (params, handleSuccess) => {
   return defHttp.post({ url: Api.replace, params }, { joinParamsToUrl: true }).then(() => {
     handleSuccess();
   });
+};
+
+export const switchDedicated = (params) => {
+  return defHttp.put({ url: Api.switchDedicated, data: params }, { joinParamsToUrl: true });
 };
 
 export const updateConfig = (params) => {

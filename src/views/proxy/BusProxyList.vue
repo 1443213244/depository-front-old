@@ -48,6 +48,7 @@
     <config-modal v-model:show="show" :record="currentRecord" @ok="handleOk()"></config-modal>
     <ReplaceIpModal @register="repalceIpModal" @success="handleSuccess"></ReplaceIpModal>
     <UpdateProtocolModal @register="updateProtocolModal" @success="handleSuccess"></UpdateProtocolModal>
+    <SwitchDedicatedModal @register="switchDedicatedModal" @success="handleSuccess"></SwitchDedicatedModal>
   </div>
 </template>
 
@@ -58,6 +59,7 @@
   import { useListPage } from '/@/hooks/system/useListPage';
   import BusProxyModal from './components/BusProxyModal.vue';
   import UpdateProtocolModal from './components/UpdateProtocolModal.vue';
+  import SwitchDedicatedModal from './components/SwitchDedicatedModal.vue';
   import ReplaceIpModal from './components/ReplaceIpModal.vue';
   import {columns, searchFormSchema} from './BusProxy.data';
   import {
@@ -85,6 +87,8 @@
   const [updateProtocolModal, { openModal: openUpdateProtocolModal }] = useModal();
   //更换
   const [repalceIpModal, { openModal: openReplaceIpModal }] = useModal();
+  //更新专线
+  const [switchDedicatedModal, { openModal: openSwitchDedicatedModal }] = useModal();
   //注册table数据
   const { prefixCls,tableContext,onExportXls,onImportXls } = useListPage({
       tableProps:{
@@ -189,6 +193,12 @@
     });
   }
 
+  async function handleSwitchDedicated(record) {
+    openSwitchDedicatedModal(true, {
+      record,
+    });
+  }
+
   async function handleReplaceQRCode(record) {
     await replaceQRCode(record, handleSuccess);
   }
@@ -250,6 +260,10 @@
              title: '是否确认更换二维码',
              confirm: handleReplaceQRCode.bind(null, record),
            }
+         },
+         {
+           label: '更换专线',
+           onClick: handleSwitchDedicated.bind(null, record),
          },
          {
            label: '获取配置文件',

@@ -1,6 +1,6 @@
 import {BasicColumn} from '/@/components/Table';
 import {FormSchema} from '/@/components/Table';
-//列表数据
+import { render } from '/@/utils/common/renderUtils';//列表数据
 export const columns: BasicColumn[] = [
    {
     title: '入口IP',
@@ -52,6 +52,24 @@ export const columns: BasicColumn[] = [
     align:"center",
     dataIndex: 'status_dictText'
    },
+  {
+    title: '突发带宽',
+    align:"center",
+    dataIndex: 'ceil'
+  },
+  {
+    title: '突发时长',
+    align:"center",
+    dataIndex: 'duration'
+  },
+  {
+    title: '流控是否启用',
+    align:"center",
+    dataIndex: 'trafficControlEnabled',
+    customRender:({text}) => {
+      return  render.renderSwitch(text, [{text:'是',value:'Y'},{text:'否',value:'N'}])
+    },
+  },
 ];
 //查询数据
 export const searchFormSchema: FormSchema[] = [
@@ -155,6 +173,16 @@ export const formSchema: FormSchema[] = [
      },
   },
   {
+    label: '端口',
+    field: 'port',
+    component: 'InputNumber',
+    dynamicRules: ({model,schema}) => {
+      return [
+        { required: true, message: '请输入端口!'},
+      ];
+    },
+  },
+  {
     label: '带宽(M)',
     field: 'bw',
     component: 'InputNumber',
@@ -206,6 +234,38 @@ export const formSchema: FormSchema[] = [
                  { required: true, message: '请输入状态!'},
           ];
      },
+  },
+  {
+    label: '突发带宽',
+    field: 'ceil',
+    component: 'InputNumber',
+    dynamicRules: ({model,schema}) => {
+      return [
+        { required: true, message: '请输入突发带宽!'},
+      ];
+    },
+  },
+  {
+    label: '突发时长',
+    field: 'duration',
+    component: 'InputNumber',
+    dynamicRules: ({model,schema}) => {
+      return [
+        { required: true, message: '请输入突发时长!'},
+      ];
+    },
+  },
+  {
+    label: '流控是否启用',
+    field: 'trafficControlEnabled',
+    component: 'JSwitch',
+    componentProps:{
+    },
+    dynamicRules: ({model,schema}) => {
+      return [
+        { required: true, message: '请输入流控是否启用!'},
+      ];
+    },
   },
 	// TODO 主键隐藏字段，目前写死为ID
 	{

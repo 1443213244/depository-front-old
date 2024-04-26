@@ -131,33 +131,33 @@ export const formSchema: FormSchema[] = [
       ];
     },
   },
-  {
-    label: '突发带宽',
-    field: 'ceil',
-    component: 'InputNumber',
-    dynamicRules: ({model,schema}) => {
-      return [
-        { required: true, message: '请输入突发带宽!'},
-      ];
-    },
-  },
-  {
-    label: '突发时长',
-    field: 'duration',
-    component: 'InputNumber',
-    dynamicRules: ({model,schema}) => {
-      return [
-        { required: true, message: '请输入突发时长!'},
-      ];
-    },
-  },
-  {
-    label: '流控是否启用',
-    field: 'trafficControlEnabled',
-    component: 'JSwitch',
-    componentProps:{
-    },
-  },
+  // {
+  //   label: '突发带宽',
+  //   field: 'ceil',
+  //   component: 'InputNumber',
+  //   dynamicRules: ({model,schema}) => {
+  //     return [
+  //       { required: true, message: '请输入突发带宽!'},
+  //     ];
+  //   },
+  // },
+  // {
+  //   label: '突发时长',
+  //   field: 'duration',
+  //   component: 'InputNumber',
+  //   dynamicRules: ({model,schema}) => {
+  //     return [
+  //       { required: true, message: '请输入突发时长!'},
+  //     ];
+  //   },
+  // },
+  // {
+  //   label: '流控是否启用',
+  //   field: 'trafficControlEnabled',
+  //   component: 'JSwitch',
+  //   componentProps:{
+  //   },
+  // },
 	// TODO 主键隐藏字段，目前写死为ID
 	{
 	  label: '',

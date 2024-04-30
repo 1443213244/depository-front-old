@@ -14,6 +14,7 @@ enum Api {
   importExcel = '/depository/busDedicated/importExcel',
   exportXls = '/depository/busDedicated/exportXls',
   restore = '/depository/busDedicated/restore',
+  proxyTrafficControl = '/depository/busDedicated/proxyTrafficControl',
 }
 /**
  * 导出api
@@ -87,4 +88,11 @@ export const batchDelete = (params, handleSuccess) => {
 export const saveOrUpdate = (params, isUpdate) => {
   let url = isUpdate ? Api.edit : Api.save;
   return defHttp.post({url: url, params});
+}
+/**
+ * 用户专线流控设置
+ * @param params
+ */
+export const proxyTrafficControl = (params) => {
+  return defHttp.post({url: Api.proxyTrafficControl, params});
 }

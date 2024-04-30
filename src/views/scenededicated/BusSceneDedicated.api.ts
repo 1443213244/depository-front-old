@@ -11,6 +11,7 @@ enum Api {
   deleteBatch = '/depository/busSceneDedicated/deleteBatch',
   importExcel = '/depository/busSceneDedicated/importExcel',
   exportXls = '/depository/busSceneDedicated/exportXls',
+  dedicatedTrafficControl = '/depository/busSceneDedicated/dedicatedTrafficControl',
 }
 /**
  * 导出api
@@ -61,4 +62,11 @@ export const batchDelete = (params, handleSuccess) => {
 export const saveOrUpdate = (params, isUpdate) => {
   let url = isUpdate ? Api.edit : Api.save;
   return defHttp.post({url: url, params});
+}
+/**
+ * 专线流控设置
+ * @param params
+ */
+export const dedicatedTrafficControl = (params) => {
+  return defHttp.post({url: Api.dedicatedTrafficControl, params});
 }

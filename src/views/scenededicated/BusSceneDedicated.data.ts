@@ -121,16 +121,16 @@ export const formSchema: FormSchema[] = [
       ];
     },
   },
-  {
-    label: '带宽',
-    field: 'rate',
-    component: 'InputNumber',
-    dynamicRules: ({model,schema}) => {
-      return [
-        { required: true, message: '请输入带宽!'},
-      ];
-    },
-  },
+  // {
+  //   label: '带宽',
+  //   field: 'rate',
+  //   component: 'InputNumber',
+  //   dynamicRules: ({model,schema}) => {
+  //     return [
+  //       { required: true, message: '请输入带宽!'},
+  //     ];
+  //   },
+  // },
   // {
   //   label: '突发带宽',
   //   field: 'ceil',
@@ -165,6 +165,67 @@ export const formSchema: FormSchema[] = [
 	  component: 'Input',
 	  show: false
 	},
+];
+
+//表单数据
+export const formTrafficControlSchema: FormSchema[] = [
+  {
+    label: '专线入口IP',
+    field: 'entranceIp',
+    component: 'Input',
+    dynamicRules: ({model,schema}) => {
+      return [
+        { required: true, message: '请输入专线入口IP!'},
+      ];
+    },
+    componentProps:{
+      disabled: true,
+    },
+  },
+  {
+    label: '带宽',
+    field: 'rate',
+    component: 'InputNumber',
+    dynamicRules: ({model,schema}) => {
+      return [
+        { required: true, message: '请输入带宽!'},
+      ];
+    },
+  },
+  {
+    label: '突发带宽',
+    field: 'ceil',
+    component: 'InputNumber',
+    dynamicRules: ({model,schema}) => {
+      return [
+        { required: true, message: '请输入突发带宽!'},
+      ];
+    },
+  },
+  {
+    label: '突发时长',
+    field: 'duration',
+    component: 'InputNumber',
+    dynamicRules: ({model,schema}) => {
+      return [
+        { required: true, message: '请输入突发时长!'},
+      ];
+    },
+  },
+  {
+    label: '流控启用',
+    field: 'trafficControlEnabled',
+    component: 'JSwitch',
+    componentProps:{
+    },
+  },
+  // TODO 主键隐藏字段，目前写死为ID
+  {
+    label: '',
+    field: 'id',
+    component: 'Input',
+    show: false
+  },
 ];
 
 

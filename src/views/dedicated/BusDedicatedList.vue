@@ -44,7 +44,7 @@
     <BusDedicatedModal @register="registerModal" @success="handleSuccess"></BusDedicatedModal>
     <RestoreModal @register="restoreModal" @success="handleSuccess"></RestoreModal>
     <BusDedicatedBindModal v-model:show="visible" v-model:record="currentRecord" @success="handleSuccess"></BusDedicatedBindModal>
-
+    <TrafficControlModal @register="trafficControlModal" @success="handleSuccess"></TrafficControlModal>
   </div>
 </template>
 
@@ -59,11 +59,14 @@ import RestoreModal from "/@/views/dedicated/components/RestoreModal.vue";
 import { columns, searchFormSchema } from './BusDedicated.data';
 import { list, deleteOne, batchDelete, getImportUrl, getExportUrl, unbind } from './BusDedicated.api';
 import { downloadFile } from '/@/utils/common/renderUtils';
+import TrafficControlModal from "/@/views/dedicated/components/TrafficControlModal.vue";
 const checkedKeys = ref<Array<string | number>>([]);
 //注册model
 const [registerModal, { openModal }] = useModal();
 //恢复model
 const [restoreModal, { openModal: openRestoreModal }] = useModal();
+//流控model
+const [trafficControlModal, { openModal: openTrafficControlModal }] = useModal();
 //注册table数据
 const { prefixCls, tableContext, onExportXls, onImportXls } = useListPage({
   tableProps: {
@@ -139,6 +142,11 @@ async function handleUnbind(record) {
 function handleRestore(serverNumber) {
   openRestoreModal(true, { serverNumber: serverNumber});
 }
+function handleTrafficControl(record: Recordable) {
+  openTrafficControlModal(true,{
+    record,
+  });
+}
 
 /**
  * 详情
@@ -188,6 +196,10 @@ function getDropDownAction(record) {
     {
       label: '详情',
       onClick: handleDetail.bind(null, record),
+    },
+    {
+      label: '流控设置',
+      onClick:handleTrafficControl.bind(null,record),
     },
     {
       label: '绑定代理',

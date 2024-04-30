@@ -40,6 +40,7 @@
     </BasicTable>
     <!-- 表单区域 -->
     <BusSceneDedicatedModal @register="registerModal" @success="handleSuccess"></BusSceneDedicatedModal>
+    <TrafficControlModal @register="trafficControlModal" @success="handleSuccess"></TrafficControlModal>
   </div>
 </template>
 
@@ -52,9 +53,12 @@
   import {columns, searchFormSchema} from './BusSceneDedicated.data';
   import {list, deleteOne, batchDelete, getImportUrl,getExportUrl} from './BusSceneDedicated.api';
   import { downloadFile } from '/@/utils/common/renderUtils';
+  import TrafficControlModal from '/@/views/scenededicated/components/TrafficControlModal.vue';
   const checkedKeys = ref<Array<string | number>>([]);
   //注册model
   const [registerModal, {openModal}] = useModal();
+  //流控model
+  const [trafficControlModal, { openModal: openTrafficControlModal }] = useModal();
   //注册table数据
   const { prefixCls,tableContext,onExportXls,onImportXls } = useListPage({
       tableProps:{
@@ -118,6 +122,16 @@
        showFooter: false,
      });
    }
+  /**
+   * 流控事件
+   */
+  function handleTrafficControl(record: Recordable) {
+    openTrafficControlModal(true, {
+      record,
+      isUpdate: true,
+      showFooter: true,
+    });
+  }
    /**
     * 删除事件
     */
@@ -155,7 +169,12 @@
          {
            label: '详情',
            onClick: handleDetail.bind(null, record),
-         }, {
+         },
+         {
+           label: '流控设置',
+           onClick:handleTrafficControl.bind(null,record),
+         },
+         {
            label: '删除',
            popConfirm: {
              title: '是否确认删除',

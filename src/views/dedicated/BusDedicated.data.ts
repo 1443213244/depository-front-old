@@ -18,11 +18,6 @@ export const columns: BasicColumn[] = [
     dataIndex: 'port'
    },
    {
-    title: '带宽(M)',
-    align:"center",
-    dataIndex: 'bw'
-   },
-   {
     title: '场景',
     align:"center",
     dataIndex: 'sceneId_dictText'
@@ -52,6 +47,11 @@ export const columns: BasicColumn[] = [
     align:"center",
     dataIndex: 'status_dictText'
    },
+  {
+    title: '带宽(M)',
+    align:"center",
+    dataIndex: 'bw'
+  },
   {
     title: '突发带宽',
     align:"center",
@@ -285,6 +285,70 @@ export const formRestoreSchema: FormSchema[] = [
       placeholder: '请输入专线地址，例如yh03.cloud2345.com',
     },
   }
+]
+
+export const formTrafficControlSchema: FormSchema[] = [
+  {
+    label: '端口',
+    field: 'port',
+    component: 'InputNumber',
+    componentProps: { disabled: true },
+  },
+  {
+    label: '带宽(M)',
+    field: 'bw',
+    component: 'InputNumber',
+    dynamicRules: ({model,schema}) => {
+      return [
+        { required: true, message: '请输入带宽(M)!'},
+      ];
+    },
+  },
+  {
+    label: '突发带宽',
+    field: 'ceil',
+    component: 'InputNumber',
+    dynamicRules: ({model,schema}) => {
+      return [
+        { required: true, message: '请输入突发带宽!'},
+      ];
+    },
+  },
+  {
+    label: '突发时长',
+    field: 'duration',
+    component: 'InputNumber',
+    dynamicRules: ({model,schema}) => {
+      return [
+        { required: true, message: '请输入突发时长!'},
+      ];
+    },
+  },
+  {
+    label: '流控启用',
+    field: 'trafficControlEnabled',
+    component: 'JSwitch',
+    componentProps:{
+    },
+    dynamicRules: ({model,schema}) => {
+      return [
+        { required: true, message: '请输入流控是否启用!'},
+      ];
+    },
+  },
+  // TODO 主键隐藏字段，目前写死为ID
+  {
+    label: '',
+    field: 'id',
+    component: 'Input',
+    show: false
+  },
+  {
+    label: '',
+    field: 'proxyId',
+    component: 'Input',
+    show: false
+  },
 ]
 
 /**

@@ -53,7 +53,7 @@
   import {columns, searchFormSchema} from './BusSceneDedicated.data';
   import {list, deleteOne, batchDelete, getImportUrl,getExportUrl} from './BusSceneDedicated.api';
   import { downloadFile } from '/@/utils/common/renderUtils';
-  import TrafficControlModal from '/@/views/scenededicated/components/TrafficControlModal.vue';
+  import TrafficControlModal from '/@/views/scenededicated/components/SceneDedicatedTrafficControlModal.vue';
   const checkedKeys = ref<Array<string | number>>([]);
   //注册model
   const [registerModal, {openModal}] = useModal();

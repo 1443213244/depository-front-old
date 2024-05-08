@@ -59,7 +59,7 @@ import RestoreModal from "/@/views/dedicated/components/RestoreModal.vue";
 import { columns, searchFormSchema } from './BusDedicated.data';
 import { list, deleteOne, batchDelete, getImportUrl, getExportUrl, unbind } from './BusDedicated.api';
 import { downloadFile } from '/@/utils/common/renderUtils';
-import TrafficControlModal from "/@/views/dedicated/components/TrafficControlModal.vue";
+import TrafficControlModal from "/@/views/dedicated/components/DedicatedTrafficControlModal.vue";
 const checkedKeys = ref<Array<string | number>>([]);
 //注册model
 const [registerModal, { openModal }] = useModal();

@@ -144,6 +144,10 @@ export default defineComponent({
             andriond_qrcode.value = 'ss://' + Base64.encode('rc4-md5:gost') + '\@' + link[1].split('@')[1] + '?plugin=gost' + encodeURIComponent(';-F ' + link[0] + '://' + record.account + ':' + record.password + '@#SS_HOST:#SS_PORT')
             ios_qrcode.value = 'relay://' + Base64.encode(link[1]) + '?obfs=none&gost=eyJyb3V0ZSI6Im10bHMifQ'
             break;
+          case 'relay+tls':
+            andriond_qrcode.value = 'ss://' + Base64.encode('rc4-md5:gost') + '\@' + link[1].split('@')[1] + '?plugin=gost' + encodeURIComponent(';-F ' + link[0] + '://' + record.account + ':' + record.password + '@#SS_HOST:#SS_PORT')
+            ios_qrcode.value = 'relay://' + Base64.encode(link[1]) + '?obfs=none&gost=eyJyb3V0ZSI6InRscyJ9'
+            break;
           case 'socks5+tls':
             andriond_qrcode.value = 'ss://' + Base64.encode('rc4-md5:gost') + '\@' + link[1].split('@')[1] + '?plugin=gost' + encodeURIComponent(';-F ' + link[0] + '://' + record.account + ':' + record.password + '@#SS_HOST:#SS_PORT')
             ios_qrcode.value = 'ssocks://' + Base64.encode(link[1]) + '?obfs=none&allowInsecure=1'
@@ -162,6 +166,10 @@ export default defineComponent({
           case 'relay+mtls':
             android_direct_qrcode.value = 'ss://' + Base64.encode('rc4-md5:gost') + '\@' + directLink[1].split('@')[1] + '?plugin=gost' + encodeURIComponent(';-F ' + directLink[0] + '://' + record.account + ':' + record.password + '@#SS_HOST:#SS_PORT')
             ios_direct_qrcode.value = 'relay://' + Base64.encode(directLink[1]) + '?obfs=none&gost=eyJyb3V0ZSI6Im10bHMifQ'
+            break;
+          case 'relay+tls':
+            android_direct_qrcode.value = 'ss://' + Base64.encode('rc4-md5:gost') + '\@' + directLink[1].split('@')[1] + '?plugin=gost' + encodeURIComponent(';-F ' + directLink[0] + '://' + record.account + ':' + record.password + '@#SS_HOST:#SS_PORT')
+            ios_direct_qrcode.value = 'relay://' + Base64.encode(directLink[1]) + '?obfs=none&gost=eyJyb3V0ZSI6InRscyJ9'
             break;
           case 'socks5+tls':
             andriond_qrcode.value = 'ss://' + Base64.encode('rc4-md5:gost') + '\@' + directLink[1].split('@')[1] + '?plugin=gost' + encodeURIComponent(';-F ' + directLink[0] + '://' + record.account + ':' + record.password + '@#SS_HOST:#SS_PORT')

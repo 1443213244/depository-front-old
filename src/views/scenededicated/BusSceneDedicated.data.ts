@@ -35,17 +35,27 @@ export const columns: BasicColumn[] = [
     dataIndex: 'priority'
   },
   {
-    title: '带宽',
+    title: '下载带宽(M)',
     align:"center",
-    dataIndex: 'rate'
+    dataIndex: 'downRate'
   },
   {
-    title: '突发带宽',
+    title: '下载突发带宽(M)',
     align:"center",
-    dataIndex: 'ceil'
+    dataIndex: 'downCeil'
   },
   {
-    title: '突发时长',
+    title: '上传带宽(M)',
+    align:"center",
+    dataIndex: 'upRate'
+  },
+  {
+    title: '上传突发带宽(M)',
+    align:"center",
+    dataIndex: 'upCeil'
+  },
+  {
+    title: '突发时长(S)',
     align:"center",
     dataIndex: 'duration'
   },
@@ -183,22 +193,42 @@ export const formTrafficControlSchema: FormSchema[] = [
     },
   },
   {
-    label: '带宽',
-    field: 'rate',
+    label: '下载带宽(M)',
+    field: 'downRate',
     component: 'InputNumber',
     dynamicRules: ({model,schema}) => {
       return [
-        { required: true, message: '请输入带宽!'},
+        { required: true, message: '请输入下载带宽(M)!'},
       ];
     },
   },
   {
-    label: '突发带宽',
-    field: 'ceil',
+    label: '下载突发带宽(M)',
+    field: 'downCeil',
     component: 'InputNumber',
     dynamicRules: ({model,schema}) => {
       return [
-        { required: true, message: '请输入突发带宽!'},
+        { required: true, message: '请输入下载突发带宽(M)!'},
+      ];
+    },
+  },
+  {
+    label: '上传带宽(M)',
+    field: 'upRate',
+    component: 'InputNumber',
+    dynamicRules: ({model,schema}) => {
+      return [
+        { required: true, message: '请输入上传带宽(M)!'},
+      ];
+    },
+  },
+  {
+    label: '上传突发带宽',
+    field: 'upCeil',
+    component: 'InputNumber',
+    dynamicRules: ({model,schema}) => {
+      return [
+        { required: true, message: '请输入上传突发带宽(M)!'},
       ];
     },
   },

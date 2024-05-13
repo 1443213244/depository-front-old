@@ -48,17 +48,27 @@ export const columns: BasicColumn[] = [
     dataIndex: 'status_dictText'
    },
   {
-    title: '带宽(M)',
+    title: '下载带宽(M)',
     align:"center",
     dataIndex: 'bw'
   },
   {
-    title: '突发带宽',
+    title: '下载突发带宽(M)',
     align:"center",
-    dataIndex: 'ceil'
+    dataIndex: 'downCeil'
   },
   {
-    title: '突发时长',
+    title: '上传带宽(M)',
+    align:"center",
+    dataIndex: 'upRate'
+  },
+  {
+    title: '上传突发带宽(M)',
+    align:"center",
+    dataIndex: 'upCeil'
+  },
+  {
+    title: '突发时长(S)',
     align:"center",
     dataIndex: 'duration'
   },
@@ -92,7 +102,7 @@ export const searchFormSchema: FormSchema[] = [
       colProps: {span: 6},
  	},
 	{
-      label: "带宽(M)",
+      label: "下载带宽(M)",
       field: 'bw',
       component: 'Input',
       colProps: {span: 6},
@@ -183,7 +193,7 @@ export const formSchema: FormSchema[] = [
     },
   },
   {
-    label: '带宽(M)',
+    label: '下载带宽(M)',
     field: 'bw',
     component: 'InputNumber',
     dynamicRules: ({model,schema}) => {
@@ -295,7 +305,7 @@ export const formTrafficControlSchema: FormSchema[] = [
     componentProps: { disabled: true },
   },
   {
-    label: '带宽(M)',
+    label: '下载带宽(M)',
     field: 'bw',
     component: 'InputNumber',
     dynamicRules: ({model,schema}) => {
@@ -305,17 +315,37 @@ export const formTrafficControlSchema: FormSchema[] = [
     },
   },
   {
-    label: '突发带宽',
-    field: 'ceil',
+    label: '下载突发带宽(M)',
+    field: 'downCeil',
     component: 'InputNumber',
     dynamicRules: ({model,schema}) => {
       return [
-        { required: true, message: '请输入突发带宽!'},
+        { required: true, message: '请输入下载突发带宽(M)!'},
       ];
     },
   },
   {
-    label: '突发时长',
+    label: '上传带宽(M)',
+    field: 'upRate',
+    component: 'InputNumber',
+    dynamicRules: ({model,schema}) => {
+      return [
+        { required: true, message: '上传带宽(M)!'},
+      ];
+    },
+  },
+  {
+    label: '上传突发带宽(M)',
+    field: 'upCeil',
+    component: 'InputNumber',
+    dynamicRules: ({model,schema}) => {
+      return [
+        { required: true, message: '请输入突发带宽(M)!'},
+      ];
+    },
+  },
+  {
+    label: '突发时长(S)',
     field: 'duration',
     component: 'InputNumber',
     dynamicRules: ({model,schema}) => {

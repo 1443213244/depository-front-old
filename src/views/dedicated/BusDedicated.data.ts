@@ -58,6 +58,11 @@ export const columns: BasicColumn[] = [
     dataIndex: 'downCeil'
   },
   {
+    title: '下载突发时长(S)',
+    align:"center",
+    dataIndex: 'downDuration'
+  },
+  {
     title: '上传带宽(M)',
     align:"center",
     dataIndex: 'upRate'
@@ -68,9 +73,9 @@ export const columns: BasicColumn[] = [
     dataIndex: 'upCeil'
   },
   {
-    title: '突发时长(S)',
+    title: '上传突发时长(S)',
     align:"center",
-    dataIndex: 'duration'
+    dataIndex: 'upDuration'
   },
   {
     title: '流控是否启用',
@@ -96,7 +101,7 @@ export const searchFormSchema: FormSchema[] = [
       colProps: {span: 6},
  	},
 	{
-      label: "端口",
+      label: "专线端口",
       field: 'port',
       component: 'Input',
       colProps: {span: 6},
@@ -192,16 +197,16 @@ export const formSchema: FormSchema[] = [
       ];
     },
   },
-  {
-    label: '下载带宽(M)',
-    field: 'bw',
-    component: 'InputNumber',
-    dynamicRules: ({model,schema}) => {
-          return [
-                 { required: true, message: '请输入带宽(M)!'},
-          ];
-     },
-  },
+  // {
+  //   label: '下载带宽(M)',
+  //   field: 'bw',
+  //   component: 'InputNumber',
+  //   dynamicRules: ({model,schema}) => {
+  //         return [
+  //                { required: true, message: '请输入带宽(M)!'},
+  //         ];
+  //    },
+  // },
   {
     label: '场景',
     field: 'sceneId',
@@ -325,6 +330,16 @@ export const formTrafficControlSchema: FormSchema[] = [
     },
   },
   {
+    label: '下载突发时长(S)',
+    field: 'downDuration',
+    component: 'InputNumber',
+    dynamicRules: ({model,schema}) => {
+      return [
+        { required: true, message: '请输入下载突发时长!'},
+      ];
+    },
+  },
+  {
     label: '上传带宽(M)',
     field: 'upRate',
     component: 'InputNumber',
@@ -345,12 +360,12 @@ export const formTrafficControlSchema: FormSchema[] = [
     },
   },
   {
-    label: '突发时长(S)',
-    field: 'duration',
+    label: '上传突发时长(S)',
+    field: 'upDuration',
     component: 'InputNumber',
     dynamicRules: ({model,schema}) => {
       return [
-        { required: true, message: '请输入突发时长!'},
+        { required: true, message: '请输入上传突发时长!'},
       ];
     },
   },

@@ -45,6 +45,11 @@ export const columns: BasicColumn[] = [
     dataIndex: 'downCeil'
   },
   {
+    title: '下载突发时长(S)',
+    align:"center",
+    dataIndex: 'downDuration'
+  },
+  {
     title: '上传带宽(M)',
     align:"center",
     dataIndex: 'upRate'
@@ -55,9 +60,9 @@ export const columns: BasicColumn[] = [
     dataIndex: 'upCeil'
   },
   {
-    title: '突发时长(S)',
+    title: '上传突发时长(S)',
     align:"center",
-    dataIndex: 'duration'
+    dataIndex: 'upDuration'
   },
   {
     title: '流控是否启用',
@@ -213,6 +218,16 @@ export const formTrafficControlSchema: FormSchema[] = [
     },
   },
   {
+    label: '下载突发时长',
+    field: 'downDuration',
+    component: 'InputNumber',
+    dynamicRules: ({model,schema}) => {
+      return [
+        { required: true, message: '请输入下载突发时长!'},
+      ];
+    },
+  },
+  {
     label: '上传带宽(M)',
     field: 'upRate',
     component: 'InputNumber',
@@ -233,12 +248,12 @@ export const formTrafficControlSchema: FormSchema[] = [
     },
   },
   {
-    label: '突发时长',
-    field: 'duration',
+    label: '上传突发时长',
+    field: 'upDuration',
     component: 'InputNumber',
     dynamicRules: ({model,schema}) => {
       return [
-        { required: true, message: '请输入突发时长!'},
+        { required: true, message: '请输入上传突发时长!'},
       ];
     },
   },

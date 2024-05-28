@@ -19,6 +19,16 @@ export const columns: BasicColumn[] = [
     align:"center",
     dataIndex: 'ip'
    },
+   {
+    title: '设备状态',
+    align:"center",
+    dataIndex: 'onlineStatus_dictText'
+   },
+   {
+    title: '最后在线时间',
+    align:"center",
+    dataIndex: 'onlineTime'
+   },
 ];
 //查询数据
 export const searchFormSchema: FormSchema[] = [
@@ -38,6 +48,25 @@ export const searchFormSchema: FormSchema[] = [
       label: "远程IP",
       field: 'ip',
       component: 'Input',
+      colProps: {span: 6},
+ 	},
+	{
+      label: "设备状态",
+      field: 'onlineStatus',
+      component: 'JDictSelectTag',
+      componentProps:{
+          dictCode:"is_online"
+      },
+      colProps: {span: 6},
+ 	},
+	{
+      label: "最后在线时间",
+      field: 'onlineTime',
+      component: 'DatePicker',
+      componentProps: {
+         showTime:true,
+         valueFormat: 'YYYY-MM-DD HH:mm:ss'
+       },
       colProps: {span: 6},
  	},
 ];

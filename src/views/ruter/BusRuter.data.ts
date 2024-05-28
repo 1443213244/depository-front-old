@@ -9,12 +9,34 @@ export const columns: BasicColumn[] = [
     align:"center",
     dataIndex: 'mac'
    },
+   {
+    title: '远程端口',
+    align:"center",
+    dataIndex: 'port'
+   },
+   {
+    title: '远程IP',
+    align:"center",
+    dataIndex: 'ip'
+   },
 ];
 //查询数据
 export const searchFormSchema: FormSchema[] = [
 	{
       label: "MAC地址",
       field: 'mac',
+      component: 'Input',
+      colProps: {span: 6},
+ 	},
+	{
+      label: "远程端口",
+      field: 'port',
+      component: 'Input',
+      colProps: {span: 6},
+ 	},
+	{
+      label: "远程IP",
+      field: 'ip',
       component: 'Input',
       colProps: {span: 6},
  	},
@@ -28,6 +50,27 @@ export const formSchema: FormSchema[] = [
     dynamicRules: ({model,schema}) => {
           return [
                  { required: true, message: '请输入MAC地址!'},
+          ];
+     },
+  },
+  {
+    label: '远程端口',
+    field: 'port',
+    component: 'InputNumber',
+    dynamicRules: ({model,schema}) => {
+          return [
+                 { required: true, message: '请输入远程端口!'},
+          ];
+     },
+  },
+  {
+    label: '远程IP',
+    field: 'ip',
+    defaultValue: "148.135.103.114",
+    component: 'Input',
+    dynamicRules: ({model,schema}) => {
+          return [
+                 { required: true, message: '请输入远程IP!'},
           ];
      },
   },

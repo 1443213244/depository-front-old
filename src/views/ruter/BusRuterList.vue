@@ -43,7 +43,7 @@
   </div>
 </template>
 
-<script lang="ts" name="depository-busRuter" setup>
+<script lang="ts" name="org.jeecg.modules.depository-busRuter" setup>
   import {ref, computed, unref} from 'vue';
   import {BasicTable, useTable, TableAction} from '/@/components/Table';
   import {useModal} from '/@/components/Modal';

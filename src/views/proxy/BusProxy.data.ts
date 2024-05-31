@@ -42,7 +42,7 @@ export const columns: BasicColumn[] = [
   {
     title: '直连协议',
     align:"center",
-    dataIndex: 'directProtocol_dictText'
+    dataIndex: 'directProtocol'
   },
   {
     title: '连接状态',
@@ -150,10 +150,7 @@ export const searchFormSchema: FormSchema[] = [
   {
     label: '直连协议',
     field: 'directProtocol',
-    component: 'JDictSelectTag',
-    componentProps:{
-      dictCode: 'direct_protocol',
-    },
+    component: 'Input',
     colProps: { span: 6 },
   },
 	{
@@ -245,10 +242,7 @@ export const formSchema: FormSchema[] = [
   {
     label: '直连协议',
     field: 'directProtocol',
-    component: 'JDictSelectTag',
-    componentProps:{
-      dictCode: 'direct_protocol',
-    },
+    component: 'Input',
   },
   {
     label: '账号',
@@ -330,8 +324,8 @@ export const formUpdateProtocolSchema: FormSchema[] = [
     label: '直连协议',
     field: 'hop2Protocol',
     component: 'JDictSelectTag',
-    componentProps: {
-      dictCode: 'direct_protocol',
+    componentProps:{
+      dictCode: 'bus_protocol,name,name',
     },
   },
   {

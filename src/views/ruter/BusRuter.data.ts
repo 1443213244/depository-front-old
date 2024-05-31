@@ -29,6 +29,11 @@ export const columns: BasicColumn[] = [
     align:"center",
     dataIndex: 'onlineTime'
    },
+   {
+    title: '固件版本',
+    align:"center",
+    dataIndex: 'firmwareVersion'
+   },
 ];
 //查询数据
 export const searchFormSchema: FormSchema[] = [
@@ -69,6 +74,12 @@ export const searchFormSchema: FormSchema[] = [
        },
       colProps: {span: 6},
  	},
+   {
+    label: "固件版本",
+    field: 'firmwareVersion',
+    component: 'Input',
+    colProps: {span: 6},
+ },
 ];
 //表单数据
 export const formSchema: FormSchema[] = [

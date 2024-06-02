@@ -150,7 +150,10 @@ export const searchFormSchema: FormSchema[] = [
   {
     label: '直连协议',
     field: 'directProtocol',
-    component: 'Input',
+    component: 'JDictSelectTag',
+    componentProps:{
+      dictCode:"bus_protocol,name,name"
+    },
     colProps: { span: 6 },
   },
 	{
@@ -242,7 +245,10 @@ export const formSchema: FormSchema[] = [
   {
     label: '直连协议',
     field: 'directProtocol',
-    component: 'Input',
+    component: 'JDictSelectTag',
+    componentProps:{
+      dictCode:"bus_protocol,name,name"
+    },
   },
   {
     label: '账号',

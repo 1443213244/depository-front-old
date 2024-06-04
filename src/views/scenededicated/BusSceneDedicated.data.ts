@@ -19,6 +19,16 @@ export const columns: BasicColumn[] = [
     align:"center",
     dataIndex: 'sceneId_dictText'
    },
+  {
+    title: '专线vps账号',
+    align:"center",
+    dataIndex: 'username'
+  },
+  {
+    title: '专线vps账号',
+    align:"center",
+    dataIndex: 'password'
+  },
    {
     title: '实际使用量',
     align:"center",
@@ -97,6 +107,16 @@ export const formSchema: FormSchema[] = [
                  { required: true, message: '请输入专线出口IP!'},
           ];
      },
+  },
+  {
+    label: "专线vps账号",
+    field: "username",
+    component: 'Input',
+  },
+  {
+    label: "专线vps密码",
+    field: "password",
+    component: 'Input',
   },
   {
     label: '场景',

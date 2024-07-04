@@ -372,7 +372,13 @@ export const formReplaceIpSchema: FormSchema[] = [
 ]
 
 export const formSwitchDedicatedSchema: FormSchema[] = [
-    // TODO 主键隐藏字段，目前写死为ID
+  // TODO 主键隐藏字段，目前写死为ID
+  {
+    label: '',
+    field: 'id',
+    component: 'Input',
+    show: false
+  },
   {
     label: '订单号',
     field: 'orderId',

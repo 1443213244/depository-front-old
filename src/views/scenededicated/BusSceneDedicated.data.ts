@@ -20,6 +20,21 @@ export const columns: BasicColumn[] = [
     dataIndex: 'sceneId_dictText'
    },
   {
+    title: '专线分类',
+    align:"center",
+    dataIndex: 'dedicatedType_dictText'
+  },
+  {
+    title: '可用地区',
+    align:"center",
+    dataIndex: 'availableRegions_dictText'
+  },
+  {
+    title: '场景',
+    align:"center",
+    dataIndex: 'sceneId_dictText'
+  },
+  {
     title: '专线vps账号',
     align:"center",
     dataIndex: 'username'
@@ -107,6 +122,22 @@ export const formSchema: FormSchema[] = [
                  { required: true, message: '请输入专线出口IP!'},
           ];
      },
+  },
+  {
+    label: '专线分类',
+    field: 'dedicatedType',
+    component: 'JDictSelectTag',
+    componentProps:{
+      dictCode:"dedicated_type"
+    },
+  },
+  {
+    label: '可用地区',
+    field: 'availableRegions',
+    component: 'JSelectMultiple',
+    componentProps:{
+      dictCode:"bus_region,name,id"
+    },
   },
   {
     label: "专线vps账号",

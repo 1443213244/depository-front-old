@@ -20,6 +20,21 @@ export const columns: BasicColumn[] = [
     dataIndex: 'ip'
    },
    {
+    title: '场景',
+    align:"center",
+    dataIndex: 'scene_dictText'
+   },
+   {
+    title: 'udp',
+    align:"center",
+    dataIndex: 'udp_dictText'
+   },
+   {
+    title: '绑定代理',
+    align:"center",
+    dataIndex: 'ports'
+   },
+   {
     title: '设备状态',
     align:"center",
     dataIndex: 'onlineStatus_dictText'
@@ -55,6 +70,30 @@ export const searchFormSchema: FormSchema[] = [
       component: 'Input',
       colProps: {span: 6},
  	},
+  {
+    label: "场景",
+    field: 'scene',
+    component: 'JDictSelectTag',
+    componentProps:{
+      dictCode:"scene"
+    },
+    colProps: {span: 6},
+ },
+ {
+  label: "udp",
+  field: 'udp',
+  component: 'JDictSelectTag',
+  componentProps:{
+    dictCode:"is_open"
+  },
+  colProps: {span: 6},
+},
+{
+  label: "绑定代理",
+  field: 'ports',
+  component: 'Input',
+  colProps: {span: 6},
+},
 	{
       label: "设备状态",
       field: 'onlineStatus',
@@ -111,6 +150,33 @@ export const formSchema: FormSchema[] = [
     dynamicRules: ({model,schema}) => {
           return [
                  { required: true, message: '请输入远程IP!'},
+          ];
+     },
+  },
+  {
+    label: '场景',
+    field: 'scene',
+    component: 'JDictSelectTag',
+    componentProps:{
+        dictCode:"scene"
+     },
+  },
+  {
+    label: 'udp',
+    field: 'udp',
+    component: 'JDictSelectTag',
+    componentProps:{
+        dictCode:"is_open"
+     },
+  },
+
+  {
+    label: '绑定代理',
+    field: 'ports',
+    component: 'Input',
+    dynamicRules: ({model,schema}) => {
+          return [
+                 { required: true, message: '请输入代理端口,多个代理已逗号隔开!'},
           ];
      },
   },

@@ -15,6 +15,11 @@ export const columns: BasicColumn[] = [
     dataIndex: 'exportIp'
    },
    {
+    title: '三方出口IP',
+    align:"center",
+    dataIndex: 'outerIp'
+   },
+   {
     title: '场景',
     align:"center",
     dataIndex: 'sceneId_dictText'
@@ -122,6 +127,11 @@ export const formSchema: FormSchema[] = [
                  { required: true, message: '请输入专线出口IP!'},
           ];
      },
+  },
+  {
+    label: '三方出口IP',
+    field: 'outerIp',
+    component: 'Input',
   },
   {
     label: '专线分类',

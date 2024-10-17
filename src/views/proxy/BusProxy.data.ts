@@ -390,7 +390,7 @@ export const formSwitchDedicatedSchema: FormSchema[] = [
         field: 'entranceIp',
         component: 'JDictSelectTag',
         componentProps:{
-            dictCode: 'bus_scene_dedicated,entrance_ip,entrance_ip',
+            dictCode: 'bus_scene_dedicated,name,entrance_ip',
         },
     },
 

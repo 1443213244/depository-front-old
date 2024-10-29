@@ -29,6 +29,11 @@ export const columns: BasicColumn[] = [
     align: 'center',
     dataIndex: 'isLive'
    },
+  {
+    title: '是否有养号资源',
+    align: 'center',
+    dataIndex: 'isFoster'
+  },
 ];
 //查询数据
 export const searchFormSchema: FormSchema[] = [
@@ -64,6 +69,11 @@ export const formSchema: FormSchema[] = [
   {
     label: '是否有直播资源',
     field: 'isLive',
+    component: 'Input',
+  },
+  {
+    label: '是否有养号资源',
+    field: 'isFoster',
     component: 'Input',
   },
 	// TODO 主键隐藏字段，目前写死为ID

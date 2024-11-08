@@ -21,13 +21,13 @@
         <div class="andriond">
           Android客户端
           <br>
-          <a href="https://play.google.com/store/apps/details?id=com.wireguard.android">点我下载</a>
+          <a href="https://wwuz.lanzouv.com/ia2qh0e5crih">点我下载</a>
         </div>
         <a-divider />
         <div class="windows">
           windows客户端
           <br>
-          <a href="https://download.wireguard.com/windows-client/wireguard-installer.exe">点我下载</a>
+          <a href="https://wwuz.lanzouv.com/iTuGC0e5crva">点我下载</a>
         </div>
         <a-divider />
         <div class="macos">
@@ -67,7 +67,7 @@
           </div>
         </div>
         android客户端
-        <a href="https://cowtransfer.com/s/9742ac34c8de47">点我下载</a>
+        <a href="https://wwuz.lanzouv.com/i7DvC2ei8d9a">点我下载</a>
         <div class="item">
           <div class="text">
             android专线二维码
@@ -81,7 +81,7 @@
         <div class="item">
           windows客户端
           <!--          </br>-->
-          <a href="https://cowtransfer.com/s/e367d5e5b7df45">点我下载</a>
+          <a href="https://wwuz.lanzouv.com/iLSfl2ei767a">点我下载</a>
         </div>
         <code>gost -L :11111 -F {{ original }}</code>
         <hr />

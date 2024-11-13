@@ -10,14 +10,24 @@ export const columns: BasicColumn[] = [
     dataIndex: 'name'
    },
    {
-    title: '专线入口IP',
+    title: '专线入口IP1',
     align:"center",
     dataIndex: 'entranceIp'
    },
    {
-    title: '专线出口IP',
+    title: '专线出口IP1',
     align:"center",
     dataIndex: 'exportIp'
+   },
+   {
+    title: '专线入口IP2',
+    align:"center",
+    dataIndex: 'entranceIp2'
+   },
+   {
+    title: '专线出口IP2',
+    align:"center",
+    dataIndex: 'exportIp2'
    },
    {
     title: '三方出口IP',
@@ -124,7 +134,7 @@ export const formSchema: FormSchema[] = [
      },
   },
   {
-    label: '专线入口IP',
+    label: '专线入口IP1',
     field: 'entranceIp',
     component: 'Input',
     dynamicRules: ({model,schema}) => {
@@ -134,7 +144,7 @@ export const formSchema: FormSchema[] = [
      },
   },
   {
-    label: '专线出口IP',
+    label: '专线出口IP1',
     field: 'exportIp',
     component: 'Input',
     dynamicRules: ({model,schema}) => {
@@ -142,6 +152,16 @@ export const formSchema: FormSchema[] = [
                  { required: true, message: '请输入专线出口IP!'},
           ];
      },
+  },
+  {
+    label: '专线入口IP2',
+    field: 'entranceIp2',
+    component: 'Input',
+  },
+  {
+    label: '专线出口IP2',
+    field: 'exportIp2',
+    component: 'Input',
   },
   {
     label: '三方出口IP',

@@ -30,9 +30,14 @@ export const columns: BasicColumn[] = [
     dataIndex: 'port'
   },
   {
-    title: '专线入口',
+    title: '专线入口1',
     align:"center",
     dataIndex: 'entranceIp'
+  },
+  {
+    title: '专线入口2',
+    align:"center",
+    dataIndex: 'entranceIp2'
   },
    {
     title: '协议',

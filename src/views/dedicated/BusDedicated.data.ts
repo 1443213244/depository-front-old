@@ -3,14 +3,24 @@ import {FormSchema} from '/@/components/Table';
 import { render } from '/@/utils/common/renderUtils';//列表数据
 export const columns: BasicColumn[] = [
    {
-    title: '入口IP',
+    title: '入口IP1',
     align:"center",
     dataIndex: 'entranceIp'
    },
    {
-    title: '出口IP',
+    title: '出口IP1',
     align:"center",
     dataIndex: 'exportIp'
+   },
+   {
+    title: '入口IP2',
+    align:"center",
+    dataIndex: 'entranceIp2'
+   },
+   {
+    title: '出口IP2',
+    align:"center",
+    dataIndex: 'exportIp2'
    },
    {
     title: '端口',
@@ -89,17 +99,29 @@ export const columns: BasicColumn[] = [
 //查询数据
 export const searchFormSchema: FormSchema[] = [
 	{
-      label: "入口IP",
+      label: "入口IP1",
       field: 'entranceIp',
       component: 'Input',
       colProps: {span: 6},
  	},
 	{
-      label: "出口IP",
+      label: "出口IP1",
       field: 'exportIp',
       component: 'Input',
       colProps: {span: 6},
  	},
+   {
+    label: "入口IP2",
+    field: 'entranceIp2',
+    component: 'Input',
+    colProps: {span: 6},
+ },
+{
+    label: "出口IP2",
+    field: 'exportIp2',
+    component: 'Input',
+    colProps: {span: 6},
+ },
 	{
       label: "专线端口",
       field: 'port',
@@ -168,22 +190,42 @@ export const searchFormSchema: FormSchema[] = [
 //表单数据
 export const formSchema: FormSchema[] = [
   {
-    label: '入口IP',
+    label: '入口IP1',
     field: 'entranceIp',
     component: 'Input',
     dynamicRules: ({model,schema}) => {
           return [
-                 { required: true, message: '请输入入口IP!'},
+                 { required: true, message: '请输入入口IP1!'},
           ];
      },
   },
   {
-    label: '出口IP',
+    label: '出口IP1',
     field: 'exportIp',
     component: 'Input',
     dynamicRules: ({model,schema}) => {
           return [
-                 { required: true, message: '请输入出口IP!'},
+                 { required: true, message: '请输入出口IP1!'},
+          ];
+     },
+  },
+  {
+    label: '入口IP2',
+    field: 'entranceIp',
+    component: 'Input',
+    dynamicRules: ({model,schema}) => {
+          return [
+                 { required: true, message: '请输入入口IP2!'},
+          ];
+     },
+  },
+  {
+    label: '出口IP2',
+    field: 'exportIp2',
+    component: 'Input',
+    dynamicRules: ({model,schema}) => {
+          return [
+                 { required: true, message: '请输入出口IP2!'},
           ];
      },
   },
